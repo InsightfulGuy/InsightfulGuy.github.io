@@ -6,12 +6,18 @@ import { useEffect, useState } from "react"
  *   #/work/<id>        project page
  *   #work, #about ...  home, scrolled to that section
  * Old links (#project=<id>) are redirected to #/work/<id>.
+ * Renamed projects keep their old link working via ALIASES.
  */
 
 export type Route = { name: "home"; anchor?: string } | { name: "project"; id: string }
 
 const WORK_PREFIX = "#/work/"
 const LEGACY_PREFIX = "#project="
+
+// old id -> new id
+const ALIASES: Record<string, string> = {
+    "zuri-tonight": "mapvent",
+}
 
 export const workHref = (id: string) => `${WORK_PREFIX}${encodeURIComponent(id)}`
 
@@ -27,10 +33,12 @@ function parse(hash: string): Route {
 }
 
 function redirectLegacy() {
-    const hash = window.location.hash
-    if (hash.startsWith(LEGACY_PREFIX)) {
-        const id = hash.slice(LEGACY_PREFIX.length)
-        history.replaceState(null, "", `${window.location.pathname}${window.location.search}${WORK_PREFIX}${id}`)
+    const route = parse(window.location.hash)
+    if (route.name !== "project") return
+    const id = ALIASES[route.id] ?? route.id
+    // fixes both #project=<id> and renamed ids, without adding a history entry
+    if (window.location.hash !== workHref(id)) {
+        history.replaceState(null, "", `${window.location.pathname}${window.location.search}${workHref(id)}`)
     }
 }
 

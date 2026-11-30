@@ -1,17 +1,5 @@
 import type { Project } from "../types"
 
-/*
- * Drawings & Collage gallery.
- * 1. Put images in public/work/drawings/ (WebP or JPEG, ideally under ~500 KB each).
- * 2. Add one entry per image to `gallery` below, e.g.
- *      {
- *          src: "/work/drawings/collage-01.webp",
- *          alt: { en: "Describe the image", de: "Bild beschreiben" },
- *          width: 1600, height: 1200,
- *          caption: { en: "Collage, 2025", de: "Collage, 2025" },
- *      },
- * 3. Pick one image as `thumbnail` for the overview card.
- */
 const drawings: Project = {
     id: "drawings",
     title: { en: "Drawings & Collage", de: "Zeichnungen & Collagen" },
