@@ -12,8 +12,24 @@ export type Image = {
     full?: string
 }
 
+/**
+ * A hand-drawn note on top of an image, e.g. an arrow or a scribbled comment.
+ * top/left/width are in % of the image, so it scales with it.
+ */
+export type HandNote = {
+    /** Transparent scan from public/hand/, e.g. "/hand/note-arrow.webp". */
+    src: string
+    width: number
+    top: number
+    left: number
+    /** Degrees. */
+    rotate?: number
+    /** Real pixel size of the file [width, height]. Optional. */
+    size?: [number, number]
+}
+
 export type Media =
-    | ({ type: "image"; caption?: Localized } & Image)
+    | ({ type: "image"; caption?: Localized; notes?: HandNote[] } & Image)
     | {
     type: "video"
     src: string

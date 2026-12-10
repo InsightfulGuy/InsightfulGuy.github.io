@@ -33,6 +33,9 @@ const en = {
         "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music and draw in a messy zine/collage style. What interests me most is the moment where code, image and sound meet the person using them.",
     viewWork: "View personal projects",
     heroPhotoAlt: "Tristan at the drums, motion-blurred",
+    tapBeat: "Tap the beat",
+    beatHint: "Tap at least 4 times to see the tempo.",
+    beatResult: "Your tempo: {bpm} BPM",
 
     workTitle: "Personal Projects",
     statusWip: "Work in progress",
@@ -104,6 +107,9 @@ const de: Dict = {
         "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne im Zine- und Collage-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     viewWork: "Arbeiten ansehen",
     heroPhotoAlt: "Tristan am Schlagzeug, mit Bewegungsunschärfe",
+    tapBeat: "Tipp den Beat",
+    beatHint: "Mindestens 4 Mal tippen, um das Tempo zu sehen.",
+    beatResult: "Dein Tempo: {bpm} BPM",
 
     workTitle: "Arbeiten",
     statusWip: "In Arbeit",

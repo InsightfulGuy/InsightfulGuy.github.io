@@ -1,6 +1,7 @@
 import type { Media } from "./content/types"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
+import Scribble from "./Scribble"
 
 /** One image, video, audio clip, YouTube video or playable embed. */
 export function MediaItem({ item }: { item: Media }) {
@@ -10,8 +11,8 @@ export function MediaItem({ item }: { item: Media }) {
     let extra = null
 
     switch (item.type) {
-        case "image":
-            content = (
+        case "image": {
+            const img = (
                 <img
                     src={item.src}
                     alt={tx(item.alt)}
@@ -21,6 +22,26 @@ export function MediaItem({ item }: { item: Media }) {
                     decoding="async"
                 />
             )
+            // hand-drawn notes sit on top of the image, positioned in %
+            content = item.notes?.length ? (
+                <div className="media-frame">
+                    {img}
+                    {item.notes.map((n, i) => (
+                        <Scribble
+                            key={i}
+                            src={n.src}
+                            size={n.size}
+                            width={`${n.width}%`}
+                            top={`${n.top}%`}
+                            left={`${n.left}%`}
+                            rotate={n.rotate}
+                            mobileScale={1}
+                        />
+                    ))}
+                </div>
+            ) : (
+                img
+            )
             if (item.full) {
                 extra = (
                     <a className="full-res" href={item.full} target="_blank" rel="noreferrer">
@@ -29,6 +50,7 @@ export function MediaItem({ item }: { item: Media }) {
                 )
             }
             break
+        }
         case "video":
             content = (
                 <video

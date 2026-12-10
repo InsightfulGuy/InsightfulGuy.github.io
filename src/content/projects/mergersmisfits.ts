@@ -80,6 +80,11 @@ const mergersmisfits: Project = {
                 },
                 width: 1916,
                 height: 1082,
+                // Hand-drawn notes on top of this image. top/left/width in % of the image.
+                // notes: [
+                //     { src: "/hand/note-title.webp", width: 22, top: 6, left: 70, rotate: -6 },
+                //     { src: "/hand/note-arrow.webp", width: 12, top: 60, left: 8, rotate: 10 },
+                // ],
                 caption: {
                     en: "Cover art: hand-drawn, zine-style title over the grey corporate skyline, with the cast as silhouettes.",
                     de: "Cover-Art: handgezeichneter Titel im Zine-Stil über der grauen Konzern-Skyline, davor die Figuren als Silhouetten.",
