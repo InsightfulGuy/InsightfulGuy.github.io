@@ -5,6 +5,10 @@ import RichText from "./RichText"
 import { StatusLabel } from "./ProjectPage"
 import { workHref } from "./router"
 import { skillGroups } from "./skills"
+import HeroPhoto from "./HeroPhoto"
+import Portrait from "./Portrait"
+import CcdCamera from "./CcdCamera"
+import "./visuals.css"
 
 const ArrowIcon = () => (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="icon">
@@ -73,7 +77,7 @@ export default function Home({ anchor }: { anchor?: string }) {
 
     return (
         <main id="main" tabIndex={-1}>
-            <section className="hero container" id="top">
+            <section className="hero container band band-olive" id="top">
                 <div className="hero-text">
                     <p className="kicker">{t("kicker")}</p>
                     <h1>
@@ -89,6 +93,7 @@ export default function Home({ anchor }: { anchor?: string }) {
                         </a>
                     </div>
                 </div>
+                <HeroPhoto />
             </section>
 
             <section className="section container" id="work" aria-labelledby="work-title">
@@ -96,10 +101,10 @@ export default function Home({ anchor }: { anchor?: string }) {
                 <WorkGrid />
             </section>
 
-            <section className="section container" id="about" aria-labelledby="about-title">
+            <section className="section container band band-olive" id="about" aria-labelledby="about-title">
                 <h2 id="about-title">{t("aboutTitle")}</h2>
-                <div className="about-layout">
-                    <div>
+                <div className="about-layout with-visual">
+                    <div className="about-main">
                         <p className="about-text">
                             <RichText text={t("aboutText")} />
                         </p>
@@ -112,6 +117,10 @@ export default function Home({ anchor }: { anchor?: string }) {
                             {t("githubLink")}
                         </a>
                     </div>
+                    <div className="about-visual">
+                        <Portrait />
+                        <CcdCamera />
+                    </div>
                     <dl className="skills-compact" aria-label={t("skillsTitle")}>
                         {skillGroups.map((g, i) => (
                             <div key={i} className={g.learning ? "learning" : undefined}>
@@ -123,7 +132,7 @@ export default function Home({ anchor }: { anchor?: string }) {
                 </div>
             </section>
 
-            <section className="section container contact" id="contact" aria-labelledby="contact-title">
+            <section className="section container contact band band-ink" id="contact" aria-labelledby="contact-title">
                 <h2 id="contact-title">{t("contactTitle")}</h2>
                 <p>
                     <RichText text={t("contactText")} />

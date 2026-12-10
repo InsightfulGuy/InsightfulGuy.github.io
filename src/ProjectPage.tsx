@@ -1,11 +1,13 @@
 import { useEffect } from "react"
 import type { Project, Section } from "./content/types"
 import { projects } from "./content"
-import { useLang } from "./i18n"
+import { useLang, type Localized } from "./i18n"
 import { MediaList } from "./Media"
 import Gallery from "./Gallery"
 import RichText from "./RichText"
 import { workHref } from "./router"
+import { Explorer, Points, Quote } from "./Blocks"
+import "./blocks.css"
 
 export function Paragraphs({ texts }: { texts: string[] }) {
     return (
@@ -26,23 +28,33 @@ export function StatusLabel({ status }: { status: Project["status"] }) {
 }
 
 type SectionId = "idea" | "process" | "outcome" | "people" | "reflection"
+const SECTION_IDS: SectionId[] = ["idea", "process", "outcome", "people", "reflection"]
 
 const isTodo = (text: string) => text.trimStart().startsWith("TODO")
+
+function visibleTexts(section: Section | undefined, tx: (v: Localized) => string) {
+    return (section?.text ?? [])
+        .map(tx)
+        .filter((s) => s.trim() !== "")
+        .filter((s) => import.meta.env.DEV || !isTodo(s))
+}
+
+function hasContent(section: Section | undefined, texts: string[]) {
+    return texts.length > 0 || !!section?.media?.length || !!section?.quote || !!section?.points || !!section?.explore
+}
 
 function ProjectSection({ id, section }: { id: SectionId; section?: Section }) {
     const { t, tx } = useLang()
     const titleKey = `section_${id}` as const
-    const texts = (section?.text ?? [])
-        .map(tx)
-        .filter((s) => s.trim() !== "")
-        .filter((s) => import.meta.env.DEV || !isTodo(s))
-    const hasMedia = !!section?.media?.length
+    const texts = visibleTexts(section, tx)
 
-    if (texts.length === 0 && !hasMedia) return null
+    if (!section || !hasContent(section, texts)) return null
 
     return (
         <section className="project-section" aria-labelledby={`sec-${id}`}>
-            <h2 id={`sec-${id}`}>{t(titleKey)}</h2>
+            <h2 id={`sec-${id}`} tabIndex={-1}>
+                {t(titleKey)}
+            </h2>
             <div className="prose">
                 {texts.map((text, i) => (
                     <p key={i} className={isTodo(text) ? "todo" : undefined}>
@@ -50,8 +62,37 @@ function ProjectSection({ id, section }: { id: SectionId; section?: Section }) {
                     </p>
                 ))}
             </div>
-            <MediaList items={section?.media} />
+            {section.quote && <Quote quote={section.quote} />}
+            {section.points && <Points points={section.points} />}
+            {section.explore && <Explorer data={section.explore} />}
+            <MediaList items={section.media} />
         </section>
+    )
+}
+
+/** Buttons to jump to a section. Buttons, not #links, because the hash is the router. */
+function SectionJump({ project }: { project: Project }) {
+    const { t, tx } = useLang()
+    const ids = SECTION_IDS.filter((id) => hasContent(project[id], visibleTexts(project[id], tx)))
+    if (ids.length < 3) return null
+
+    const jump = (id: SectionId) => {
+        const heading = document.getElementById(`sec-${id}`)
+        if (!heading) return
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        heading.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" })
+        heading.focus({ preventScroll: true })
+    }
+
+    return (
+        <nav className="section-jump" aria-label={t("onThisPage")}>
+            <span className="section-jump-label">{t("onThisPage")}</span>
+            {ids.map((id) => (
+                <button key={id} type="button" onClick={() => jump(id)}>
+                    {t(`section_${id}`)}
+                </button>
+            ))}
+        </nav>
     )
 }
 
@@ -125,6 +166,7 @@ export default function ProjectPage({ id }: { id: string }) {
                         ))}
                     </div>
                 )}
+                <SectionJump project={project} />
             </header>
 
             <ProjectSection id="idea" section={project.idea} />

@@ -1,0 +1,409 @@
+/*
+ * Project page extras: highlights, pull quote, numbered cards, the clickable
+ * image (explorer) and the "jump to section" row. Colours from index.css tokens.
+ */
+
+/* ==highlight== in text: a highlighter stroke behind the words, text stays ink */
+mark {
+    background: linear-gradient(transparent 52%, var(--rust-soft) 52%, var(--rust-soft) 92%, transparent 92%);
+    color: inherit;
+    padding: 0 2px;
+}
+
+/* ---------- jump to section ---------- */
+
+.section-jump {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.section-jump-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-right: 4px;
+    text-transform: uppercase;
+}
+
+.section-jump button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.section-jump button:hover {
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
+}
+
+/* headings get focus after a jump; no ring for that, it's not a control */
+.project-section h2:focus {
+    outline: none;
+}
+
+/* ---------- pull quote ---------- */
+
+.pull-quote {
+    /* rust block: everything on it is beige */
+    --text: var(--beige);
+    --muted: var(--beige);
+    --fill: var(--beige);
+    --focus: var(--beige);
+    background: var(--rust);
+    border-radius: var(--radius);
+    color: var(--text);
+    margin-top: 28px;
+    padding: 26px 30px 28px;
+    position: relative;
+    transform: rotate(-0.6deg);
+}
+
+.pull-quote blockquote {
+    margin: 10px 0 0;
+}
+
+.pull-quote blockquote p {
+    font-family: var(--display);
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pull-quote blockquote p::before {
+    content: '“';
+}
+
+.pull-quote blockquote p::after {
+    content: '”';
+}
+
+.pull-quote-note {
+    font-size: 16px;
+    margin-top: 14px;
+    max-width: 38rem;
+}
+
+.pull-quote mark {
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* ---------- numbered cards ---------- */
+
+.points {
+    margin-top: 32px;
+}
+
+.points-title {
+    color: var(--heading);
+    font-family: var(--display);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.points-list {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.point {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px 16px;
+    transition: transform 0.15s;
+}
+
+.point:hover {
+    transform: translateY(-2px) rotate(-0.5deg);
+}
+
+.point-num {
+    color: transparent;
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    -webkit-text-stroke: 1.2px var(--rust);
+}
+
+.point strong {
+    font-family: var(--display);
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.point-text {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* a bit of colour: every 2nd card soft rust, every 3rd olive (beige text, no rust on olive) */
+.point:nth-child(3n + 2) {
+    background: var(--rust-soft);
+    border-color: transparent;
+}
+
+.point:nth-child(3n + 2) .point-text {
+    color: var(--ink);
+}
+
+.point:nth-child(3n) {
+    background: var(--olive);
+    border-color: transparent;
+    color: var(--beige);
+}
+
+.point:nth-child(3n) .point-num {
+    -webkit-text-stroke-color: var(--beige);
+}
+
+.point:nth-child(3n) .point-text {
+    color: #cfc8b0;
+}
+
+/* ---------- explorer (image with clickable spots) ---------- */
+
+.explore {
+    margin-top: 32px;
+}
+
+.explore-intro {
+    font-size: 17px;
+    margin-bottom: 18px;
+    max-width: 40rem;
+}
+
+.explore-figure {
+    margin: 0;
+}
+
+.explore-stage {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+}
+
+.explore-pic {
+    position: relative;
+}
+
+.explore-stage img {
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.explore-spots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.spot {
+    background: transparent;
+    border: 2px dashed transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.spot:hover,
+.spot[aria-pressed='true'] {
+    background: rgb(180 71 44 / 0.08);
+    border-color: var(--rust);
+}
+
+.spot:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 2px;
+}
+
+/* numbered dot so people see there's something to hover/tap, kept off the drawings */
+.spot-dot {
+    align-items: center;
+    animation: spot-pulse 2.4s ease-in-out infinite;
+    background: var(--rust);
+    border: 2px solid var(--beige);
+    border-radius: 50%;
+    color: var(--beige);
+    display: flex;
+    font-size: 12px;
+    font-weight: 700;
+    height: 26px;
+    justify-content: center;
+    left: 100%;
+    position: absolute;
+    /* centred on its point; the point is set per spot in the content file */
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 26px;
+}
+
+.spot[aria-pressed='true'] .spot-dot {
+    animation: none;
+    background: var(--ink);
+}
+
+@keyframes spot-pulse {
+    50% {
+        box-shadow: 0 0 0 6px rgb(180 71 44 / 0.25);
+    }
+}
+
+/* text card in the empty bottom-right corner of the image */
+.explore-panel {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    bottom: 3%;
+    box-shadow: 5px 5px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    left: 40%;
+    line-height: 1.5;
+    /* sits in the empty corner, grows upwards for long texts */
+    max-height: 76%;
+    min-height: 40%;
+    overflow-y: auto;
+    padding: 14px 18px 16px;
+    position: absolute;
+    right: 3%;
+}
+
+.explore-panel h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 8px 0 4px;
+}
+
+.explore-hook {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.explore-hint {
+    color: var(--muted);
+    font-size: 15px;
+    margin: auto;
+    text-align: center;
+}
+
+.explore-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge {
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    text-transform: uppercase;
+}
+
+.badge-outline {
+    border: 1.5px solid var(--ink);
+    padding: 1.5px 8.5px;
+}
+
+.tone-sand.badge {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.tone-soft.badge {
+    background: var(--rust-soft);
+    color: var(--ink);
+}
+
+.tone-rust.badge {
+    background: var(--rust);
+    color: var(--beige);
+}
+
+.tone-olive.badge {
+    background: var(--olive);
+    color: var(--beige);
+}
+
+.tone-ink.badge {
+    background: var(--ink);
+    color: var(--beige);
+}
+
+.explore-figure figcaption {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* phones: card goes below the picture, dots get smaller */
+@media (max-width: 760px) {
+    .explore-stage {
+        overflow: visible;
+    }
+
+    .explore-stage img {
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .explore-panel {
+        border-radius: 0 0 var(--radius) var(--radius);
+        border-width: 2px 0 0;
+        box-shadow: none;
+        max-height: none;
+        min-height: 150px;
+        position: static;
+    }
+
+    .spot-dot {
+        border-width: 1.5px;
+        font-size: 9px;
+        height: 17px;
+        width: 17px;
+    }
+
+    .pull-quote {
+        padding: 22px 20px 24px;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spot-dot {
+        animation: none;
+    }
+
+    .point:hover {
+        transform: none;
+    }
+}

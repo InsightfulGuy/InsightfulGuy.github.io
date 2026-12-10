@@ -48,7 +48,7 @@ function App() {
                 {t("skip")}
             </a>
 
-            <header className="topbar">
+            <header className="topbar band-olive">
                 <div className="container topbar-inner">
                     <a className="brand" href="#/" aria-label={t("homeLink")}>
                         <img
@@ -76,7 +76,7 @@ function App() {
                 <Home anchor={route.anchor} />
             )}
 
-            <footer className="container footer">
+            <footer className="container footer band band-ink">
                 <span>© {year} Tristan Evans</span>
                 <span>{t("builtWith")}</span>
             </footer>

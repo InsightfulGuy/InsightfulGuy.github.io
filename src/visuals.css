@@ -1,0 +1,406 @@
+/*
+ * Hero photo, cut-out portrait and the CCD camera.
+ * Uses the tokens from index.css. Selectors that change existing layout are a bit
+ * more specific on purpose, because this file loads before index.css.
+ */
+
+.sr-only {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+/* ---------- hero photo (duotone) ---------- */
+
+.hero-photo {
+    flex: 0 0 min(36%, 340px);
+    margin: 0;
+    position: relative;
+}
+
+.hero-photo img {
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    display: block;
+    filter: url(#hero-duotone);
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* holds the <filter>, takes no space */
+.svg-defs {
+    height: 0;
+    overflow: hidden;
+    position: absolute;
+    width: 0;
+}
+
+.sparkle {
+    fill: var(--fill);
+    pointer-events: none;
+    position: absolute;
+}
+
+.sparkle-1 {
+    left: -22px;
+    top: -20px;
+    width: 42px;
+}
+
+.sparkle-2 {
+    right: -14px;
+    top: 18%;
+    width: 22px;
+}
+
+.sparkle-3 {
+    bottom: -16px;
+    right: 24%;
+    width: 30px;
+}
+
+/* ---------- about layout with the visual column ---------- */
+
+.about-layout.with-visual {
+    align-items: start;
+    grid-template-areas:
+        'main visual'
+        'skills visual';
+    grid-template-columns: 1fr 1fr;
+}
+
+.with-visual .about-main {
+    grid-area: main;
+}
+
+.with-visual .about-visual {
+    grid-area: visual;
+}
+
+.with-visual .skills-compact {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    grid-area: skills;
+    padding-left: 0;
+    padding-top: 20px;
+}
+
+.about-visual {
+    display: grid;
+    justify-items: center;
+    padding: 28px 40px 88px;
+    position: relative;
+}
+
+/* ---------- cut-out portrait ---------- */
+
+.portrait {
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    position: relative;
+    width: min(100%, 320px);
+}
+
+/* shorter than the photo, so the head sticks out over the top edge */
+.portrait-frame {
+    background: var(--olive-deep);
+    border: 2px solid var(--beige);
+    border-radius: 6px;
+    inset: 26% 0 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+.portrait-circle {
+    aspect-ratio: 1;
+    background: var(--rust-soft);
+    border-radius: 50%;
+    left: 50%;
+    position: absolute;
+    top: 6%;
+    transform: translateX(-50%);
+    width: 74%;
+}
+
+.portrait-photo {
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    object-fit: contain;
+    object-position: center bottom;
+    position: absolute;
+    width: 100%;
+}
+
+.portrait-pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pill {
+    background: var(--fill);
+    border-radius: 999px;
+    box-shadow: 0 6px 14px -8px rgb(23 23 15 / 0.6);
+    color: var(--on-fill);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    max-width: 70%;
+    padding: 7px 15px;
+    position: absolute;
+    z-index: 2;
+}
+
+.pill-1 {
+    left: -16%;
+    top: 54%;
+    transform: rotate(-4deg);
+}
+
+.pill-2 {
+    right: -18%;
+    top: 34%;
+    transform: rotate(3deg);
+}
+
+/* left side, so the camera (bottom right) doesn't cover it */
+.pill-3 {
+    left: -12%;
+    top: 78%;
+    transform: rotate(-2deg);
+}
+
+/* ---------- CCD camera ---------- */
+
+.ccd {
+    bottom: 0;
+    margin: 0;
+    position: absolute;
+    right: -4%;
+    transform: rotate(-7deg);
+    width: 60%;
+    z-index: 3;
+}
+
+.ccd-float {
+    animation: ccd-float 5s ease-in-out infinite alternate;
+}
+
+@keyframes ccd-float {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    to {
+        transform: translateY(-10px) rotate(1.5deg);
+    }
+}
+
+.ccd-body {
+    border-radius: 12px;
+    position: relative;
+    width: 100%;
+}
+
+.ccd-body:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 6px;
+}
+
+.ccd-camera {
+    display: block;
+    filter: drop-shadow(0 14px 18px rgb(23 23 15 / 0.45));
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+}
+
+/* no camera.webp yet: a simple body drawn in CSS */
+.ccd-drawn {
+    background: linear-gradient(160deg, #3a3a32, #22221b);
+    border: 2px solid #11110c;
+    border-radius: 9% / 13%;
+    box-shadow:
+        inset 0 2px 0 rgb(255 255 255 / 0.08),
+        0 16px 24px -12px rgb(23 23 15 / 0.7);
+}
+
+.ccd-screen {
+    background: #0d0d0a;
+    border-radius: 3px;
+    overflow: hidden;
+    position: absolute;
+}
+
+.ccd-drawn .ccd-screen {
+    box-shadow: 0 0 0 4px #15150f;
+}
+
+.ccd-photo {
+    animation: ccd-fade 0.35s ease;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+}
+
+@keyframes ccd-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* photo file missing: show its alt text on a striped screen */
+.ccd-empty {
+    align-items: center;
+    background: repeating-linear-gradient(135deg, #1b1b15 0 8px, #22221b 8px 16px);
+    color: #b4ae98;
+    display: flex;
+    font-size: 11px;
+    justify-content: center;
+    line-height: 1.35;
+    padding: 10%;
+    text-align: center;
+}
+
+.ccd-counter {
+    background: rgb(0 0 0 / 0.5);
+    bottom: 5%;
+    color: var(--beige);
+    font: 600 10px/1 ui-monospace, 'Cascadia Mono', monospace;
+    padding: 3px 5px;
+    position: absolute;
+    right: 4%;
+}
+
+/* sits on top of the camera's real buttons; invisible until focused */
+.ccd-btn {
+    aspect-ratio: 1;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: transparent;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+}
+
+/* bigger tap area than the button itself */
+.ccd-btn::after {
+    content: '';
+    inset: -10px;
+    position: absolute;
+}
+
+.ccd-btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.ccd-btn:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.ccd-drawn .ccd-btn {
+    background: #4a4a40;
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.35);
+    color: var(--beige);
+    font-size: clamp(14px, 2.4vw, 20px);
+    line-height: 1;
+}
+
+.ccd-drawn .ccd-btn:hover {
+    background: var(--fill);
+    color: var(--on-fill);
+}
+
+.ccd-caption {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 760px) {
+    .hero.hero {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-photo {
+        align-self: center;
+        flex: none;
+        width: min(72%, 260px);
+    }
+
+    .about-layout.with-visual {
+        grid-template-areas:
+            'main'
+            'visual'
+            'skills';
+        grid-template-columns: 1fr;
+    }
+
+    .about-visual {
+        padding: 20px 0 8px;
+    }
+
+    .portrait {
+        width: min(72%, 260px);
+    }
+
+    /* keep the pills on the sides and bottom, away from the face, and inside the screen */
+    .pill {
+        font-size: 12px;
+        max-width: 62%;
+        padding: 6px 12px;
+    }
+
+    .pill-1 {
+        left: -8%;
+        top: 62%;
+    }
+
+    .pill-2 {
+        right: -8%;
+        top: 44%;
+    }
+
+    .pill-3 {
+        bottom: -4%;
+        left: 12%;
+        top: auto;
+    }
+
+    /* camera goes below the portrait, still tappable */
+    .ccd {
+        margin-top: 44px;
+        position: relative;
+        right: auto;
+        transform: rotate(-4deg);
+        width: min(86%, 320px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ccd-float,
+    .ccd-photo {
+        animation: none;
+    }
+}

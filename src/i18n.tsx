@@ -32,6 +32,7 @@ const en = {
     heroDesignIntro:
         "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music and draw in a messy zine/collage style. What interests me most is the moment where code, image and sound meet the person using them.",
     viewWork: "View personal projects",
+    heroPhotoAlt: "Tristan at the drums, motion-blurred",
 
     workTitle: "Personal Projects",
     statusWip: "Work in progress",
@@ -56,9 +57,24 @@ const en = {
 
     aboutTitle: "About",
     aboutText:
-        "I like building things that line up with my interests. At work that's web apps and backend code; at home it's Indie Games, recording songs and whatever media I'm into at the moment :)",
+        "I like building things that line up with my interests. At work that's web apps and backend code; at home it's Indie Games, recording songs and whatever media I'm into at the moment" +
+        ". Otherwise I really got into photography and I want to somehow implement it into a project someday :)",
     skillsTitle: "Skills",
     githubLink: "More code and programming portfolio on GitHub ↗",
+    portraitAlt: "Tristan, cut-out portrait from the shoulders up",
+    portraitPillsLabel: "About me in short",
+    portraitPill1: "PLACEHOLDER pill 1",
+    portraitPill2: "PLACEHOLDER pill 2",
+    portraitPill3: "PLACEHOLDER pill 3",
+    ccdLabel: "My CCD camera with my photos. Use the arrow keys to flip through them.",
+    ccdRole: "photo viewer",
+    ccdPrev: "Previous photo",
+    ccdNext: "Next photo",
+    ccdPosition: "Photo {n} of {total}",
+    ccdNoPhotos: "No photos yet",
+    exploreLabel: "Characters in the picture",
+    exploreHint: "Hover over a character or tap one to meet them.",
+    onThisPage: "On this page",
 
     close: "Close",
     video: "Video",
@@ -87,6 +103,7 @@ const de: Dict = {
     heroDesignIntro:
         "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne im Zine- und Collage-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     viewWork: "Arbeiten ansehen",
+    heroPhotoAlt: "Tristan am Schlagzeug, mit Bewegungsunschärfe",
 
     workTitle: "Arbeiten",
     statusWip: "In Arbeit",
@@ -114,6 +131,20 @@ const de: Dict = {
         "Ich baue gerne Dinge, die zu meinen Interessen passen. Bei der Arbeit sind das Webanwendungen und Backend-Code, zu Hause Indie Games, eigene Songs und das Medienprojekt, das mich gerade begeistert.",
     skillsTitle: "Skills",
     githubLink: "Mehr Code auf GitHub ↗",
+    portraitAlt: "Tristan, freigestelltes Porträt ab den Schultern",
+    portraitPillsLabel: "Kurz über mich",
+    portraitPill1: "PLATZHALTER Pill 1",
+    portraitPill2: "PLATZHALTER Pill 2",
+    portraitPill3: "PLATZHALTER Pill 3",
+    ccdLabel: "Meine CCD-Kamera mit meinen Fotos. Mit den Pfeiltasten blättern.",
+    ccdRole: "Fotobetrachter",
+    ccdPrev: "Vorheriges Foto",
+    ccdNext: "Nächstes Foto",
+    ccdPosition: "Foto {n} von {total}",
+    ccdNoPhotos: "Noch keine Fotos",
+    exploreLabel: "Figuren im Bild",
+    exploreHint: "Fahr mit der Maus über eine Figur oder tippe sie an.",
+    onThisPage: "Auf dieser Seite",
 
     close: "Schliessen",
     video: "Video",

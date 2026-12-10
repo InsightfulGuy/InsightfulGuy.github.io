@@ -39,9 +39,55 @@ export type Media =
     caption?: Localized
 }
 
+/** Colour of a card or badge. All from the site palette. */
+export type Tone = "sand" | "soft" | "rust" | "olive" | "ink"
+
+/** One big highlighted sentence, shown after the paragraphs. */
+export type Quote = {
+    /** Small label above, e.g. "My main design rule". */
+    kicker?: Localized
+    text: Localized
+    /** Optional normal-size sentence below. */
+    note?: Localized
+}
+
+/** Short numbered cards instead of a long sentence with lots of "·". */
+export type Points = {
+    title?: Localized
+    items: { title: Localized; text?: Localized }[]
+}
+
+/** A clickable area on an explorer image, e.g. one character in a lineup. */
+export type Spot = {
+    name: Localized
+    /** Badge, e.g. "Worker" or "Boss". */
+    kind: Localized
+    tone?: Tone
+    /** Second, outlined badge, e.g. "Can be freed". */
+    status?: Localized
+    /** First line, a bit bigger. */
+    hook: Localized
+    text: Localized
+    /** Area on the image in % of its size: [left, top, width, height]. */
+    box: [number, number, number, number]
+    /** Where the number dot goes, in % of the image: [x, y]. Pick an empty spot. Default: top-right of the box. */
+    dot?: [number, number]
+}
+
+/** Image with spots: hover (mouse) or tap (touch) a spot to show its text. */
+export type Explorer = {
+    intro?: Localized
+    image: Image & { caption?: Localized }
+    spots: Spot[]
+}
+
+/** Order on the page: text, quote, points, explorer, media. */
 export type Section = {
-    /** Paragraphs. */
+    /** Paragraphs. Wrap words in ==double equals== to highlight them. */
     text?: Localized[]
+    quote?: Quote
+    points?: Points
+    explore?: Explorer
     media?: Media[]
 }
 

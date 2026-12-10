@@ -23,7 +23,7 @@ const mapvent: Project = {
     idea: {
         text: [
             {
-                en: "Mapvent is a small Google Maps replacement for Zürich: a map with public transport directions, my own calendar events, and Zürich's events on the side.",
+                en: "Mapvent is a small Google Maps replacement for Zürich: a map with public transport directions, my own calendar events, and Zürich's events on the side. This Google Maps replacement removes also a lot of bloat that is usually on there, which usually annoys me a bit.",
                 de: "Mapvent ist ein kleiner Google-Maps-Ersatz für Zürich: eine Karte mit ÖV-Verbindungen, meinen eigenen Kalender-Terminen und Events in Zürich nebenbei.",
             },
             {
