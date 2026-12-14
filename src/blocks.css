@@ -131,11 +131,6 @@ mark {
     flex-direction: column;
     gap: 4px;
     padding: 14px 16px 16px;
-    transition: transform 0.15s;
-}
-
-.point:hover {
-    transform: translateY(-2px) rotate(-0.5deg);
 }
 
 .point-num {
@@ -179,7 +174,7 @@ mark {
 }
 
 .point:nth-child(3n) .point-text {
-    color: #cfc8b0;
+    color: #b9b4a8;
 }
 
 /* ---------- explorer (image with clickable spots) ---------- */
@@ -233,7 +228,7 @@ mark {
 
 .spot:hover,
 .spot[aria-pressed='true'] {
-    background: rgb(180 71 44 / 0.08);
+    background: rgb(200 26 102 / 0.08);
     border-color: var(--rust);
 }
 
@@ -245,7 +240,6 @@ mark {
 /* numbered dot so people see there's something to hover/tap, kept off the drawings */
 .spot-dot {
     align-items: center;
-    animation: spot-pulse 2.4s ease-in-out infinite;
     background: var(--rust);
     border: 2px solid var(--beige);
     border-radius: 50%;
@@ -264,14 +258,7 @@ mark {
 }
 
 .spot[aria-pressed='true'] .spot-dot {
-    animation: none;
     background: var(--ink);
-}
-
-@keyframes spot-pulse {
-    50% {
-        box-shadow: 0 0 0 6px rgb(180 71 44 / 0.25);
-    }
 }
 
 /* text card in the empty bottom-right corner of the image */
@@ -407,3 +394,32 @@ mark {
         transform: none;
     }
 }
+
+/* ---------- cover banner ---------- */
+
+/* full width, even though the page itself is a narrow column */
+.project-page .project-banner {
+    background: var(--paper);
+    height: clamp(200px, 30vw, 400px);
+    margin: 22px calc(50% - 50vw) 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-banner img {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+}
+
+/* square covers: whole image in the middle, the sides get its corner colour */
+.project-banner.is-contained .banner-img {
+    object-fit: contain;
+}
+
+.project-page .project-header.has-banner {
+    padding-top: 32px;
+}
+

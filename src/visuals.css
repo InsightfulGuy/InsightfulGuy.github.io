@@ -16,56 +16,6 @@
     width: 1px;
 }
 
-/* ---------- hero photo (duotone) ---------- */
-
-.hero-photo {
-    flex: 0 0 min(36%, 340px);
-    margin: 0;
-    position: relative;
-}
-
-.hero-photo img {
-    aspect-ratio: 4 / 5;
-    border-radius: 6px;
-    display: block;
-    filter: url(#hero-duotone);
-    height: auto;
-    object-fit: cover;
-    width: 100%;
-}
-
-/* holds the <filter>, takes no space */
-.svg-defs {
-    height: 0;
-    overflow: hidden;
-    position: absolute;
-    width: 0;
-}
-
-.sparkle {
-    fill: var(--fill);
-    pointer-events: none;
-    position: absolute;
-}
-
-.sparkle-1 {
-    left: -22px;
-    top: -20px;
-    width: 42px;
-}
-
-.sparkle-2 {
-    right: -14px;
-    top: 18%;
-    width: 22px;
-}
-
-.sparkle-3 {
-    bottom: -16px;
-    right: 24%;
-    width: 30px;
-}
-
 /* ---------- about layout with the visual column ---------- */
 
 .about-layout.with-visual {
@@ -188,20 +138,6 @@
     transform: rotate(-7deg);
     width: 60%;
     z-index: 3;
-}
-
-.ccd-float {
-    animation: ccd-float 5s ease-in-out infinite alternate;
-}
-
-@keyframes ccd-float {
-    from {
-        transform: translateY(0) rotate(-1deg);
-    }
-
-    to {
-        transform: translateY(-10px) rotate(1.5deg);
-    }
 }
 
 .ccd-body {
@@ -338,17 +274,6 @@
 /* ---------- phones ---------- */
 
 @media (max-width: 760px) {
-    .hero.hero {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .hero-photo {
-        align-self: center;
-        flex: none;
-        width: min(72%, 260px);
-    }
-
     .about-layout.with-visual {
         grid-template-areas:
             'main'
@@ -399,7 +324,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ccd-float,
     .ccd-photo {
         animation: none;
     }

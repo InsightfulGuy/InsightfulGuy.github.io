@@ -104,7 +104,8 @@ export default function CcdCamera() {
                             />
                         ) : (
                             <span key={`empty-${index}`} className="ccd-photo ccd-empty">
-                                {photo ? tx(photo.alt) : t("ccdNoPhotos")}
+                                {/* no photos yet: a dark screen, the text is only for screen readers */}
+                                {photo ? tx(photo.alt) : <span className="sr-only">{t("ccdNoPhotos")}</span>}
                             </span>
                         )}
                         {count > 0 && (

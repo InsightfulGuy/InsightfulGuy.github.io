@@ -12,19 +12,12 @@ export type CcdPhoto = {
     height: number
 }
 
-export const ccdPhotos: CcdPhoto[] = [
-    {
-        src: "/me/ccd/01.webp",
-        alt: { en: "PLACEHOLDER: describe photo 1", de: "PLATZHALTER: Foto 1 beschreiben" },
-        caption: { en: "PLACEHOLDER: caption 1", de: "PLATZHALTER: Bildtext 1" },
-        width: 1200,
-        height: 900,
-    },
-    {
-        src: "/me/ccd/02.webp",
-        alt: { en: "PLACEHOLDER: describe photo 2", de: "PLATZHALTER: Foto 2 beschreiben" },
-        caption: { en: "PLACEHOLDER: caption 2", de: "PLATZHALTER: Bildtext 2" },
-        width: 1200,
-        height: 900,
-    },
-]
+// empty for now: the camera screen just stays dark. Example entry:
+// {
+//     src: "/me/ccd/01.webp",
+//     alt: { en: "What's in the photo", de: "Was auf dem Foto ist" },
+//     caption: { en: "Short caption", de: "Kurzer Bildtext" },
+//     width: 1200,
+//     height: 900,
+// },
+export const ccdPhotos: CcdPhoto[] = []

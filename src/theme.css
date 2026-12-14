@@ -1,0 +1,486 @@
+/*
+ * Comic book + retro game theme. Loaded after index.css, only overrides.
+ *
+ * Dark version: charcoal pages, light text, black ink outlines, muted accents.
+ * Contrast (WCAG AA, 4.5:1 for normal text):
+ *   text #ece8df on page #1c1b19 14:1, on cards #262521 12.6:1, on #121211 15.3:1
+ *   muted #c8c3b8 on those 8.7:1 or more
+ *   ink #161514 on rose 7.2:1, teal 8.5:1, mustard 9.8:1, lavender 6.8:1
+ *   -> accents are fills with dark ink text, light text never sits on an accent.
+ *
+ * One accent per section (--pop), one per project (set in accent.ts).
+ * The old token names stay so the other files keep working.
+ */
+:root {
+    --paper-white: #ece8df; /* light text colour */
+    --pink: #d88ea3; /* dusty rose */
+    --cyan: #7fbcb9; /* muted teal */
+    --yellow: #d6bc6a; /* soft mustard */
+    --purple: #a595d4; /* lavender */
+    --pop: var(--pink);
+
+    --beige: var(--paper-white);
+    --sand: #2e2c28;
+    --ink: #161514; /* outlines, shadows and text on accents */
+    --olive: #121211;
+    --olive-deep: #0b0b0a;
+    --rust: var(--pink);
+    --rust-dark: var(--pink);
+    --rust-soft: var(--yellow);
+
+    --bg: #1c1b19;
+    --surface: #262521;
+    --text: var(--paper-white);
+    --muted: #c8c3b8;
+    --border: #3a3834;
+    --ink-line: var(--ink);
+    --heading: var(--paper-white);
+    --accent: var(--paper-white);
+    --focus: var(--paper-white);
+    --paper: #2a2925;
+    --on-fill: var(--ink);
+
+    color-scheme: dark;
+
+    --display: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+    --pixel: 'Press Start 2P', ui-monospace, monospace;
+    --radius: 0;
+    --line: 3px solid var(--ink);
+    --shadow: 4px 4px 0 #000000;
+}
+
+/* the old "light" bands: same dark page */
+.band-olive {
+    --bg: #1c1b19;
+    --surface: #262521;
+    --text: var(--paper-white);
+    --muted: #c8c3b8;
+    --border: #3a3834;
+    --ink-line: var(--ink);
+    --heading: var(--paper-white);
+    --accent: var(--paper-white);
+    --focus: var(--paper-white);
+    --paper: #2a2925;
+    --on-fill: var(--ink);
+}
+
+/* the black band (contact, footer): a shade darker, like a back cover */
+.band-ink {
+    --bg: #121211;
+    --surface: #1f1e1b;
+    --text: var(--paper-white);
+    --muted: #c8c3b8;
+    --border: #33312d;
+    --ink-line: var(--ink);
+    --heading: var(--paper-white);
+    --accent: var(--paper-white);
+    --focus: var(--paper-white);
+    --paper: #1f1e1b;
+    --on-fill: var(--ink);
+}
+
+/* one accent per section */
+.topbar,
+.hero {
+    --pop: var(--pink);
+}
+
+#work {
+    --pop: var(--yellow);
+}
+
+#about {
+    --pop: var(--cyan);
+}
+
+#contact {
+    --pop: var(--purple);
+}
+
+/* --fill has to be set where --pop is known, so every accent holder repeats it */
+.topbar,
+.hero,
+#work,
+#about,
+#contact,
+.project-page,
+.work-grid > li {
+    --fill: var(--pop);
+    --fill-hover: var(--pop);
+    --on-fill: var(--ink);
+}
+
+.topbar {
+    border-bottom: 2px solid var(--border);
+}
+
+/* ---------- halftone, only behind the hero and the sections ---------- */
+
+.hero,
+.section {
+    isolation: isolate;
+    position: relative;
+}
+
+.hero::before,
+.section::before {
+    background-image: radial-gradient(rgb(236 232 223 / 0.035) 1.2px, transparent 1.6px);
+    background-size: 7px 7px;
+    content: '';
+    inset: 0 calc(50% - 50vw);
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+}
+
+.band-ink.section::before {
+    background-image: radial-gradient(rgb(236 232 223 / 0.03) 1.2px, transparent 1.6px);
+}
+
+/* ---------- type ---------- */
+
+h1,
+h2,
+h3,
+.hero h1,
+.section h2,
+.project-title,
+.project-section h2,
+.work-body h3,
+.project-nav strong,
+.points-title,
+.point strong,
+.explore-panel h3,
+.pull-quote blockquote p {
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.08;
+    text-transform: uppercase;
+}
+
+.work-body h3 {
+    font-size: 26px;
+}
+
+.project-section h2 {
+    font-size: 34px;
+}
+
+/* small labels, tags and numbers: pixel font, never for sentences */
+.kicker,
+.card-type,
+.status,
+.tag,
+.back-link,
+.project-meta dt,
+.skills-compact dt,
+.project-nav span,
+.footer,
+.lang-switch button,
+.section-jump-label,
+.badge {
+    font-family: var(--pixel);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.kicker::before {
+    content: '▶ ';
+}
+
+/* highlighter in the section's accent */
+mark {
+    background: var(--pop);
+    color: var(--ink);
+    padding: 0 0.15em;
+}
+
+/* ---------- speech bubble (hero) ---------- */
+
+.hero .hero-title.bubble {
+    border: var(--line);
+    box-shadow: var(--shadow);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.15;
+}
+
+.bubble::after {
+    border-bottom: var(--line);
+    border-right: var(--line);
+    bottom: -14px;
+}
+
+/* ---------- section titles: slanted "VS." banner ---------- */
+
+.caption-title.caption-title {
+    color: var(--ink);
+    display: inline-block;
+    font-size: clamp(30px, 4vw, 44px);
+    isolation: isolate;
+    margin-left: 12px;
+    padding: 0.18em 0.75em 0.1em;
+    position: relative;
+}
+
+.caption-title.caption-title::before {
+    background: var(--pop);
+    border: var(--line);
+    box-shadow: var(--shadow);
+    content: '';
+    inset: 0;
+    position: absolute;
+    transform: skewX(-14deg);
+    z-index: -1;
+}
+
+.band-ink .caption-title.caption-title::before {
+    box-shadow: 4px 4px 0 #000000;
+}
+
+.contact .caption-title {
+    align-self: flex-start;
+}
+
+.project-title.caption-title {
+    font-size: clamp(36px, 5vw, 56px);
+}
+
+/* ---------- buttons: game buttons that press down ---------- */
+
+.btn {
+    border: var(--line);
+    border-color: var(--ink-line);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink-line);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: none;
+}
+
+.btn-primary,
+.btn-primary:hover {
+    background: var(--fill);
+    border-color: var(--ink-line);
+    color: var(--ink);
+}
+
+.btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn:active {
+    box-shadow: 0 0 0 var(--ink-line);
+    transform: translate(3px, 3px);
+}
+
+.lang-switch {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+}
+
+.tag,
+.section-jump button {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    color: var(--text);
+}
+
+.section-jump button:hover {
+    background: var(--fill);
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+/* ---------- project cards: comic panels ---------- */
+
+.work-card {
+    background: var(--surface);
+    border: var(--line);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: none;
+}
+
+.work-card:hover {
+    border-color: var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* each project has its own accent behind its picture or number */
+.work-grid .work-thumb,
+.work-grid .work-thumb.pinned {
+    background: var(--pop);
+    border-bottom: var(--line);
+}
+
+.work-thumb-empty.work-thumb-empty {
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: 40px;
+    font-weight: 400;
+    -webkit-text-stroke: 0;
+}
+
+.pinned .pin > img:not(.scribble) {
+    border: var(--line);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- "work in progress" as a health bar ---------- */
+
+.status-wip::before {
+    content: none;
+}
+
+.hp {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    display: inline-flex;
+    gap: 2px;
+    margin-right: 8px;
+    padding: 2px;
+    vertical-align: -3px;
+}
+
+.hp i {
+    background: var(--pop);
+    border: 1px solid var(--ink);
+    display: block;
+    height: 9px;
+    width: 7px;
+}
+
+/* 3 of 5 filled: halfway there */
+.hp i:nth-child(n + 4) {
+    background: transparent;
+    border-color: var(--border);
+}
+
+/* ---------- images: ink outlines, square corners ---------- */
+
+.media img:not(.scribble),
+.explore-pic > img {
+    border: var(--line);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+}
+
+.project-page .project-banner {
+    border-block: var(--line);
+}
+
+.portrait-circle {
+    background: var(--pop);
+}
+
+@media (min-width: 761px) {
+    .pill-3 {
+        left: -10%;
+        top: 9%;
+    }
+}
+
+.pill {
+    background: var(--fill);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* ---------- project page blocks ---------- */
+
+.pull-quote {
+    --text: var(--ink);
+    --muted: var(--ink);
+    --fill: var(--ink);
+    --focus: var(--ink);
+    background: var(--pop);
+    border: var(--line);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+}
+
+.point {
+    border: var(--line);
+    border-radius: 0;
+}
+
+.point:nth-child(3n + 2) {
+    background: var(--pop);
+    border-color: var(--ink);
+}
+
+.point:nth-child(3n) {
+    border-color: var(--ink);
+}
+
+.point:nth-child(3n) .point-text {
+    color: var(--paper-white);
+}
+
+.point-num {
+    color: var(--text);
+    font-family: var(--pixel);
+    font-size: 14px;
+    font-weight: 400;
+    -webkit-text-stroke: 0;
+}
+
+.point:nth-child(3n) .point-num {
+    color: var(--paper-white);
+}
+
+.point:nth-child(3n + 2) .point-num,
+.point:nth-child(3n + 2) strong {
+    color: var(--ink);
+}
+
+.spot:hover,
+.spot[aria-pressed='true'] {
+    background: rgb(236 232 223 / 0.08);
+    border-color: var(--paper-white);
+}
+
+.spot-dot {
+    background: var(--pop);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.spot[aria-pressed='true'] .spot-dot {
+    color: var(--paper-white);
+}
+
+.explore-panel {
+    border: var(--line);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+}
+
+.tone-rust.badge {
+    background: var(--pop);
+    color: var(--ink);
+}
+
+.tone-soft.badge,
+.tone-sand.badge {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    color: var(--text);
+}
+

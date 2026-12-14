@@ -1,5 +1,5 @@
-import { useEffect } from "react"
-import type { Project, Section } from "./content/types"
+import { useEffect, useState, type SyntheticEvent } from "react"
+import type { Image, Project, Section } from "./content/types"
 import { projects } from "./content"
 import { useLang, type Localized } from "./i18n"
 import { MediaList } from "./Media"
@@ -8,6 +8,7 @@ import RichText from "./RichText"
 import { workHref } from "./router"
 import { Explorer, Points, Quote } from "./Blocks"
 import "./blocks.css"
+import { accentStyle } from "./accent"
 
 export function Paragraphs({ texts }: { texts: string[] }) {
     return (
@@ -24,7 +25,19 @@ export function Paragraphs({ texts }: { texts: string[] }) {
 export function StatusLabel({ status }: { status: Project["status"] }) {
     const { t } = useLang()
     if (status !== "wip") return null
-    return <span className="status">{t("statusWip")}</span>
+    return (
+        <span className="status status-wip">
+            {/* a little health bar, 3 of 5: halfway there */}
+            <span className="hp" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+            </span>
+            {t("statusWip")}
+        </span>
+    )
 }
 
 type SectionId = "idea" | "process" | "outcome" | "people" | "reflection"
@@ -96,6 +109,49 @@ function SectionJump({ project }: { project: Project }) {
     )
 }
 
+/** Colour of the image's top-left pixel, so a square cover can blend into the banner. */
+function cornerColour(img: HTMLImageElement) {
+    try {
+        const canvas = document.createElement("canvas")
+        canvas.width = canvas.height = 1
+        const ctx = canvas.getContext("2d")
+        if (!ctx) return undefined
+        ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1)
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data
+        return a > 0 ? `rgb(${r} ${g} ${b})` : undefined
+    } catch {
+        return undefined // e.g. an image from another site
+    }
+}
+
+/**
+ * The project's cover as a full-width banner. Wide covers fill it; square ones (like an
+ * app icon) sit whole in the middle, on their own background colour.
+ */
+function Banner({ image, position }: { image: Image; position?: string }) {
+    const { tx } = useLang()
+    const wide = image.width && image.height ? image.width / image.height >= 1.5 : true
+    const [fill, setFill] = useState<string>()
+    const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
+        if (!wide) setFill(cornerColour(e.currentTarget))
+    }
+    return (
+        <div className={`project-banner${wide ? "" : " is-contained"}`} style={{ backgroundColor: fill }}>
+            <img
+                onLoad={onLoad}
+                style={{ objectPosition: wide ? position : undefined }}
+                className="banner-img"
+                src={image.src}
+                alt={tx(image.alt)}
+                width={image.width}
+                height={image.height}
+                loading="eager"
+                decoding="async"
+            />
+        </div>
+    )
+}
+
 export default function ProjectPage({ id }: { id: string }) {
     const { t, tx } = useLang()
     const index = projects.findIndex((p) => p.id === id)
@@ -120,18 +176,23 @@ export default function ProjectPage({ id }: { id: string }) {
     const prev = projects[(index - 1 + projects.length) % projects.length]
     const next = projects[(index + 1) % projects.length]
     const summary = tx(project.summary)
+    const kicker = (
+        <p className="kicker">
+            {String(index + 1).padStart(2, "0")} · {tx(project.type)}
+        </p>
+    )
 
     return (
-        <main id="main" tabIndex={-1} className="container project-page">
+        <main id="main" tabIndex={-1} className="container project-page" style={accentStyle(index)}>
             <a className="back-link" href="#work">
                 ← {t("allWork")}
             </a>
 
-            <header className="project-header">
-                <p className="kicker">
-                    {String(index + 1).padStart(2, "0")} · {tx(project.type)}
-                </p>
-                <h1 className="project-title">{tx(project.title)}</h1>
+            {project.thumbnail && <Banner image={project.thumbnail} position={project.bannerPosition} />}
+
+            <header className={`project-header${project.thumbnail ? " has-banner" : ""}`}>
+                {kicker}
+                <h1 className="project-title caption-title">{tx(project.title)}</h1>
                 {summary && <p className="lead">{summary}</p>}
                 <dl className="project-meta">
                     {project.year && (

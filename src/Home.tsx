@@ -10,23 +10,8 @@ import Portrait from "./Portrait"
 import CcdCamera from "./CcdCamera"
 import Scribble, { HandNumber } from "./Scribble"
 import { HAND } from "./hand"
+import { accentStyle } from "./accent"
 import "./visuals.css"
-
-/** My scanned underline under a section title, a bit wider than the word. */
-function Underline({ rotate = -1.5 }: { rotate?: number }) {
-    return (
-        <Scribble
-            src={HAND.underline.src}
-            size={HAND.underline.size}
-            width="112%"
-            height="0.3em"
-            top="calc(100% + 2px)"
-            left="-6%"
-            rotate={rotate}
-            mobileScale={1}
-        />
-    )
-}
 
 function WorkGrid() {
     const { t, tx } = useLang()
@@ -37,7 +22,7 @@ function WorkGrid() {
                 // pinned photos alternate their tilt, like on a wall
                 const tilt = { "--tilt": i % 2 === 0 ? "-1.5deg" : "1.5deg" } as CSSProperties
                 return (
-                    <li key={p.id}>
+                    <li key={p.id} style={accentStyle(i)}>
                         <a className="work-card" href={workHref(p.id)}>
                             {p.thumbnail ? (
                                 <div className="work-thumb pinned" style={tilt}>
@@ -104,17 +89,15 @@ export default function Home({ anchor }: { anchor?: string }) {
             <Hero />
 
             <section className="section container" id="work" aria-labelledby="work-title">
-                <h2 id="work-title" className="hand-title">
+                <h2 id="work-title" className="caption-title">
                     {t("workTitle")}
-                    <Underline rotate={-1.5} />
                 </h2>
                 <WorkGrid />
             </section>
 
             <section className="section container band band-olive" id="about" aria-labelledby="about-title">
-                <h2 id="about-title" className="hand-title">
+                <h2 id="about-title" className="caption-title">
                     {t("aboutTitle")}
-                    <Underline rotate={1.2} />
                 </h2>
                 <div className="about-layout with-visual">
                     <div className="about-main">
@@ -135,10 +118,10 @@ export default function Home({ anchor }: { anchor?: string }) {
                         <CcdCamera />
                     </div>
                     <dl className="skills-compact" aria-label={t("skillsTitle")}>
-                        {skillGroups.map((g, i) => (
+                        {[...skillGroups].sort((a, b) => Number(!!b.learning) - Number(!!a.learning)).map((g, i) => (
                             <div key={i} className={g.learning ? "learning" : undefined}>
                                 <dt>{tx(g.title)}</dt>
-                                <dd>{g.items.join(" · ")}</dd>
+                                <dd>{g.items.map(tx).join(" · ")}</dd>
                             </div>
                         ))}
                     </dl>
@@ -146,9 +129,8 @@ export default function Home({ anchor }: { anchor?: string }) {
             </section>
 
             <section className="section container contact band band-ink" id="contact" aria-labelledby="contact-title">
-                <h2 id="contact-title" className="hand-title">
+                <h2 id="contact-title" className="caption-title">
                     {t("contactTitle")}
-                    <Underline rotate={-1} />
                 </h2>
                 <p>
                     <RichText text={t("contactText")} />

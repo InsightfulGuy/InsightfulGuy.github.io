@@ -129,6 +129,8 @@ export type Project = {
     tags?: Localized[]
     /** Image on the overview card. Without one, a plain tile with the number is shown. */
     thumbnail?: Image
+    /** Which part of a wide cover stays visible in the project page banner, e.g. "50% 30%". Default: centre. */
+    bannerPosition?: string
     links?: ProjectLink[]
 
     /** All sections are optional. Empty ones are not shown. */

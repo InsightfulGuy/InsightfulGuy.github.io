@@ -10,6 +10,7 @@ const PILLS = ["portraitPill1", "portraitPill2", "portraitPill3"] as const
 export default function Portrait() {
     const { t } = useLang()
     const [missing, setMissing] = useState(false)
+    const pills = PILLS.filter((key) => t(key).trim() !== "")
 
     return (
         <figure className="portrait">
@@ -28,13 +29,16 @@ export default function Portrait() {
                     onError={() => setMissing(true)}
                 />
             )}
-            <ul className="portrait-pills" aria-label={t("portraitPillsLabel")}>
-                {PILLS.map((key, i) => (
-                    <li key={key} className={`pill pill-${i + 1}`}>
-                        {t(key)}
-                    </li>
-                ))}
-            </ul>
+            {pills.length > 0 && (
+                <ul className="portrait-pills" aria-label={t("portraitPillsLabel")}>
+                    {pills.map((key) => (
+                        // position class follows the key, so pill 3 stays pill 3 when pill 2 is empty
+                        <li key={key} className={`pill pill-${PILLS.indexOf(key) + 1}`}>
+                            {t(key)}
+                        </li>
+                    ))}
+                </ul>
+            )}
         </figure>
     )
 }

@@ -1,0 +1,171 @@
+/* ---------- comic page hero ---------- */
+
+/* the hero is a page now: title on top, panels, buttons under them */
+.hero.hero-comic {
+    display: block;
+    padding-block: clamp(36px, 6vh, 64px) clamp(44px, 7vh, 72px);
+}
+
+/* no big name headline: the first thing I say, in a speech bubble pointing at panel 1 */
+.hero .hero-title.bubble {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    color: var(--text);
+    display: block;
+    font-size: clamp(19px, 2.3vw, 24px);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 24px;
+    max-width: 640px;
+    padding: 16px 22px;
+    position: relative;
+}
+
+/* the tail: a turned square with two borders */
+.bubble::after {
+    background: var(--surface);
+    border-bottom: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    bottom: -12px;
+    content: "";
+    height: 22px;
+    left: 56px;
+    position: absolute;
+    transform: rotate(45deg);
+    width: 22px;
+}
+
+/* narration box under the panels */
+.hero-note {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 14px 0 0;
+    max-width: 560px;
+    padding: 8px 12px;
+}
+
+.comic {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: clamp(320px, 40vw, 460px);
+}
+
+.panel {
+    background: var(--paper);
+    border: 3px solid var(--ink-line);
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.panel-1 {
+    grid-row: span 2;
+}
+
+.panel img {
+    height: 100%;
+    inset: 0;
+    max-width: none;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+}
+
+/* photos look photocopied, drawings and pixel art keep their colours */
+.panel img.is-photo {
+    filter: grayscale(1) contrast(1.15);
+}
+
+/* caption box, like in a comic */
+.panel-cap {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    left: 10px;
+    line-height: 1.3;
+    max-width: calc(100% - 20px);
+    padding: 5px 9px;
+    position: absolute;
+    top: 10px;
+}
+
+.panel-2 .panel-cap {
+    bottom: 10px;
+    left: auto;
+    right: 10px;
+    top: auto;
+}
+
+.panel-placeholder {
+    align-content: center;
+    background: repeating-linear-gradient(135deg, transparent 0 10px, rgb(236 232 223 / 0.04) 10px 20px);
+    color: var(--muted);
+    display: grid;
+    font-size: 12px;
+    gap: 4px;
+    inset: 0;
+    justify-items: center;
+    padding: 48px 16px;
+    position: absolute;
+    text-align: center;
+}
+
+.panel-placeholder code {
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 11px;
+}
+
+.hero-comic .actions {
+    margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+    .comic {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+    }
+
+    .panel-1 {
+        aspect-ratio: 4 / 3;
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .panel-2,
+    .panel-3 {
+        aspect-ratio: 1;
+    }
+
+    .panel-cap {
+        font-size: 12px;
+        left: 6px;
+        max-width: calc(100% - 12px);
+        padding: 3px 6px;
+        top: 6px;
+    }
+
+    .panel-2 .panel-cap {
+        bottom: 6px;
+        right: 6px;
+    }
+
+    .panel-placeholder {
+        font-size: 11px;
+        padding: 36px 8px;
+    }
+
+    .panel-placeholder code {
+        font-size: 9px;
+        word-break: break-all;
+    }
+}

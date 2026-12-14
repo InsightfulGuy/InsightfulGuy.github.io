@@ -15,7 +15,12 @@ const mapvent: Project = {
     role: { en: "Concept, interaction design, code", de: "Konzept, Interaction Design, Code" },
     status: "wip",
     tags: ["React", "TypeScript", "PWA", "MapLibre", { en: "Maps", de: "Karten" }, { en: "Open data", de: "Offene Daten" }],
-    // thumbnail: { src: "/work/mapvent/thumb.webp", alt: { en: "...", de: "..." }, width: 1200, height: 900 },
+    thumbnail: {
+        src: "/work/mapvent/cover.png",
+        alt: { en: "Mapvent app icon: a white map pin on rust red", de: "Mapvent-App-Icon: eine weisse Kartennadel auf Rostrot" },
+        width: 512,
+        height: 512,
+    },
     links: [
         { label: { en: "Open the app", de: "App öffnen" }, url: "https://insightfulguy.github.io/mapvent/" },
         { label: "GitHub", url: "https://github.com/InsightfulGuy/mapvent" },

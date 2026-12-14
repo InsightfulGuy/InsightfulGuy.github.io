@@ -7,12 +7,8 @@
 export type HandFile = { src: string; size: [number, number] }
 
 export const HAND = {
-    // "Hi, I'm Tristan" lettering. name-de.webp is optional; German falls back to name.webp
-    name: { src: "/hand/name.webp", size: [1200, 300] },
-    nameDe: { src: "/hand/name-de.webp", size: [1200, 300] },
     star: { src: "/hand/star.webp", size: [200, 200] },
     arrow: { src: "/hand/arrow.webp", size: [240, 160] },
-    underline: { src: "/hand/underline.webp", size: [1200, 120] },
     tape: { src: "/hand/tape.webp", size: [400, 140] },
 } satisfies Record<string, HandFile>
 

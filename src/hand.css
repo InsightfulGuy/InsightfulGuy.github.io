@@ -4,8 +4,9 @@
  * Marks never take space, never catch clicks, and never sit on text.
  */
 
-/* safety net: a mark sticking out at the edge must never cause sideways scrolling */
-main {
+/* safety net: a mark sticking out at the edge must never cause sideways scrolling.
+   On #root, not <main>, so full-width banners inside <main> aren't cut off. */
+#root {
     overflow-x: clip;
 }
 
@@ -67,6 +68,11 @@ main {
     align-items: flex-end;
     display: flex;
     max-width: 100%;
+}
+
+/* text name (no scan): plain text so the dot stays right after it when it wraps */
+.hero .hero-title:not(:has(.hero-name)) {
+    display: block;
 }
 
 /* leaves room for the dot after it */
@@ -149,7 +155,6 @@ main {
     height: 100%;
     position: relative;
     transform: rotate(var(--tilt, 0deg));
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pinned .pin > img:not(.scribble) {
@@ -160,18 +165,6 @@ main {
     width: 100%;
 }
 
-/* hover: straightens a little and lifts */
-.work-card:hover .work-thumb.pinned .pin {
-    transform: rotate(calc(var(--tilt, 0deg) * 0.3)) translateY(-4px);
-}
-
-.work-card:hover .work-thumb.pinned img:not(.scribble) {
-    transform: none;
-}
-
-.work-card:hover .work-thumb.pinned .pin > img:not(.scribble) {
-    box-shadow: 0 12px 20px -10px rgb(23 23 15 / 0.5);
-}
 
 /* hand-drawn number on paper, over the fallback serif number */
 .work-thumb-hand {
