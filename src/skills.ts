@@ -2,10 +2,11 @@ import type { Localized } from "./i18n"
 
 export type SkillGroup = {
     title: Localized
-    items: string[]
+    items: Localized[]
     learning?: boolean
 }
 
+// "learning" groups are shown first. Only list things you could talk about for a minute.
 export const skillGroups: SkillGroup[] = [
     {
         title: { en: "Programming languages", de: "Programmiersprachen" },
@@ -24,7 +25,33 @@ export const skillGroups: SkillGroup[] = [
         items: ["Figma", "Adobe Photoshop", "Gimp"],
     },
     {
-        title: { en: "Currently learning", de: "Lerne gerade" },
+        title: { en: "Drawing & animation", de: "Zeichnen & Animation" },
+        items: [
+            { en: "Character design", de: "Figurendesign" },
+            "Zine & collage",
+            "Lettering",
+            { en: "Frame-by-frame animation", de: "Frame-by-Frame-Animation" },
+        ],
+    },
+    {
+        title: { en: "Photography", de: "Fotografie" },
+        items: [{ en: "CCD camera", de: "CCD-Kamera" }, { en: "Photo editing", de: "Bildbearbeitung" }],
+    },
+    {
+        title: { en: "Currently learning: design & art", de: "Lerne gerade: Design & Kunst" },
+        items: [
+            { en: "Perspective", de: "Perspektive" },
+            "Gesture drawing",
+            { en: "Photo composition", de: "Bildkomposition" },
+            { en: "Working with light", de: "Arbeiten mit Licht" },
+            "Prototyping",
+            { en: "Typography", de: "Typografie" },
+            "Game feel",
+        ],
+        learning: true,
+    },
+    {
+        title: { en: "Currently learning: tech", de: "Lerne gerade: Tech" },
         items: ["Rust", "C#", "Unity", "Blender"],
         learning: true,
     },
