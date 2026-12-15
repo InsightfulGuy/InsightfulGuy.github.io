@@ -78,11 +78,6 @@
     width: 100%;
 }
 
-/* photos look photocopied, drawings and pixel art keep their colours */
-.panel img.is-photo {
-    filter: grayscale(1) contrast(1.15);
-}
-
 /* caption box, like in a comic */
 .panel-cap {
     background: var(--surface);

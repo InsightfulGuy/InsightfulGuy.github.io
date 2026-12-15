@@ -10,8 +10,9 @@ type PanelKey = 1 | 2 | 3
  * hero.webp = you at the drums, panel-drawing.webp = a drawing or collage,
  * panel-game.webp = a screenshot or pixel art from your game.
  */
-const PANELS: { n: PanelKey; src: string; width: number; height: number; photo?: boolean }[] = [
-    { n: 1, src: "/me/hero.webp", width: 1200, height: 1000, photo: true },
+// position = which part of the picture stays visible when the panel crops it (CSS object-position)
+const PANELS: { n: PanelKey; src: string; width: number; height: number; photo?: boolean; position?: string }[] = [
+    { n: 1, src: "/me/hero.webp", width: 1200, height: 856, photo: true, position: "75% 35%" },
     { n: 2, src: "/me/panel-drawing.webp", width: 800, height: 600 },
     { n: 3, src: "/me/panel-game.webp", width: 800, height: 600 },
 ]
@@ -31,6 +32,7 @@ function Panel({ panel }: { panel: (typeof PANELS)[number] }) {
                     alt={t(`heroPanel${panel.n}Alt` as const)}
                     width={panel.width}
                     height={panel.height}
+                    style={panel.position ? { objectPosition: panel.position } : undefined}
                     loading="eager"
                     decoding="async"
                     onError={() => setMissing(true)}

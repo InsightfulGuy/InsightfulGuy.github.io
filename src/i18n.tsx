@@ -31,15 +31,15 @@ const en = {
     heroHello: "Hey, I'm Tristan! I'm doing an apprenticeship as a developer, and in my free time I make music, drawings and little games",
     heroNote: "What I want to learn next: how code, pictures and sound can work together for the people who use them.",
     // hero comic panels: drafts from heroDesignIntro, rewrite them in your own words
-    heroPanel1: "I play drums and record music.",
+    heroPanel1: "I play drums and record music",
     heroPanel2: "I draw in a messy zine and collage style.",
-    heroPanel3: "I make pixel-art games.",
+    heroPanel3: "I make games for fun",
     heroLead:
         "I do programming tasks/study during the week and games + music in my free time. Currently doing my apprenticeship at [Worldline Schweiz AG](https://worldline.com/en-ch/home) and my Berufsschule at [TBZ](https://tbz.ch/).",
     heroDesignIntro:
         "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music and draw in a messy zine/collage style. What interests me most is the moment where code, image and sound meet the person using them.",
     viewWork: "See what I've made",
-    heroPanel1Alt: "Tristan at the drums, motion-blurred",
+    heroPanel1Alt: "Tristan playing his electronic drum kit in a dark room, a laptop open next to the cymbals",
     // describe the drawing / screenshot here once you add them
     heroPanel2Alt: "",
     heroPanel3Alt: "",
@@ -121,7 +121,7 @@ const de: Dict = {
     heroDesignIntro:
         "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne im Zine- und Collage-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     viewWork: "Schau, was ich gemacht habe",
-    heroPanel1Alt: "Tristan am Schlagzeug, mit Bewegungsunschärfe",
+    heroPanel1Alt: "Tristan spielt in einem dunklen Zimmer auf seinem E-Drum-Set, neben den Becken ein aufgeklappter Laptop",
     heroPanel2Alt: "",
     heroPanel3Alt: "",
     beatHint: "Mindestens 4 Mal tippen, um das Tempo zu sehen.",
