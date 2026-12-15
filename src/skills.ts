@@ -38,7 +38,7 @@ export const skillGroups: SkillGroup[] = [
         items: [{ en: "CCD camera", de: "CCD-Kamera" }, { en: "Photo editing", de: "Bildbearbeitung" }],
     },
     {
-        title: { en: "Currently learning: design & art", de: "Lerne gerade: Design & Kunst" },
+        title: { en: "Currently learning: design and art", de: "Lerne gerade: Design und Kunst" },
         items: [
             { en: "Perspective", de: "Perspektive" },
             "Gesture drawing",
@@ -47,6 +47,7 @@ export const skillGroups: SkillGroup[] = [
             "Prototyping",
             { en: "Typography", de: "Typografie" },
             "Game feel",
+            { en: "Video Editing", de: "Video Editierung" }
         ],
         learning: true,
     },
