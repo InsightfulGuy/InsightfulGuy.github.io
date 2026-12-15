@@ -1,9 +1,27 @@
-import type { Media } from "./content/types"
+import type { Image, Media } from "./content/types"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
 import Scribble from "./Scribble"
 
-/** One image, video, audio clip, YouTube video or playable embed. */
+/** One image inside a "compare" pair, with its label above it as real text. */
+function ComparePane({ image, label }: { image: Image; label: string }) {
+    const { tx } = useLang()
+    return (
+        <div className="compare-pane">
+            <p className="compare-label">{label}</p>
+            <img
+                src={image.src}
+                alt={tx(image.alt)}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+            />
+        </div>
+    )
+}
+
+/** One image, video, audio clip, YouTube video, playable embed or before/after pair. */
 export function MediaItem({ item }: { item: Media }) {
     const { t, tx } = useLang()
     const caption = item.caption ? tx(item.caption) : undefined
@@ -93,6 +111,14 @@ export function MediaItem({ item }: { item: Media }) {
                     allowFullScreen
                     loading="lazy"
                 />
+            )
+            break
+        case "compare":
+            content = (
+                <div className="compare">
+                    <ComparePane image={item.before} label={tx(item.beforeLabel)} />
+                    <ComparePane image={item.after} label={tx(item.afterLabel)} />
+                </div>
             )
             break
     }

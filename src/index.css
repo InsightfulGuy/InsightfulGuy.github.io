@@ -743,6 +743,29 @@
     width: 100%;
 }
 
+/* "compare": two images side by side, e.g. storyboard vs. final shot */
+.compare {
+    align-items: start;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.compare-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+    .compare {
+        grid-template-columns: 1fr;
+    }
+}
+
 .media figcaption {
     color: var(--muted);
     display: flex;

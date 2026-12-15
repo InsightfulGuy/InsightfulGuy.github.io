@@ -179,6 +179,7 @@ h3,
 .footer,
 .lang-switch button,
 .section-jump-label,
+.compare-label,
 .badge {
     font-family: var(--pixel);
     font-size: 10px;
@@ -484,3 +485,17 @@ mark {
     color: var(--text);
 }
 
+
+/* ---------- links inside text ---------- */
+
+/* quiet underline in the text colour: a coloured line under words reads like a spellcheck mark */
+.rich-link {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.rich-link:hover {
+    color: var(--pop);
+    text-decoration-color: currentColor;
+}

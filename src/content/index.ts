@@ -1,12 +1,13 @@
 import type { Project } from "./types"
 import mergersmisfits from "./projects/mergersmisfits"
 import album from "./projects/album"
+import musicVideo from "./projects/music-video"
 import albumArtwork from "./projects/album-artwork"
 import mediaLibrary from "./projects/media-library"
 import drawings from "./projects/drawings"
 import mapvent from "./projects/mapvent"
 
-const allProjects: Project[] = [mergersmisfits, mapvent, album, albumArtwork, drawings, mediaLibrary]
+const allProjects: Project[] = [mergersmisfits, mapvent, album, musicVideo, albumArtwork, drawings, mediaLibrary]
 
 /** Drafts are only shown while running `npm run dev`. */
 export const projects = allProjects.filter((p) => import.meta.env.DEV || !p.draft)

@@ -54,6 +54,16 @@ export type Media =
     aspectRatio?: string
     caption?: Localized
 }
+    | {
+    /** Two images side by side, e.g. storyboard vs. final shot. Stacked on small screens. */
+    type: "compare"
+    before: Image
+    after: Image
+    /** Shown as text above each image, e.g. "Storyboard" / "Final shot". */
+    beforeLabel: Localized
+    afterLabel: Localized
+    caption?: Localized
+}
 
 /** Colour of a card or badge. All from the site palette. */
 export type Tone = "sand" | "soft" | "rust" | "olive" | "ink"
