@@ -1,0 +1,284 @@
+/*
+ * Calm mode: same content, same order, same titles and drawings.
+ * Plain backgrounds, nothing moves or tilts, bigger text with more space,
+ * one font for everything except the titles.
+ * Switched on with the class "calm" on <html>, see calm.ts. Loaded last.
+ */
+
+/* ---------- nothing moves ---------- */
+
+html.calm {
+    --hand: var(--sans);
+    --lift: none;
+    scroll-behavior: auto;
+}
+
+.calm *,
+.calm *::before,
+.calm *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.calm :is(.mascot, .btn, .panel, .panel-cap, .notepad, .about-book, .work-pic, .zoom, .gallery-thumb, .lang-switch button),
+.calm :is(.mascot, .btn, .panel, .work-pic, .zoom, .gallery-thumb):hover,
+.calm .brand:hover .mascot,
+.calm .work-row:hover .work-pic {
+    rotate: none;
+    translate: none;
+}
+
+.calm .ccd,
+.calm .gallery-thumb:hover img {
+    transform: none;
+}
+
+/* ---------- plain backgrounds, less decoration ---------- */
+
+.calm body,
+.calm .topbar {
+    background: var(--page);
+}
+
+.calm :is(.panel, .notepad, .glance, .project-banner, .band-ink.contact)::before,
+.calm .project-banner::after,
+.calm [aria-labelledby='sec-idea'] .pull-quote::before,
+.calm [aria-labelledby='sec-idea'] .pull-quote::after,
+.calm .how-art {
+    display: none;
+}
+
+.calm .about-visual {
+    background: none;
+}
+
+.calm :is(mark, .skills-compact .learning dt) {
+    background: none;
+    font-weight: 700;
+    padding: 0;
+}
+
+/* the light paper turns into quiet boxes, so nothing is very bright */
+.calm :is(.bubble, .panel, .notepad, .glance, .explore-panel, [aria-labelledby='sec-idea'] .pull-quote) {
+    --surface: #3a3633;
+    --text: var(--warm);
+    --muted: #d3ccc0;
+    --border: #6b655e;
+    --ink-line: var(--warm);
+    --heading: var(--warm);
+    --accent: var(--warm);
+    --focus: var(--warm);
+    color: var(--warm);
+}
+
+.calm :is(.notepad, .glance, .explore-panel) {
+    background: var(--surface);
+    box-shadow: none;
+}
+
+.calm .hero .hero-title.bubble,
+.calm .bubble::after {
+    background: var(--surface);
+    border-color: var(--dust);
+}
+
+.calm .btn-primary {
+    clip-path: none;
+}
+
+/* ---------- homepage ---------- */
+
+/* captions stand under the pictures, not on them */
+.calm .comic {
+    align-items: start;
+    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    height: auto;
+    margin-bottom: 0;
+}
+
+.calm .panel {
+    aspect-ratio: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+}
+
+.calm .panel img {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    position: static;
+}
+
+.calm .panel .panel-cap {
+    background: none;
+    clip-path: none;
+    color: var(--warm);
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: none;
+    padding: 10px 0 0;
+    position: static;
+}
+
+.calm .notepad {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+.calm .steps li {
+    border-top: 1px solid var(--border);
+    padding-block: 18px;
+}
+
+.calm .steps li::before {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* ---------- text: bigger, more space, at most about 65 characters per line ---------- */
+
+.calm :is(.prose, .about-text, .about-block > p, .hero-note, .pull-quote-note, .contact > p:not(.email)) {
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 34rem;
+}
+
+.calm .prose {
+    gap: 26px;
+}
+
+.calm .about-text + .about-text {
+    margin-top: 26px;
+}
+
+.calm :is(.work-question, .steps span, .glance dd, .point .point-text.point-text, .explore-panel p, .explore-intro, .media figcaption, .gallery-caption) {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 30rem;
+}
+
+.calm .glance .glanceQuestion dd {
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.calm :is(.signals, .kicker, .tag, .glance dt, .project-meta dt, .project-meta dd, .skills-compact dd, .section-jump-label) {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* what was handwritten is now plain text, so it needs less size */
+.calm :is(.status, .pull-quote .kicker, .compare-label, .skills-compact dt, .section .caption-title + .work-sub, .explore-hint) {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.calm :is(.status, .compare-label, .skills-compact dt) {
+    font-weight: 700;
+}
+
+.calm .glance h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.calm .work-num,
+.calm .point .point-num.point-num {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* ---------- project pages ---------- */
+
+.calm .project-section {
+    padding-top: 104px;
+}
+
+/* the quote stays in the text column */
+.calm .project-section > .pull-quote.pull-quote {
+    background: none;
+    border-left: 4px solid var(--dust);
+    grid-column: 5 / 12;
+    margin: 0;
+    padding: 0 0 0 24px;
+}
+
+.calm .pull-quote.pull-quote blockquote p {
+    font-size: clamp(22px, 2.2vw, 28px);
+    letter-spacing: 0;
+    line-height: 1.45;
+}
+
+.calm .point.point {
+    gap: 6px 20px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 18px 0;
+}
+
+.calm .point strong {
+    font-size: 19px;
+}
+
+.calm .point .point-text.point-text {
+    grid-column: 2;
+}
+
+/* the text about a character stands under the picture */
+.calm .explore-stage {
+    border-color: var(--dust);
+}
+
+.calm .explore-panel {
+    max-height: none;
+    min-height: 240px;
+    max-width: none;
+    padding: 24px;
+    position: static;
+    width: auto;
+}
+
+.calm .explore-panel p {
+    max-width: 30rem;
+}
+
+.calm .explore-hint {
+    margin: 0;
+    text-align: left;
+}
+
+@media (max-width: 760px) {
+    /* small pictures with the text beside them, so the contents come sooner */
+    .calm .comic {
+        gap: 16px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .calm .panel {
+        align-items: center;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .calm .panel .panel-cap {
+        padding: 0;
+    }
+
+    .calm :is(.prose, .about-text, .about-block > p, .hero-note, .pull-quote-note, .contact > p:not(.email)) {
+        font-size: 19px;
+    }
+
+    .calm .project-section {
+        padding-top: 76px;
+    }
+
+    .calm .project-section > .pull-quote.pull-quote {
+        margin-top: 40px;
+    }
+}

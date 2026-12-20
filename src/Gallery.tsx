@@ -70,6 +70,11 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
                                 decoding="async"
                             />
                         </button>
+                        {img.caption && (
+                            <p className="gallery-caption">
+                                <RichText text={tx(img.caption)} />
+                            </p>
+                        )}
                     </li>
                 ))}
             </ul>

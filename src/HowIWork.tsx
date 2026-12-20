@@ -1,6 +1,7 @@
 import { useLang } from "./i18n"
 import Scribble from "./Scribble"
 import { HAND } from "./hand"
+import { isTodo, isVisible } from "./content/todo"
 
 const STEPS = [1, 2, 3, 4, 5] as const
 
@@ -19,6 +20,7 @@ export default function HowIWork() {
                         </li>
                     ))}
                 </ol>
+                {isVisible(t("stepsNote")) && <p className={isTodo(t("stepsNote")) ? "steps-note todo" : "steps-note"}>{t("stepsNote")}</p>}
             </div>
             <div className="how-art" aria-hidden="true">
                 <img src="/scrap/collage.webp" alt="" width={628} height={726} loading="lazy" decoding="async" />

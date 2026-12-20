@@ -4,6 +4,7 @@ import App from "./App"
 import { LangProvider } from "./i18n"
 import "./index.css"
 import "./scrapbook.css" // analogue scrapbook look (theme.css has the older comic look)
+import "./calm.css" // only does something in calm mode
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>

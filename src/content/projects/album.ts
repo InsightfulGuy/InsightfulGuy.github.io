@@ -118,6 +118,8 @@ const album: Project = {
                 en: "These are pencil sketches from my sketchbook for a cover called “Maske” (mask): faces split down the middle, street lamps and roads, and lettering that runs through the rings of a disc.",
                 de: "Das sind Bleistiftskizzen aus meinem Skizzenbuch für ein Cover namens «Maske»: in der Mitte geteilte Gesichter, Strassenlampen und Strassen, und ein Schriftzug, der durch die Ringe einer Disc läuft.",
             },
+            "TODO: music video, the plan: which song, what it should feel like, storyboard, shot list, locations.",
+            "TODO: music video, the making: who was involved, shooting days, camera and light, what went wrong, editing to the music.",
         ],
         media: [
             {
@@ -197,8 +199,17 @@ const album: Project = {
             },
             "TODO: the interactive album page: add it here as an embed when it exists.",
             "TODO: final cover, booklet page count and fonts, plus a photo of the printed CD.",
+            "TODO: the finished music video. What are you happy with?",
         ],
         media: [
+            // Music video: upload it to YouTube as "unlisted", put its ID here and remove the comment markers.
+            // The ID is the part after "watch?v=" in the link.
+            // {
+            //     type: "youtube",
+            //     id: "VIDEO_ID",
+            //     title: { en: "Music video", de: "Musikvideo" },
+            //     caption: { en: "TODO: which song", de: "TODO: welcher Song" },
+            // },
             {
                 type: "compare",
                 before: {

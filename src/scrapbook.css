@@ -201,6 +201,53 @@ mark {
     rotate: -2deg;
 }
 
+/* which part of the site you're in */
+.topbar nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.topbar-tools {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+}
+
+.calm-switch {
+    align-items: center;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    font: 500 15px/1 var(--sans);
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.calm-switch:hover {
+    border-color: var(--text);
+}
+
+.calm-box {
+    border: 2px solid currentColor;
+    display: grid;
+    height: 16px;
+    place-items: center;
+    width: 16px;
+}
+
+.calm-switch[aria-pressed='true'] .calm-box::after {
+    background: currentColor;
+    content: '';
+    height: 8px;
+    width: 8px;
+}
+
 .btn {
     border-radius: 0;
     font-size: 16px;
@@ -415,6 +462,10 @@ mark {
 .steps span {
     font-size: 17px;
     line-height: 1.5;
+}
+
+.steps-note {
+    margin-top: 22px;
 }
 
 .how-art {
@@ -848,7 +899,7 @@ mark {
     font-size: 17px;
     line-height: 1.5;
     margin: 0;
-    max-width: 42rem;
+    max-width: 31rem;
 }
 
 .glance .glanceQuestion dd {
@@ -1007,7 +1058,7 @@ mark {
 .project-section > .prose {
     font-size: 18px;
     grid-row: 1;
-    max-width: 38rem;
+    max-width: 33rem;
 }
 
 .project-section > .media-list,
@@ -1162,7 +1213,13 @@ mark {
 .media figcaption {
     font-size: 16px;
     font-weight: 400;
-    max-width: 40rem;
+    max-width: 32rem;
+}
+
+.gallery-caption {
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 10px;
 }
 
 .lightbox::backdrop {
@@ -1201,6 +1258,11 @@ mark {
     border: 0;
     box-shadow: none;
     font-size: 16px;
+}
+
+.explore-figure figcaption {
+    font-size: 16px;
+    max-width: 32rem;
 }
 
 .explore-panel h3 {
@@ -1290,10 +1352,6 @@ mark {
 /* ---------- phones: one column ---------- */
 
 @media (max-width: 760px) {
-    .topbar-inner {
-        height: 76px;
-    }
-
     /* "Inhaltsverzeichnis" has to fit on one line */
     .section h2 {
         font-size: min(8.2vw, 62px);
@@ -1514,33 +1572,48 @@ mark {
     }
 }
 
-/* the contents and the about teaser are on the same page, so the menu can shrink */
-@media (max-width: 520px) {
-    .topbar nav,
+/* two rows: logo and switches, then the whole menu */
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 112px;
+    }
+
+    .topbar-inner {
+        display: grid;
+        gap: 2px 12px;
+        grid-template-columns: auto 1fr;
+        height: auto;
+        padding-block: 8px;
+    }
+
+    .topbar .mascot {
+        height: 44px;
+        width: 44px;
+    }
+
     .topbar-right {
-        gap: 12px;
+        display: contents;
+    }
+
+    .topbar-tools {
+        gap: 10px;
+        justify-self: end;
     }
 
     .topbar nav {
         display: flex;
+        gap: 22px;
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
     .topbar nav a {
-        font-size: 15px;
+        font-size: 16px;
+        padding-block: 6px;
         white-space: nowrap;
     }
 
-    /* contact is at the bottom of the page anyway */
-    .topbar nav a:last-child {
-        display: none;
-    }
-
-    .topbar .mascot {
-        height: 46px;
-        width: 46px;
-    }
-
     .lang-switch button {
-        padding-inline: 7px;
+        padding-inline: 8px;
     }
 }

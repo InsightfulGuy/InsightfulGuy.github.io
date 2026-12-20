@@ -21,6 +21,7 @@ const en = {
     navLabel: "Main navigation",
     homeLink: "Tristan Evans, home",
     langLabel: "Language",
+    calmMode: "Calm mode",
     navContents: "Contents",
     navWork: "Projects",
     navAbout: "About me",
@@ -65,6 +66,8 @@ const en = {
     step4Text: "I try it with something real, like a song that breaks my tool.",
     step5: "Change",
     step5Text: "What breaks gets changed, even if I liked it.",
+    // only true after the test sessions: confirm it, then delete the word TODO
+    stepsNote: "TODO: I test my work with people who read and think differently than I do.",
 
     signalsLabel: "What this project is made of",
     signal_people: "People",
@@ -86,8 +89,8 @@ const en = {
     cvTodo: "TODO: put your CV in public/ and set CV_FILE in src/About.tsx.",
     languagesTitle: "Languages",
     languagesText: "TODO: your languages and how well you speak them.",
-    aiTitle: "Where I used AI",
-    aiText: "TODO: confirm or change this, then delete the word TODO. I used AI to help with the code and with editing text on this website. The ideas, drawings and photos are mine.",
+    aiTitle: "",
+    aiText: "", // the block on the about page shows up once there is text here
     writeMe: "Write me",
 
     allWork: "All work",
@@ -97,6 +100,9 @@ const en = {
     notFound: "Project not found",
     year: "Year",
     role: "Role",
+    readingTime: "Reading time",
+    readingMinutes: "about {n} min",
+    galleryTitle: "Pictures",
     section_idea: "Idea",
     section_testing: "Testing",
     section_process: "Process",
@@ -146,6 +152,7 @@ const de: Dict = {
     navLabel: "Hauptnavigation",
     homeLink: "Tristan Evans, Startseite",
     langLabel: "Sprache",
+    calmMode: "Ruhiger Modus",
     navContents: "Inhalt",
     navWork: "Projekte",
     navAbout: "Über mich",
@@ -186,6 +193,7 @@ const de: Dict = {
     step4Text: "Ich probiere es mit etwas Echtem aus, zum Beispiel mit einem Song, an dem mein Tool scheitert.",
     step5: "Ändern",
     step5Text: "Was nicht funktioniert, wird geändert, auch wenn es mir gefallen hat.",
+    stepsNote: "TODO: Ich teste meine Arbeiten mit Menschen, die anders lesen und denken als ich.",
 
     signalsLabel: "Woraus dieses Projekt besteht",
     signal_people: "Menschen",
@@ -207,8 +215,8 @@ const de: Dict = {
     cvTodo: "TODO: Lebenslauf in public/ legen und CV_FILE in src/About.tsx setzen.",
     languagesTitle: "Sprachen",
     languagesText: "TODO: deine Sprachen und wie gut du sie sprichst.",
-    aiTitle: "Wo ich KI benutzt habe",
-    aiText: "TODO: bestätigen oder ändern, dann das Wort TODO löschen. Ich habe KI als Hilfe beim Code und beim Überarbeiten von Texten auf dieser Website benutzt. Die Ideen, Zeichnungen und Fotos sind von mir.",
+    aiTitle: "",
+    aiText: "", // the block on the about page shows up once there is text here
     writeMe: "Schreib mir",
 
     allWork: "Alle Arbeiten",
@@ -218,6 +226,9 @@ const de: Dict = {
     notFound: "Projekt nicht gefunden",
     year: "Jahr",
     role: "Rolle",
+    readingTime: "Lesezeit",
+    readingMinutes: "etwa {n} Min.",
+    galleryTitle: "Bilder",
     section_idea: "Idee",
     section_testing: "Testen",
     section_process: "Prozess",
