@@ -5,16 +5,14 @@ import "./comic.css"
 type PanelKey = 1 | 2 | 3
 
 /*
- * The three hero panels. Drop the files into public/me/ with these names
- * (or change the paths here). Until a file exists, its panel just stays empty.
- * hero.webp = you at the drums, panel-drawing.webp = a drawing or collage,
- * panel-game.webp = a screenshot or pixel art from your game.
+ * The three hero panels: at the drums, one of my album sketches, my game.
+ * Change the paths here to swap a picture. If a file is missing, its panel stays empty.
  */
 // position = which part of the picture stays visible when the panel crops it (CSS object-position)
 const PANELS: { n: PanelKey; src: string; width: number; height: number; photo?: boolean; position?: string }[] = [
     { n: 1, src: "/me/hero.webp", width: 1200, height: 856, photo: true, position: "75% 35%" },
-    { n: 2, src: "/me/panel-drawing.webp", width: 800, height: 600 },
-    { n: 3, src: "/me/panel-game.webp", width: 800, height: 600 },
+    { n: 2, src: "/work/album-artwork/sketch-faces.webp", width: 967, height: 854 },
+    { n: 3, src: "/work/mergers-misfits/cover-art.jpg", width: 1916, height: 1082 },
 ]
 
 function Panel({ panel }: { panel: (typeof PANELS)[number] }) {

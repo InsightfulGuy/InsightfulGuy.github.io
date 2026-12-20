@@ -61,7 +61,7 @@ const musicVideo: Project = {
         ],
     },
 
-    people: {
+    research: {
         text: ["TODO: who was involved (band, actors, camera, help on set) and what each person did."],
     },
 

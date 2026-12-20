@@ -6,9 +6,10 @@ import { MediaList } from "./Media"
 import Gallery from "./Gallery"
 import RichText from "./RichText"
 import { workHref } from "./router"
+import Signals from "./Signals"
+import { isTodo, isVisible } from "./content/todo"
 import { Explorer, Points, Quote } from "./Blocks"
 import "./blocks.css"
-import { accentStyle } from "./accent"
 
 export function Paragraphs({ texts }: { texts: string[] }) {
     return (
@@ -40,16 +41,13 @@ export function StatusLabel({ status }: { status: Project["status"] }) {
     )
 }
 
-type SectionId = "idea" | "process" | "outcome" | "people" | "reflection"
-const SECTION_IDS: SectionId[] = ["idea", "process", "outcome", "people", "reflection"]
-
-const isTodo = (text: string) => text.trimStart().startsWith("TODO")
+type SectionId = "idea" | "research" | "process" | "outcome" | "testing" | "reflection"
+const SECTION_IDS: SectionId[] = ["idea", "research", "process", "outcome", "testing", "reflection"]
 
 function visibleTexts(section: Section | undefined, tx: (v: Localized) => string) {
     return (section?.text ?? [])
         .map(tx)
-        .filter((s) => s.trim() !== "")
-        .filter((s) => import.meta.env.DEV || !isTodo(s))
+        .filter(isVisible)
 }
 
 function hasContent(section: Section | undefined, texts: string[]) {
@@ -106,6 +104,41 @@ function SectionJump({ project }: { project: Project }) {
                 </button>
             ))}
         </nav>
+    )
+}
+
+/** The short version of the project. Empty and TODO fields are left out on the live site. */
+function AtAGlance({ project }: { project: Project }) {
+    const { t, tx } = useLang()
+    const tools = project.tools?.filter(isVisible).join(", ")
+    const rows = [
+        ["glanceQuestion", project.question],
+        ["glanceMade", project.summary],
+        ["glanceFor", project.forWhom],
+        ["glanceTested", project.testedWith],
+        ["glanceTools", tools],
+        ["glanceTime", project.timeSpan],
+    ] as const
+    const visible = rows.flatMap(([key, value]) => {
+        const text = value ? tx(value) : ""
+        return isVisible(text) ? [{ key, text }] : []
+    })
+    if (!visible.length) return null
+
+    return (
+        <section className="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">{t("glanceTitle")}</h2>
+            <dl>
+                {visible.map(({ key, text }) => (
+                    <div key={key} className={key}>
+                        <dt>{t(key)}</dt>
+                        <dd className={isTodo(text) ? "todo" : undefined}>
+                            <RichText text={text} />
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
     )
 }
 
@@ -175,7 +208,6 @@ export default function ProjectPage({ id }: { id: string }) {
 
     const prev = projects[(index - 1 + projects.length) % projects.length]
     const next = projects[(index + 1) % projects.length]
-    const summary = tx(project.summary)
     const kicker = (
         <p className="kicker">
             {String(index + 1).padStart(2, "0")} · {tx(project.type)}
@@ -183,7 +215,7 @@ export default function ProjectPage({ id }: { id: string }) {
     )
 
     return (
-        <main id="main" tabIndex={-1} className="container project-page" style={accentStyle(index)}>
+        <main id="main" tabIndex={-1} className={`container project-page page-${project.id}`}>
             <a className="back-link" href="#work">
                 ← {t("allWork")}
             </a>
@@ -193,7 +225,6 @@ export default function ProjectPage({ id }: { id: string }) {
             <header className={`project-header${project.thumbnail ? " has-banner" : ""}`}>
                 {kicker}
                 <h1 className="project-title caption-title">{tx(project.title)}</h1>
-                {summary && <p className="lead">{summary}</p>}
                 <dl className="project-meta">
                     {project.year && (
                         <div>
@@ -201,7 +232,7 @@ export default function ProjectPage({ id }: { id: string }) {
                             <dd>{project.year}</dd>
                         </div>
                     )}
-                    {project.role && (
+                    {project.role && isVisible(tx(project.role)) && (
                         <div>
                             <dt>{t("role")}</dt>
                             <dd>{tx(project.role)}</dd>
@@ -227,10 +258,14 @@ export default function ProjectPage({ id }: { id: string }) {
                         ))}
                     </div>
                 )}
+                <Signals signals={project.signals} />
                 <SectionJump project={project} />
             </header>
 
+            <AtAGlance project={project} />
+
             <ProjectSection id="idea" section={project.idea} />
+            <ProjectSection id="research" section={project.research} />
 
             {project.layout === "gallery" && project.gallery && project.gallery.length > 0 && (
                 <section className="project-section" aria-label={tx(project.title)}>
@@ -240,7 +275,7 @@ export default function ProjectPage({ id }: { id: string }) {
 
             <ProjectSection id="process" section={project.process} />
             <ProjectSection id="outcome" section={project.outcome} />
-            <ProjectSection id="people" section={project.people} />
+            <ProjectSection id="testing" section={project.testing} />
             <ProjectSection id="reflection" section={project.reflection} />
 
             {projects.length > 1 && (

@@ -2,6 +2,7 @@ import type { Image, Media } from "./content/types"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
 import Scribble from "./Scribble"
+import Zoom from "./Zoom"
 
 /** One image inside a "compare" pair, with its label above it as real text. */
 function ComparePane({ image, label }: { image: Image; label: string }) {
@@ -9,14 +10,7 @@ function ComparePane({ image, label }: { image: Image; label: string }) {
     return (
         <div className="compare-pane">
             <p className="compare-label">{label}</p>
-            <img
-                src={image.src}
-                alt={tx(image.alt)}
-                width={image.width}
-                height={image.height}
-                loading="lazy"
-                decoding="async"
-            />
+            <Zoom image={image} />
         </div>
     )
 }
@@ -30,16 +24,7 @@ export function MediaItem({ item }: { item: Media }) {
 
     switch (item.type) {
         case "image": {
-            const img = (
-                <img
-                    src={item.src}
-                    alt={tx(item.alt)}
-                    width={item.width}
-                    height={item.height}
-                    loading="lazy"
-                    decoding="async"
-                />
-            )
+            const img = <Zoom image={item} />
             // hand-drawn notes sit on top of the image, positioned in %
             content = item.notes?.length ? (
                 <div className="media-frame">

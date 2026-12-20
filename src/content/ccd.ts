@@ -12,12 +12,15 @@ export type CcdPhoto = {
     height: number
 }
 
-// empty for now: the camera screen just stays dark. Example entry:
-// {
-//     src: "/me/ccd/01.webp",
-//     alt: { en: "What's in the photo", de: "Was auf dem Foto ist" },
-//     caption: { en: "Short caption", de: "Kurzer Bildtext" },
-//     width: 1200,
-//     height: 900,
-// },
-export const ccdPhotos: CcdPhoto[] = []
+// One photo so the screen isn't empty. Add your CCD photos here, e.g. "/me/ccd/01.webp".
+export const ccdPhotos: CcdPhoto[] = [
+    {
+        src: "/me/hero.webp",
+        alt: {
+            en: "Tristan playing his electronic drum kit in a dark room",
+            de: "Tristan spielt in einem dunklen Zimmer auf seinem E-Drum-Set",
+        },
+        width: 1200,
+        height: 856,
+    },
+]

@@ -120,6 +120,9 @@ export type Section = {
 /** "wip" shows a small "Work in progress" label. "done" (or leaving it out) shows nothing. */
 export type Status = "wip" | "done"
 
+/** What a project is made of. Shown as small icons on the card and the project page. */
+export type Signal = "people" | "physical" | "screen" | "sound"
+
 export type ProjectLink = { label: Localized; url: string }
 
 export type GalleryImage = Image & { caption?: Localized }
@@ -132,9 +135,18 @@ export type Project = {
     type: Localized
     /** One or two sentences, shown at the top of the page. */
     summary: Localized
+    /** One-line human question the project explores. Shown on the card and in "At a glance". */
+    question?: Localized
+    signals?: Signal[]
     year?: string
     /** What you did, e.g. "Concept, code, art and music". */
     role?: Localized
+    /** "At a glance" box. Missing or TODO fields stay hidden on the live site. */
+    forWhom?: Localized
+    testedWith?: Localized
+    tools?: string[]
+    /** e.g. "January to March 2026". */
+    timeSpan?: Localized
     status?: Status
     tags?: Localized[]
     /** Image on the overview card. Without one, a plain tile with the number is shown. */
@@ -145,9 +157,12 @@ export type Project = {
 
     /** All sections are optional. Empty ones are not shown. */
     idea?: Section
+    /** Who you talked to or observed, and what you learned. Keep quotes anonymous. */
+    research?: Section
     process?: Section
     outcome?: Section
-    people?: Section
+    /** What people did, what surprised you, what you changed. */
+    testing?: Section
     reflection?: Section
 
     /** "gallery" adds an image grid with an enlarged view (for drawings, collages, ...). */

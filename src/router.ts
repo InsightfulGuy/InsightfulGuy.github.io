@@ -4,12 +4,13 @@ import { useEffect, useState } from "react"
  * Hash-based routes (GitHub Pages can't serve real sub-paths for a single-page app):
  *   #/                 home
  *   #/work/<id>        project page
- *   #work, #about ...  home, scrolled to that section
+ *   #/about            about page
+ *   #work, #contact ...  home, scrolled to that section
  * Old links (#project=<id>) are redirected to #/work/<id>.
  * Renamed projects keep their old link working via ALIASES.
  */
 
-export type Route = { name: "home"; anchor?: string } | { name: "project"; id: string }
+export type Route = { name: "home"; anchor?: string } | { name: "about" } | { name: "project"; id: string }
 
 const WORK_PREFIX = "#/work/"
 const LEGACY_PREFIX = "#project="
@@ -17,6 +18,7 @@ const LEGACY_PREFIX = "#project="
 // old id -> new id
 const ALIASES: Record<string, string> = {
     "zuri-tonight": "mapvent",
+    "album-artwork": "album", // merged into one project
 }
 
 export const workHref = (id: string) => `${WORK_PREFIX}${encodeURIComponent(id)}`
@@ -28,6 +30,7 @@ function parse(hash: string): Route {
     if (hash.startsWith(LEGACY_PREFIX)) {
         return { name: "project", id: decodeURIComponent(hash.slice(LEGACY_PREFIX.length)) }
     }
+    if (hash === "#/about") return { name: "about" }
     if (hash === "" || hash === "#" || hash === "#/") return { name: "home" }
     return { name: "home", anchor: decodeURIComponent(hash.slice(1)) }
 }

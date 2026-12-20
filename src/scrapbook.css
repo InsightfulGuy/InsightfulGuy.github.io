@@ -1,0 +1,1546 @@
+/*
+ * Analogue digital scrapbook, in the evening. Loaded last, on top of index.css.
+ *
+ * A warm charcoal page; photos, notes and torn paper stay light and lie on top of it.
+ *   --display  loud poster type for titles
+ *   --sans     quiet type for reading
+ *   --hand     marker notes, always 20px or bigger
+ * Contrast: text on page 12:1, muted on page 7.7:1, ink on paper 14:1, ink on pink 4.8:1.
+ * Pink on the page is about 4:1, so pink is for marks and fills, never for small text.
+ * Pieces may tilt and overlap, reading text stays straight.
+ */
+:root {
+    --warm: #f1ede4;
+    --white: #faf8f2;
+    --ink: #202020;
+    --charcoal: #55514d;
+    --dust: #aaa49a;
+    --pink: #f04483;
+    --page: #2d2a28;
+    --deep: #1a1918;
+
+    /* names the other files use */
+    --beige: var(--white);
+    --sand: #e6e0d3;
+    --olive: var(--ink);
+    --olive-deep: var(--deep);
+    --rust: var(--pink);
+    --rust-dark: var(--pink);
+    --rust-soft: rgb(240 68 131 / 0.34);
+
+    --bg: var(--page);
+    --surface: #3a3633;
+    --text: var(--warm);
+    --muted: #c9c2b5;
+    --border: #6b655e;
+    --ink-line: var(--warm);
+    --heading: var(--warm);
+    --accent: var(--warm);
+    --focus: var(--warm);
+    --paper: #3a3633;
+    --fill: var(--pink);
+    --fill-hover: var(--warm);
+    --on-fill: var(--ink);
+
+    --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+    --sans: 'Schibsted Grotesk', system-ui, sans-serif;
+    --hand: 'Covered By Your Grace', 'Comic Sans MS', cursive;
+    --radius: 0;
+    --max: 1180px;
+    --settle: cubic-bezier(0.3, 1.5, 0.5, 1); /* paper: overshoots a little, then lies still */
+    --lift: drop-shadow(1px 3px 4px rgb(0 0 0 / 0.45));
+
+    color-scheme: dark;
+}
+
+.band-olive {
+    --bg: transparent;
+    --surface: #3a3633;
+    --text: var(--warm);
+    --muted: #c9c2b5;
+    --border: #6b655e;
+    --ink-line: var(--warm);
+    --heading: var(--warm);
+    --accent: var(--warm);
+    --focus: var(--warm);
+    --paper: #3a3633;
+    --fill: var(--pink);
+    --fill-hover: var(--warm);
+    --on-fill: var(--ink);
+}
+
+/* contact and footer: the darkest paper */
+.band-ink {
+    --bg: var(--deep);
+    --surface: #2b2a29;
+    --text: var(--white);
+    --muted: #cfc9bd;
+    --border: var(--charcoal);
+    --ink-line: var(--white);
+    --heading: var(--white);
+    --accent: var(--white);
+    --focus: var(--white);
+    --fill: var(--pink);
+    --on-fill: var(--ink);
+}
+
+/* everything printed or written on light paper */
+.bubble,
+.panel,
+.notepad,
+.glance,
+.explore-panel,
+[aria-labelledby='sec-idea'] .pull-quote {
+    --surface: var(--white);
+    --text: var(--ink);
+    --muted: var(--charcoal);
+    --border: var(--dust);
+    --ink-line: var(--ink);
+    --heading: var(--ink);
+    --accent: var(--ink);
+    --focus: var(--ink);
+    color: var(--ink);
+}
+
+body {
+    background: var(--page) url('/scrap/grain.webp');
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+/* labels: small, quiet, normal case */
+.kicker,
+.card-type,
+.status,
+.tag,
+.back-link,
+.project-meta dt,
+.project-nav span,
+.footer,
+.section-jump-label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kicker::before {
+    content: none;
+}
+
+mark {
+    background: linear-gradient(177deg, transparent 12%, var(--rust-soft) 16%, var(--rust-soft) 88%, transparent 92%);
+    padding: 0 0.15em;
+}
+
+.rich-link {
+    text-decoration-color: var(--dust);
+    text-decoration-thickness: 1px;
+}
+
+.rich-link:hover {
+    text-decoration-color: currentColor;
+}
+
+/* ---------- top of the page ---------- */
+
+.topbar {
+    background: var(--page) url('/scrap/grain.webp');
+    border: 0;
+}
+
+.topbar-inner {
+    height: 88px;
+}
+
+.mascot {
+    background: var(--white);
+    border: 0;
+    border-radius: 0;
+    filter: var(--lift);
+    height: 56px;
+    padding: 4px;
+    rotate: -5deg;
+    transition: rotate 0.4s var(--settle);
+    width: 56px;
+}
+
+.brand:hover .mascot {
+    rotate: 6deg;
+}
+
+.topbar nav a {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.topbar nav a:hover {
+    text-decoration-thickness: 3px;
+}
+
+.lang-switch {
+    border: 0;
+    border-radius: 0;
+    gap: 2px;
+}
+
+.lang-switch button {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    min-height: 32px;
+}
+
+.lang-switch button[aria-pressed='true'] {
+    background: var(--text);
+    color: var(--page);
+    rotate: -2deg;
+}
+
+.btn {
+    border-radius: 0;
+    font-size: 16px;
+    padding: 12px 22px;
+    transition: rotate 0.35s var(--settle), background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+    rotate: -1.5deg;
+}
+
+.btn-primary {
+    border-color: var(--fill);
+    clip-path: polygon(0 6%, 22% 0, 61% 5%, 100% 1%, 99% 52%, 100% 95%, 70% 100%, 34% 95%, 1% 100%, 1.5% 48%);
+}
+
+.btn-primary:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+}
+
+/* ---------- hero: speech bubble and three photos stuck on the page ---------- */
+
+.hero.hero-comic {
+    padding-block: 24px 40px;
+}
+
+.hero .hero-title.bubble {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 46% 54% 50% 50% / 14% 12% 16% 13%;
+    font-family: var(--display);
+    font-size: clamp(22px, 2.7vw, 34px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    margin-bottom: 36px;
+    max-width: 820px;
+    padding: 26px 38px 30px;
+}
+
+.bubble::after {
+    background: var(--white);
+    border-bottom: 3px solid var(--ink);
+    border-right: 3px solid var(--ink);
+    bottom: -5px;
+    left: 90px;
+    transform: rotate(52deg) skew(12deg);
+}
+
+.comic {
+    gap: 26px 30px;
+    grid-template-columns: 1.55fr 1fr;
+    grid-template-rows: 1.25fr 1fr;
+    height: clamp(340px, 32vw, 410px);
+}
+
+.panel {
+    background: var(--white);
+    border: 9px solid var(--white);
+    box-shadow: 1px 3px 7px rgb(0 0 0 / 0.5);
+    overflow: visible;
+    transition: rotate 0.5s var(--settle), translate 0.5s var(--settle);
+}
+
+.panel:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+}
+
+.panel-1 {
+    rotate: -0.8deg;
+}
+
+.panel-2 {
+    margin: 0;
+    rotate: 1deg;
+}
+
+.panel-3 {
+    margin: 0;
+    rotate: -0.8deg;
+    z-index: 1;
+}
+
+.panel::before {
+    aspect-ratio: 340 / 168;
+    background: url('/scrap/tape-3.webp') center / contain no-repeat;
+    content: '';
+    left: 38%;
+    position: absolute;
+    top: -38px;
+    width: 130px;
+    z-index: 1;
+}
+
+.panel-1::before {
+    left: -62px;
+    rotate: -38deg;
+    top: -22px;
+}
+
+.panel-2::before {
+    aspect-ratio: 220 / 196;
+    background-image: url('/scrap/tape-1.webp');
+    top: -42px;
+    width: 74px;
+}
+
+.panel-cap,
+.panel-2 .panel-cap {
+    background: var(--white);
+    border: 0;
+    bottom: -14px;
+    clip-path: polygon(0 4%, 30% 0, 71% 5%, 100% 0, 99% 48%, 100% 96%, 64% 100%, 28% 95%, 1% 100%, 1.5% 50%);
+    font-family: var(--hand);
+    font-size: 25px;
+    font-weight: 400;
+    left: 18px;
+    line-height: 1.05;
+    max-width: 88%;
+    padding: 9px 18px;
+    right: auto;
+    rotate: -1.5deg;
+    top: auto;
+}
+
+.hero-note {
+    background: none;
+    border: 0;
+    font-size: 19px;
+    margin: 36px 0 0;
+    max-width: 34rem;
+    padding: 0;
+}
+
+.hero-comic .actions {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: fit-content;
+}
+
+/* ---------- how I work: a page from a spiral notepad ---------- */
+
+.how {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-block: 72px 64px;
+}
+
+/* the rings come from the notepad picture, the page continues in the same colour */
+.notepad {
+    --kraft: rgb(200 180 156);
+    align-self: start;
+    background: var(--kraft);
+    filter: var(--lift);
+    grid-column: 1 / 9;
+    grid-row: 1;
+    margin-top: 58px;
+    padding: 34px 48px 46px;
+    position: relative;
+    rotate: -0.6deg;
+}
+
+.notepad::before {
+    aspect-ratio: 1428 / 108;
+    background: url('/scrap/spiral.webp') center / 100% 100%;
+    bottom: calc(100% - 1px);
+    content: '';
+    inset-inline: 0;
+    position: absolute;
+}
+
+.notepad h2 {
+    font-family: var(--display);
+    font-size: clamp(30px, 4.4vw, 54px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 26px;
+}
+
+.steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.steps li {
+    border-top: 2px solid var(--ink);
+    counter-increment: step;
+    display: grid;
+    gap: 0 18px;
+    grid-template-columns: 34px minmax(0, 190px) minmax(0, 1fr);
+    padding: 13px 0 14px;
+}
+
+.steps li::before {
+    content: counter(step);
+    font-family: var(--hand);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.steps strong {
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.steps span {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.how-art {
+    align-self: center;
+    filter: var(--lift);
+    grid-column: 9 / 13;
+    grid-row: 1;
+    margin-left: -40px;
+    position: relative;
+    rotate: 3deg;
+    transition: rotate 0.6s var(--settle);
+}
+
+.how-art > img:first-child {
+    height: auto;
+    width: 100%;
+}
+
+.how-art:hover {
+    rotate: 0deg;
+}
+
+/* on the right corner, so it doesn't cover the note above */
+.panel-3::before {
+    left: auto;
+    right: -34px;
+    rotate: 32deg;
+    top: -16px;
+    width: 96px;
+}
+
+/* the two small photos get small notes, so the picture stays visible */
+.panel-2 .panel-cap,
+.panel-3 .panel-cap {
+    bottom: -22px;
+    font-size: 20px;
+    padding: 6px 12px;
+}
+
+/* ---------- section titles ---------- */
+
+.section h2 {
+    font-size: clamp(36px, 4.6vw, 60px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 44px;
+}
+
+/* pink scribble from the doodle page under every section title */
+.section .caption-title {
+    padding-bottom: 0.42em;
+    position: relative;
+    width: fit-content;
+}
+
+.section .caption-title::after {
+    background: url('/hand/wave.webp') left / contain no-repeat;
+    bottom: 0;
+    content: '';
+    height: 0.29em;
+    left: 0;
+    position: absolute;
+    width: min(100%, 4.2em);
+}
+
+.section .caption-title + .work-sub {
+    color: var(--muted);
+    font-family: var(--hand);
+    font-size: 28px;
+    line-height: 1.1;
+    margin: -28px 0 36px;
+}
+
+/* ---------- table of contents: one calm list, every row the same ---------- */
+
+.work-list {
+    border-top: 2px solid var(--text);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.work-list > li {
+    border-bottom: 1px solid rgb(201 194 181 / 0.35);
+}
+
+.work-row {
+    align-items: center;
+    color: var(--text);
+    display: grid;
+    gap: 8px 32px;
+    grid-template-columns: 36px 224px minmax(0, 1fr) 220px;
+    padding: 24px 0;
+    text-decoration: none;
+}
+
+.work-num {
+    color: var(--muted);
+    font-family: var(--hand);
+    font-size: 34px;
+    line-height: 1;
+}
+
+.work-pic {
+    aspect-ratio: 4 / 3;
+    background: var(--white);
+    box-shadow: 1px 3px 7px rgb(0 0 0 / 0.4);
+    padding: 6px;
+    transition: rotate 0.4s var(--settle);
+}
+
+.work-pic img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* no picture yet: the number, written on the same piece of paper */
+.work-pic .work-thumb-empty {
+    color: var(--ink);
+    font-family: var(--hand);
+    font-size: 84px;
+    font-weight: 400;
+    -webkit-text-stroke: 0;
+}
+
+.work-row:hover .work-pic {
+    rotate: -2deg;
+}
+
+.work-info h3 {
+    font-family: var(--display);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.work-row:hover h3,
+.work-row:focus-visible h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 5px;
+}
+
+.work-question {
+    font-size: 18px;
+    line-height: 1.45;
+    margin: 10px 0 0;
+    max-width: 32rem;
+}
+
+.work-facts {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+}
+
+.work-type {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.signals {
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 15px;
+    gap: 4px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.signals li {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+}
+
+.project-header .signals {
+    margin-top: 20px;
+}
+
+.status {
+    color: var(--text);
+    font-family: var(--hand);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.status::before,
+.status .hp {
+    content: none;
+    display: none;
+}
+
+.project-banner.project-banner {
+    height: clamp(160px, 22vw, 300px);
+    overflow: visible;
+}
+
+/* torn off at the bottom */
+.project-banner::after {
+    background: var(--page);
+    bottom: -2px;
+    content: '';
+    height: 48px;
+    inset-inline: 0;
+    mask: url('/scrap/tear.webp') center / 1800px 48px repeat-x;
+    position: absolute;
+}
+
+/* ---------- about ---------- */
+
+.about-layout.with-visual {
+    gap: 56px 72px;
+    grid-template-columns: 7fr 5fr;
+}
+
+.about-text {
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.more-link {
+    font-size: 16px;
+}
+
+.with-visual .skills-compact {
+    border: 0;
+    columns: 2;
+    column-gap: 40px;
+    display: block;
+    padding: 0;
+}
+
+.skills-compact > div {
+    break-inside: avoid;
+    padding-bottom: 20px;
+}
+
+.skills-compact dt {
+    font-family: var(--hand);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-transform: none;
+}
+
+.skills-compact dd {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.skills-compact .learning dd {
+    font-style: normal;
+}
+
+.skills-compact .learning dt {
+    background: linear-gradient(178deg, transparent 20%, var(--rust-soft) 24%, var(--rust-soft) 86%, transparent 90%);
+    padding-inline: 4px;
+    width: fit-content;
+}
+
+.teaser {
+    align-items: center;
+    display: grid;
+    gap: 48px 72px;
+    grid-template-columns: 6fr 5fr;
+}
+
+.teaser .btn {
+    margin-top: 28px;
+}
+
+.teaser-art {
+    position: relative;
+}
+
+.about-book {
+    filter: var(--lift);
+    height: auto;
+    rotate: -4deg;
+    width: 100%;
+}
+
+/* ---------- about page ---------- */
+
+.about-page {
+    padding-block: 24px 40px;
+}
+
+.about-text + .about-text {
+    margin-top: 18px;
+}
+
+.about-page .btn {
+    margin-top: 24px;
+}
+
+.todo {
+    border-left: 3px dashed var(--fill);
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+    font-size: 15px;
+    padding-left: 12px;
+}
+
+/* the camera lies on a piece of cardboard */
+.about-visual {
+    background: url('/scrap/cardboard.webp') center / 100% auto no-repeat;
+    display: grid;
+    min-height: 340px;
+    padding: 44px 0;
+    place-content: center;
+}
+
+.about-page .ccd {
+    margin: 0;
+    position: relative;
+    right: auto;
+    width: 290px;
+}
+
+.about-block {
+    display: grid;
+    gap: 20px 28px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-top: 84px;
+}
+
+.about-block > * {
+    grid-column: 5 / 12;
+}
+
+.about-block > h2 {
+    font-family: var(--display);
+    font-size: clamp(26px, 3.2vw, 40px);
+    grid-column: 1 / 5;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.about-block .skills-compact {
+    border: 0;
+    display: grid;
+    gap: 22px 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+}
+
+.about-block > p {
+    font-size: 18px;
+    max-width: 38rem;
+}
+
+.about-block .more-link {
+    justify-self: start;
+    margin-top: 0;
+}
+
+.contact .email {
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700;
+    margin-top: 28px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.contact .btn {
+    margin-top: 20px;
+}
+
+/* ---------- at a glance: an index card ---------- */
+
+.glance {
+    background: var(--white);
+    box-shadow: 1px 3px 7px rgb(0 0 0 / 0.5);
+    margin-top: 56px;
+    padding: 30px 40px 34px;
+    position: relative;
+}
+
+.glance::before {
+    aspect-ratio: 340 / 168;
+    background: url('/scrap/tape-3.webp') center / contain no-repeat;
+    content: '';
+    position: absolute;
+    right: 8%;
+    rotate: 4deg;
+    top: -30px;
+    width: 120px;
+}
+
+.glance h2 {
+    font-family: var(--hand);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.glance dl {
+    display: grid;
+    gap: 20px 40px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    margin: 0;
+}
+
+.glance .glanceQuestion,
+.glance .glanceMade {
+    grid-column: 1 / -1;
+}
+
+.glance dt {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.glance dd {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 42rem;
+}
+
+.glance .glanceQuestion dd {
+    font-size: clamp(21px, 2.4vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.glance dd.todo {
+    font-size: 14px;
+}
+
+/* ---------- contact: photocopied black, torn off at the top ---------- */
+
+.band-ink.contact {
+    margin-top: 110px;
+    position: relative;
+}
+
+.band-ink.contact::before {
+    background: var(--deep);
+    content: '';
+    height: 48px;
+    inset: -46px calc(50% - 50vw) auto;
+    mask: url('/scrap/tear.webp') center / 1800px 48px repeat-x;
+    pointer-events: none;
+    position: absolute;
+}
+
+.contact h2 {
+    font-size: clamp(64px, 14vw, 190px);
+    margin-bottom: 72px;
+}
+
+.contact > p {
+    font-size: 21px;
+    line-height: 1.5;
+    max-width: 36rem;
+}
+
+.contact .btn {
+    overflow-wrap: anywhere;
+}
+
+.social a {
+    font-size: 16px;
+}
+
+.footer {
+    border-top: 0;
+    justify-content: space-between;
+}
+
+/* ---------- project page ---------- */
+
+.project-page {
+    max-width: var(--max);
+    padding-top: 8px;
+}
+
+.back-link {
+    font-size: 16px;
+    padding-block: 8px;
+}
+
+.project-header {
+    border: 0;
+    padding: 24px 0 0;
+    position: relative;
+}
+
+.project-title.project-title {
+    font-size: clamp(40px, 5.6vw, 76px);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    margin: 8px 0 32px;
+    overflow-wrap: break-word;
+}
+
+.lead {
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1.45;
+}
+
+.tag {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    padding: 0;
+}
+
+.tag + .tag::before {
+    content: '/';
+    margin-right: 8px;
+}
+
+.section-jump {
+    gap: 4px 20px;
+}
+
+.section-jump button {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--dust);
+    text-underline-offset: 5px;
+}
+
+.section-jump button:hover {
+    background: none;
+    color: var(--text);
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 3px;
+}
+
+.project-section > .gallery-grid {
+    gap: 28px;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+/* title in the margin, text beside it, pictures across both */
+.project-section {
+    display: grid;
+    gap: 32px 28px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-top: 88px;
+}
+
+.project-section > * {
+    grid-column: 5 / 12;
+    margin-top: 0;
+}
+
+.project-section > h2 {
+    align-self: start;
+    font-size: clamp(28px, 2.8vw, 38px);
+    font-weight: 400;
+    grid-column: 1 / 5;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+}
+
+.project-section h2::before {
+    content: none;
+}
+
+.project-section > .prose {
+    font-size: 18px;
+    grid-row: 1;
+    max-width: 38rem;
+}
+
+.project-section > .media-list,
+.project-section > .explore,
+.project-section > .pull-quote {
+    grid-column: 1 / -1;
+}
+
+/* the first quote is a full-width strip torn from a photocopy */
+.pull-quote.pull-quote {
+    background: none;
+    color: var(--text);
+    margin-left: 33.5%;
+    padding: 0 0 0 28px;
+    border-left: 8px solid var(--pink);
+    transform: none;
+}
+
+.pull-quote .kicker {
+    font-family: var(--hand);
+    font-size: 26px;
+}
+
+.pull-quote blockquote p {
+    font-size: clamp(24px, 3.1vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.pull-quote-note {
+    font-size: 18px;
+}
+
+[aria-labelledby='sec-idea'] .pull-quote {
+    --text: var(--ink);
+    --muted: var(--charcoal);
+    --focus: var(--ink);
+    background: var(--warm);
+    border: 0;
+    color: var(--ink);
+    margin: 60px calc(50% - 50vw);
+    padding: 28px max(24px, calc(50vw - var(--max) / 2 + 24px)) 32px;
+}
+
+[aria-labelledby='sec-idea'] .pull-quote::before,
+[aria-labelledby='sec-idea'] .pull-quote::after {
+    background: var(--warm);
+    content: '';
+    height: 48px;
+    inset: -46px 0 auto;
+    mask: url('/scrap/tear.webp') center / 1800px 48px repeat-x;
+    position: absolute;
+}
+
+[aria-labelledby='sec-idea'] .pull-quote::after {
+    inset: auto 0 -46px;
+    rotate: 180deg;
+}
+
+[aria-labelledby='sec-idea'] .pull-quote blockquote p {
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+/* one line per point: the bold part is enough for a quick read */
+.points-title {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 14px;
+}
+
+.points-list {
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.point.point {
+    background: none;
+    border: 0;
+    border-top: 1px solid rgb(201 194 181 / 0.35);
+    color: var(--text);
+    display: grid;
+    gap: 2px 20px;
+    grid-template-columns: 28px minmax(0, 2fr) minmax(0, 3fr);
+    padding: 12px 0;
+}
+
+.point .point-num.point-num {
+    color: var(--muted);
+    font-family: var(--hand);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    -webkit-text-stroke: 0;
+}
+
+.point strong {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.point .point-text.point-text {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------- pictures on project pages ---------- */
+
+.media-list {
+    gap: 56px;
+    margin-top: 24px;
+}
+
+.media img,
+.media video,
+.media .frame {
+    border: 0;
+}
+
+.zoom {
+    background: var(--white);
+    cursor: zoom-in;
+    display: block;
+    filter: var(--lift);
+    padding: 7px;
+    transition: rotate 0.45s var(--settle), translate 0.45s var(--settle);
+    width: 100%;
+}
+
+.zoom:hover {
+    rotate: -0.8deg;
+    translate: 0 -5px;
+}
+
+.compare {
+    gap: 28px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.compare-label {
+    color: var(--text);
+    font-family: var(--hand);
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    text-transform: none;
+}
+
+.media figcaption {
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 40rem;
+}
+
+.lightbox::backdrop {
+    background: rgb(32 32 32 / 0.95);
+}
+
+.lightbox-inner img {
+    background: var(--white);
+}
+
+.lightbox-controls button {
+    border-radius: 0;
+    height: 44px;
+    width: 44px;
+}
+
+.gallery-thumb {
+    border: 6px solid var(--white);
+    filter: var(--lift);
+    transition: rotate 0.45s var(--settle);
+}
+
+.gallery-thumb:hover {
+    rotate: 1deg;
+}
+
+/* ---------- characters you can tap ---------- */
+
+.explore-stage {
+    border: 7px solid var(--white);
+    filter: var(--lift);
+}
+
+.explore-panel {
+    background: var(--white);
+    border: 0;
+    box-shadow: none;
+    font-size: 16px;
+}
+
+.explore-panel h3 {
+    font-weight: 400;
+}
+
+.explore-hint {
+    font-family: var(--hand);
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.spot {
+    border-radius: 0;
+}
+
+.spot-dot {
+    border-color: var(--white);
+    color: var(--ink);
+}
+
+.spot[aria-pressed='true'] .spot-dot {
+    color: var(--white);
+}
+
+.badge {
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tone-rust.badge {
+    color: var(--ink);
+}
+
+/* ---------- next / previous ---------- */
+
+.project-nav {
+    border-top: 2px solid var(--text);
+    margin-top: 128px;
+}
+
+.project-nav a {
+    background: none;
+    border: 0;
+    padding: 8px 0;
+}
+
+.project-nav strong {
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+}
+
+.project-nav a:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 5px;
+}
+
+/* ---------- tablets ---------- */
+
+@media (max-width: 1060px) {
+    .about-visual {
+        margin-right: 0;
+    }
+
+    .work-row {
+        gap: 12px 24px;
+        grid-template-columns: 28px 180px minmax(0, 1fr);
+    }
+
+    .work-num,
+    .work-pic {
+        grid-row: 1 / 3;
+    }
+
+    .work-facts {
+        grid-column: 3;
+    }
+}
+
+/* ---------- phones: one column ---------- */
+
+@media (max-width: 760px) {
+    .topbar-inner {
+        height: 76px;
+    }
+
+    /* "Inhaltsverzeichnis" has to fit on one line */
+    .section h2 {
+        font-size: min(8.2vw, 62px);
+        margin-bottom: 40px;
+    }
+
+    .contact.section h2 {
+        font-size: 16.5vw;
+    }
+
+    .about-layout.with-visual {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-visual {
+        min-height: 230px;
+        padding: 20px 0;
+    }
+
+    .about-page .ccd {
+        width: 220px;
+    }
+
+    .teaser,
+    .about-block,
+    .about-block .skills-compact {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-block {
+        padding-top: 60px;
+    }
+
+    .about-block > *,
+    .about-block > h2 {
+        grid-column: 1;
+    }
+
+    .glance {
+        padding: 24px 20px 26px;
+    }
+
+    .steps li {
+        gap: 0 8px;
+        grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .steps span {
+        grid-column: 2;
+    }
+
+    .section .caption-title + .work-sub {
+        margin: -28px 0 28px;
+    }
+
+    .hero.hero-comic {
+        padding-block: 20px 40px;
+    }
+
+    .hero .hero-title.bubble {
+        font-size: clamp(18px, 5.4vw, 26px);
+        padding: 20px 22px 24px;
+    }
+
+    .comic {
+        gap: 56px 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        height: auto;
+    }
+
+    .panel-1,
+    .panel-2,
+    .panel-3 {
+        margin: 0;
+    }
+
+    .panel-3 {
+        margin-top: 22px;
+    }
+
+    .panel::before {
+        top: -24px;
+        width: 84px;
+    }
+
+    .panel-1::before {
+        left: -22px;
+    }
+
+    .panel-2::before {
+        top: -26px;
+        width: 50px;
+    }
+
+    .panel-cap,
+    .panel-2 .panel-cap {
+        bottom: -26px;
+        font-size: 21px;
+        left: 4px;
+        max-width: 100%;
+        padding: 7px 10px;
+    }
+
+    /* the small photos need their space, so the notes hang under them */
+    .panel-2 .panel-cap,
+    .panel-3 .panel-cap {
+        background: none;
+        bottom: auto;
+        color: var(--warm);
+        padding: 0;
+        top: calc(100% + 16px);
+    }
+
+    .comic {
+        margin-bottom: 120px;
+    }
+
+    .how {
+        display: block;
+        padding-block: 40px 24px;
+    }
+
+    .notepad {
+        margin: 26px 0 0;
+        padding: 22px 18px 30px;
+    }
+
+    .notepad h2 {
+        font-size: min(7.2vw, 44px);
+    }
+
+    .how-art {
+        margin: -18px 0 0 26%;
+        z-index: 1;
+    }
+
+    .work-row {
+        align-items: start;
+        gap: 12px 16px;
+        grid-template-columns: 112px minmax(0, 1fr);
+        padding: 22px 0;
+    }
+
+    /* the picture and the order are enough on a small screen */
+    .work-num {
+        display: none;
+    }
+
+    .work-pic {
+        grid-row: 1 / 3;
+        padding: 4px;
+    }
+
+    .work-pic .work-thumb-empty {
+        font-size: 52px;
+    }
+
+    .work-info,
+    .work-facts {
+        grid-column: 2;
+    }
+
+    .work-info h3 {
+        font-size: min(6vw, 26px);
+    }
+
+    .work-question {
+        font-size: 17px;
+        margin-top: 6px;
+    }
+
+    .project-title.project-title {
+        font-size: clamp(34px, 10.6vw, 76px);
+        margin-bottom: 24px;
+    }
+
+    /* "Vertiefungsarbeit" has to fit on one line */
+    .page-album .project-title.project-title {
+        font-size: 8.6vw;
+    }
+
+    .project-section {
+        display: block;
+        padding-top: 60px;
+    }
+
+    .project-section > * {
+        margin-top: 28px;
+    }
+
+    .pull-quote.pull-quote {
+        margin-left: 0;
+        padding-left: 20px;
+    }
+
+    [aria-labelledby='sec-idea'] .pull-quote {
+        margin: 72px calc(50% - 50vw) 64px;
+        padding: 16px 16px 20px;
+    }
+
+    .media-list {
+        gap: 52px;
+        margin-top: 40px;
+    }
+
+    .compare {
+        grid-template-columns: 1fr;
+    }
+
+    .point.point {
+        grid-template-columns: 24px minmax(0, 1fr);
+    }
+
+    .point .point-text.point-text {
+        grid-column: 2;
+    }
+}
+
+/* the contents and the about teaser are on the same page, so the menu can shrink */
+@media (max-width: 520px) {
+    .topbar nav,
+    .topbar-right {
+        gap: 12px;
+    }
+
+    .topbar nav {
+        display: flex;
+    }
+
+    .topbar nav a {
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* contact is at the bottom of the page anyway */
+    .topbar nav a:last-child {
+        display: none;
+    }
+
+    .topbar .mascot {
+        height: 46px;
+        width: 46px;
+    }
+
+    .lang-switch button {
+        padding-inline: 7px;
+    }
+}

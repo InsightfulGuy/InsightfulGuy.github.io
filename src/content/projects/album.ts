@@ -1,16 +1,35 @@
 import type { Project } from "../types"
 
-// Media for this project goes in public/work/album/
+// Album and cover in one project. Cover media is in public/work/album-artwork/, songs go in public/work/album/
+// The old link #/work/album-artwork redirects here, see router.ts
 const album: Project = {
     id: "album",
-    title: { en: "In-Depth Project Music-Album", de: "Album zur Vertiefungsarbeit" },
-    type: { en: "Music", de: "Musik" },
+    title: { en: "Album + visual identity", de: "Album + visuelle Identität" },
+    type: { en: "Music · Visual identity", de: "Musik · Visuelle Identität" },
     summary: {
-        en: "A rock album for my Vertiefungsarbeit for my Final Grade in my Apprenticeship. It's about the struggles and worries of Gen Z.",
-        de: "Ein Rockalbum über die Sorgen und Kämpfe der Gen Z. Es entsteht als meine Vertiefungsarbeit, die Teil meines Lehrabschlusses ist.",
+        en: "A rock album about the struggles and worries of Gen Z, with its own cover, booklet and disc. It's my Vertiefungsarbeit, part of the final grade of my apprenticeship.",
+        de: "Ein Rockalbum über die Sorgen und Kämpfe der Gen Z, mit eigenem Cover, Booklet und eigener Disc. Es entsteht als meine Vertiefungsarbeit, die Teil meines Lehrabschlusses ist.",
     },
+    question: {
+        en: "What worries people my age, and what makes someone really listen?",
+        de: "Was beschäftigt Leute in meinem Alter, und was bringt jemanden dazu, wirklich zuzuhören?",
+    },
+    signals: ["people", "physical", "sound"],
+    forWhom: "TODO: who should hear it?",
+    testedWith: "TODO: who did you show the songs or the cover to?",
+    tools: ["TODO: what do you record, mix and design with?"],
+    timeSpan: "TODO: from when to when?",
     status: "wip",
-    tags: [{ en: "Music production", de: "Musikproduktion" }, "Rock"],
+    tags: [{ en: "Music production", de: "Musikproduktion" }, "Rock", "Collage", "Zine", "CD"],
+    thumbnail: {
+        src: "/work/album-artwork/press-play-cover.webp",
+        alt: {
+            en: "Press Play cover concept: torn black-and-white paper, brush lettering and pink scribbles",
+            de: "Cover-Konzept Press Play: gerissenes schwarz-weisses Papier, Pinselschrift und pinke Kritzeleien",
+        },
+        width: 1000,
+        height: 1000,
+    },
     links: [],
 
     idea: {
@@ -19,28 +38,222 @@ const album: Project = {
                 en: "An album about the worries and struggles of people my age, based on what they told me.",
                 de: "Ein Album über die Sorgen und Probleme von Leuten in meinem Alter, basierend auf dem, was sie mir erzählt haben.",
             },
+            {
+                en: "Streaming makes music weightless. It is everywhere, instantly, and it asks nothing of you: one tap, one skip, the next song. When a song costs nothing to start and nothing to leave, it easily becomes background.",
+                de: "Streaming macht Musik schwerelos. Sie ist überall, sofort, und verlangt nichts von dir: einmal tippen, einmal skippen, nächster Song. Wenn es nichts kostet, einen Song zu starten oder abzubrechen, wird er schnell zur Hintergrundmusik.",
+            },
+            {
+                en: "The whole industry is built around that next tap. The playlist decides the order, and the cover shrinks to a thumbnail. A CD works the other way round: it has a beginning and an end. You choose it, take it out of its case, put it in and press play. ==That small effort turns listening into something you do.==",
+                de: "Die ganze Industrie ist auf diesen nächsten Tipp ausgerichtet. Die Playlist bestimmt die Reihenfolge, und das Cover schrumpft zum Vorschaubild. Eine CD funktioniert umgekehrt: Sie hat einen Anfang und ein Ende. Du wählst sie aus, nimmst sie aus der Hülle, legst sie ein und drückst auf Play. ==Dieser kleine Aufwand macht Zuhören zu etwas, das du selbst tust.==",
+            },
         ],
+        quote: {
+            kicker: { en: "Why a CD", de: "Warum eine CD" },
+            text: {
+                en: "A CD is music you have to choose, hold and open. The cover and booklet turn a quick tap into a moment of attention that a stream can't give you.",
+                de: "Eine CD ist Musik, die du auswählen, halten und öffnen musst. Cover und Booklet machen aus einem schnellen Tippen einen Moment der Aufmerksamkeit, den dir ein Stream nicht geben kann.",
+            },
+        },
+        points: {
+            title: { en: "Why a CD feels magic", de: "Was eine CD magisch macht" },
+            items: [
+                {
+                    title: { en: "It slows you down", de: "Sie bremst dich" },
+                    text: {
+                        en: "Putting a disc in a player is a tiny ritual. You decided to listen, so you listen.",
+                        de: "Eine Disc einzulegen ist ein kleines Ritual. Du hast dich fürs Zuhören entschieden, also hörst du zu.",
+                    },
+                },
+                {
+                    title: { en: "It has an order", de: "Sie hat eine Reihenfolge" },
+                    text: {
+                        en: "First track to last. The artist decides the journey, not an algorithm.",
+                        de: "Vom ersten bis zum letzten Track. Die Reise bestimmt der Künstler, nicht ein Algorithmus.",
+                    },
+                },
+                {
+                    title: { en: "You can give it away", de: "Man kann sie verschenken" },
+                    text: {
+                        en: "Put it on a shelf, lend it to a friend. A musician I interviewed said that years later you look back at it and think “that's cool”. A lost file never gives you that.",
+                        de: "Ins Regal stellen, jemandem ausleihen. Ein Musiker aus meinem Interview meinte, Jahre später schaue man sie an und denke: «Das ist cool.» Eine verlorene Datei gibt dir das nie.",
+                    },
+                },
+                {
+                    title: { en: "It lasts", de: "Sie bleibt" },
+                    text: {
+                        en: "It doesn't disappear when a subscription ends, and nobody can change it afterwards.",
+                        de: "Sie verschwindet nicht, wenn ein Abo endet, und niemand kann sie nachträglich ändern.",
+                    },
+                },
+                {
+                    title: { en: "It shows the maker", de: "Sie zeigt, wer sie gemacht hat" },
+                    text: {
+                        en: "A disc someone burned and labelled themselves shows that a real person made it.",
+                        de: "Eine selbst gebrannte und beschriftete Disc zeigt, dass ein echter Mensch dahintersteckt.",
+                    },
+                },
+            ],
+        },
     },
 
-    process: {
-        text: [],
-    },
-
-    outcome: {
-        text: [],
-    },
-
-    people: {
+    research: {
         text: [
             {
                 en: "The lyrics come from other people: I shared an anonymous Google Form in an online forum, where people could write about their worries and struggles. I'm using their answers as the guideline for the songs.",
                 de: "Die Songtexte kommen von anderen Menschen: Ich habe ein anonymes Google-Formular in einem Online-Forum geteilt, in dem die Leute über ihre Sorgen und Probleme schreiben konnten. Ihre Antworten dienen mir als Grundlage für die Songs.",
             },
+            "TODO: how many answers did you get, and which worries came up most? One or two anonymous quotes.",
+            "TODO: the interview with the musician: what else did they tell you?",
         ],
     },
 
+    process: {
+        text: [
+            "TODO: the songs: how an answer becomes lyrics, then a recording. Add a demo as audio if you can.",
+            {
+                en: "==The cover is the front door of the music.== Before a single note plays, it tells you who this is and what it feels like. It should have the same mood as the songs: raw, direct and honest, in the spirit of the 2000s. Recognisable at a glance, but still worth a closer look.",
+                de: "==Das Cover ist die Eingangstür zur Musik.== Noch vor dem ersten Ton sagt es dir, wer das ist und wie es sich anfühlt. Es soll dieselbe Stimmung haben wie die Songs: roh, direkt und ehrlich, im Geist der 2000er. Auf den ersten Blick erkennbar, aber auch einen zweiten wert.",
+            },
+            {
+                en: "These are pencil sketches from my sketchbook for a cover called “Maske” (mask): faces split down the middle, street lamps and roads, and lettering that runs through the rings of a disc.",
+                de: "Das sind Bleistiftskizzen aus meinem Skizzenbuch für ein Cover namens «Maske»: in der Mitte geteilte Gesichter, Strassenlampen und Strassen, und ein Schriftzug, der durch die Ringe einer Disc läuft.",
+            },
+        ],
+        media: [
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/sketch-faces.webp",
+                    alt: {
+                        en: "Pencil sketch: two faces in profile look at each other in front of grid walls, with the word Maske above them",
+                        de: "Bleistiftskizze: zwei Gesichter im Profil schauen sich vor Gitterwänden an, darüber das Wort Maske",
+                    },
+                    width: 967,
+                    height: 854,
+                },
+                after: {
+                    src: "/work/album-artwork/sketch-street.webp",
+                    alt: {
+                        en: "Pencil sketch: a road with street lamps, two masked faces in profile and the word Maske in the middle",
+                        de: "Bleistiftskizze: eine Strasse mit Lampen, zwei maskierte Gesichter im Profil und in der Mitte das Wort Maske",
+                    },
+                    width: 774,
+                    height: 756,
+                },
+                beforeLabel: { en: "Face to face", de: "Gegenüber" },
+                afterLabel: { en: "Street", de: "Strasse" },
+                caption: { en: "Two directions for the cover: people facing each other, or the street.", de: "Zwei Richtungen für das Cover: Menschen, die sich gegenüberstehen, oder die Strasse." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/sketch-portrait.webp",
+                    alt: {
+                        en: "Pencil sketch: a face seen from the front, split by a vertical line, inside two circles",
+                        de: "Bleistiftskizze: ein Gesicht von vorne, durch eine senkrechte Linie geteilt, in zwei Kreisen",
+                    },
+                    width: 910,
+                    height: 808,
+                },
+                after: {
+                    src: "/work/album-artwork/sketch-rings.webp",
+                    alt: {
+                        en: "Pencil sketch: rings like on a disc, with the letters of Maske running from top to bottom",
+                        de: "Bleistiftskizze: Ringe wie auf einer Disc, die Buchstaben von Maske laufen von oben nach unten",
+                    },
+                    width: 728,
+                    height: 723,
+                },
+                beforeLabel: { en: "Split face", de: "Geteiltes Gesicht" },
+                afterLabel: { en: "Rings", de: "Ringe" },
+                caption: { en: "The split face, and the lettering following the rings of a disc.", de: "Das geteilte Gesicht, und der Schriftzug, der den Ringen einer Disc folgt." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/zine-spread.webp",
+                alt: {
+                    en: "Black-and-white zine spread with torn typewriter text, handwritten lyrics, film strips, crowd photos and strips of blue tape over the eyes",
+                    de: "Schwarz-weisse Zine-Doppelseite mit gerissenem Schreibmaschinentext, handgeschriebenen Songzeilen, Filmstreifen, Konzertfotos und blauem Klebeband über den Augen",
+                },
+                width: 1812,
+                height: 1290,
+                caption: {
+                    en: "Zine spread with the lyrics of “Pressure” by Negative Approach and “Suburban Home” by Descendents. Torn paper, type and handwriting on one page: the direction for the booklet.",
+                    de: "Zine-Doppelseite mit den Songtexten von «Pressure» von Negative Approach und «Suburban Home» von Descendents. Gerissenes Papier, Druckschrift und Handschrift auf einer Seite: die Richtung für das Booklet.",
+                },
+            },
+        ],
+    },
+
+    outcome: {
+        text: [
+            {
+                en: "The current concept is called “Press Play”: a collage of real worries, turned into a cover. Black, grey, paper and one loud pink. The disc is a simpler version of the same collage.",
+                de: "Das aktuelle Konzept heisst «Press Play»: eine Collage aus echten Sorgen, die zum Cover wird. Schwarz, Grau, Papier und ein lautes Pink. Die Disc ist eine einfachere Version derselben Collage.",
+            },
+            {
+                en: "==The booklet is the part you only find if you hold the CD in your hands.== The plan is one page per song, with fragments of the worries behind it, so you can read along while the music plays. One of the songs is about getting lost in endless scrolling. Turning pages is the opposite of that.",
+                de: "==Das Booklet entdeckst du nur, wenn du die CD in den Händen hältst.== Geplant ist eine Seite pro Song, mit Fragmenten der Sorgen dahinter, damit man beim Hören mitlesen kann. Einer der Songs handelt davon, sich im endlosen Scrollen zu verlieren. Seiten umzublättern ist das Gegenteil davon.",
+            },
+            "TODO: the interactive album page: add it here as an embed when it exists.",
+            "TODO: final cover, booklet page count and fonts, plus a photo of the printed CD.",
+        ],
+        media: [
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/press-play-cover.webp",
+                    alt: {
+                        en: "Cover concept: Press Play in brush letters on torn paper, with notes saying too much info and no future, and a play button circled in pink",
+                        de: "Cover-Konzept: Press Play in Pinselschrift auf gerissenem Papier, dazu die Zettel «too much info» und «no future?» und ein pink eingekreistes Play-Zeichen",
+                    },
+                    width: 1000,
+                    height: 1000,
+                },
+                after: {
+                    src: "/work/album-artwork/press-play-disc.webp",
+                    alt: {
+                        en: "Disc concept with the same collage, lettering and pink play button",
+                        de: "Disc-Konzept mit derselben Collage, Schrift und pinkem Play-Zeichen",
+                    },
+                    width: 960,
+                    height: 948,
+                },
+                beforeLabel: "Cover",
+                afterLabel: "Disc",
+                caption: { en: "Press Play: the cover, and the simpler version on the disc.", de: "Press Play: das Cover und die einfachere Version auf der Disc." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/press-play-booklet.webp",
+                alt: {
+                    en: "Booklet concept: a track list on the left (Second Look, Get Up, Look Up, Press Play), headphones and a note saying just breathe on the right",
+                    de: "Booklet-Konzept: links die Trackliste (Second Look, Get Up, Look Up, Press Play), rechts Kopfhörer und ein Zettel mit «just breathe»",
+                },
+                width: 1500,
+                height: 610,
+                caption: { en: "Booklet concept with the track list.", de: "Booklet-Konzept mit der Trackliste." },
+            },
+        ],
+        quote: {
+            kicker: { en: "One system", de: "Ein System" },
+            text: {
+                en: "The cover makes you curious, the booklet rewards attention, the disc asks for a decision, and the songs deliver the message.",
+                de: "Das Cover macht neugierig, das Booklet belohnt Aufmerksamkeit, die Disc verlangt eine Entscheidung, und die Songs bringen die Botschaft.",
+            },
+            note: {
+                en: "The songs ask how we get back to real, present, human experiences. A handmade object is one small, concrete answer.",
+                de: "Die Songs fragen, wie wir zu echten, menschlichen Erlebnissen im Hier und Jetzt zurückfinden. Ein handgemachtes Objekt ist eine kleine, konkrete Antwort.",
+            },
+        },
+    },
+
+    testing: {
+        text: ["TODO: who listened to a song or held the booklet, what they did, what surprised you, what you changed."],
+    },
+
     reflection: {
-        text: [],
+        text: ["TODO: what worked, what didn't, what would you do differently?"],
     },
 }
 

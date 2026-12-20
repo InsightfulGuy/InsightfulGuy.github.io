@@ -4,7 +4,7 @@ import type { Project } from "../types"
 const mergersmisfits: Project = {
     id: "mergers-misfits",
     title: "Mergers & Misfits",
-    type: { en: "Game in development · 2D action roguelite", de: "Game in Entwicklung · 2D-Action-Roguelite" },
+    type: { en: "Game · Interaction study", de: "Game · Interaktionsstudie" },
     summary: {
         en: "A burnt-out office worker who makes music and art at night quits for good, and fights his way up a corporate tower with his guitar, freeing his co-workers one floor at a time.",
         de: "Ein ausgebrannter Büroangestellter, der nachts Musik und Kunst macht, kündigt endgültig und kämpft sich mit seiner Gitarre einen Konzernturm hoch. Stockwerk für Stockwerk befreit er dabei seine Arbeitskollegen.",
@@ -13,8 +13,17 @@ const mergersmisfits: Project = {
         en: "Solo: game design, code, art, animation, music, writing",
         de: "Solo: Game Design, Code, Art, Animation, Musik, Story",
     },
+    question: {
+        en: "Does the same interaction feel different when it's corporate vs. handmade and synced to music?",
+        de: "Fühlt sich dieselbe Interaktion anders an, wenn sie nach Konzern aussieht statt handgemacht und im Takt der Musik?",
+    },
+    signals: ["screen", "sound"],
+    forWhom: "TODO: who is it for?",
+    testedWith: "TODO: who did you test it with?",
+    tools: ["Unity", "C#"],
+    timeSpan: "TODO: since when have you been working on it?",
     status: "wip",
-    tags: [{ en: "Game design", de: "Game Design" }, "Unity", "C#", { en: "Hand-drawn", de: "Handgezeichnet" }],
+    tags: [{ en: "Game design", de: "Game Design" }, { en: "2D action roguelite", de: "2D-Action-Roguelite" }, { en: "Hand-drawn", de: "Handgezeichnet" }],
     thumbnail: {
         src: "/work/mergers-misfits/cover-art.jpg",
         alt: { en: "Mergers & Misfits cover art", de: "Cover-Art von Mergers & Misfits" },
@@ -91,6 +100,10 @@ const mergersmisfits: Project = {
                 },
             },
         ],
+    },
+
+    research: {
+        text: ["TODO: who did you talk to or watch, and what did you learn? Keep quotes anonymous."],
     },
 
     process: {
@@ -246,8 +259,8 @@ const mergersmisfits: Project = {
         },
     },
 
-    people: {
-        text: [],
+    testing: {
+        text: ["TODO: who tried it (how many, how you found them), what they did, what surprised you, what you changed."],
     },
 
     reflection: {

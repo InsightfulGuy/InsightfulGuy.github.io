@@ -6,54 +6,42 @@ export type SkillGroup = {
     learning?: boolean
 }
 
-// "learning" groups are shown first. Only list things you could talk about for a minute.
+// Design first, then code, then music. Only list things you could talk about for a minute.
 export const skillGroups: SkillGroup[] = [
     {
-        title: { en: "Programming languages", de: "Programmiersprachen" },
-        items: ["Java", "JavaScript", "TypeScript", "Python", "HTML", "CSS", "SCSS"],
-    },
-    {
-        title: "Frameworks",
-        items: ["Angular", "React", "Spring"],
-    },
-    {
-        title: { en: "Technologies", de: "Technologien" },
-        items: ["AWS", "Docker", "Jenkins", "Grafana", "Prometheus", "MongoDB", "MySQL"],
-    },
-    {
-        title: "Designing Tools",
-        items: ["Figma", "Adobe Photoshop", "Gimp"],
-    },
-    {
-        title: { en: "Drawing & animation", de: "Zeichnen & Animation" },
+        title: { en: "Design & images", de: "Design & Bild" },
         items: [
-            { en: "Character design", de: "Figurendesign" },
-            "Zine & collage",
+            "Figma",
+            "Photoshop",
+            "Gimp",
+            { en: "Drawing", de: "Zeichnen" },
+            "Zine & Collage",
             "Lettering",
-            { en: "Frame-by-frame animation", de: "Frame-by-Frame-Animation" },
+            { en: "Character design", de: "Figurendesign" },
+            { en: "Photography", de: "Fotografie" },
         ],
     },
     {
-        title: { en: "Photography", de: "Fotografie" },
-        items: [{ en: "CCD camera", de: "CCD-Kamera" }, { en: "Photo editing", de: "Bildbearbeitung" }],
+        title: "Code",
+        items: ["TypeScript", "React", "Angular", "HTML & CSS", "Python", "Java"],
     },
     {
-        title: { en: "Currently learning: design and art", de: "Lerne gerade: Design und Kunst" },
+        title: { en: "Music", de: "Musik" },
         items: [
-            { en: "Perspective", de: "Perspektive" },
-            "Gesture drawing",
-            { en: "Photo composition", de: "Bildkomposition" },
-            { en: "Working with light", de: "Arbeiten mit Licht" },
-            "Prototyping",
-            { en: "Typography", de: "Typografie" },
-            "Game feel",
-            { en: "Video Editing", de: "Video Editierung" }
+            { en: "Drums", de: "Schlagzeug" },
+            { en: "Recording and producing songs", de: "Songs aufnehmen und produzieren" },
         ],
-        learning: true,
     },
     {
-        title: { en: "Currently learning: tech", de: "Lerne gerade: Tech" },
-        items: ["Rust", "C#", "Unity", "Blender"],
+        title: { en: "Learning right now", de: "Lerne gerade" },
+        items: [
+            { en: "Typography", de: "Typografie" },
+            { en: "Perspective", de: "Perspektive" },
+            { en: "Photo composition", de: "Bildkomposition" },
+            "Game Feel",
+            "Unity & C#",
+            "Blender",
+        ],
         learning: true,
     },
 ]

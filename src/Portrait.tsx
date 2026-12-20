@@ -10,6 +10,7 @@ const PILLS = ["portraitPill1", "portraitPill2", "portraitPill3"] as const
 export default function Portrait() {
     const { t } = useLang()
     const [missing, setMissing] = useState(false)
+    if (missing) return null // no cut-out photo yet: leave the spot to the camera
     const pills = PILLS.filter((key) => t(key).trim() !== "")
 
     return (
@@ -17,7 +18,7 @@ export default function Portrait() {
             <div className="portrait-frame" aria-hidden="true">
                 <span className="portrait-circle" />
             </div>
-            {!missing && (
+            {(
                 <img
                     className="portrait-photo"
                     src={PHOTO.src}

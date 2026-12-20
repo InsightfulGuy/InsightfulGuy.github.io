@@ -2,12 +2,13 @@ import type { Project } from "./types"
 import mergersmisfits from "./projects/mergersmisfits"
 import album from "./projects/album"
 import musicVideo from "./projects/music-video"
-import albumArtwork from "./projects/album-artwork"
+import deskCompanion from "./projects/desk-companion"
 import mediaLibrary from "./projects/media-library"
 import drawings from "./projects/drawings"
 import mapvent from "./projects/mapvent"
 
-const allProjects: Project[] = [mergersmisfits, mapvent, album, musicVideo, albumArtwork, drawings, mediaLibrary]
+// The order on the site: strongest Interaction Design work first. The numbers follow this list.
+const allProjects: Project[] = [deskCompanion, mapvent, mergersmisfits, album, mediaLibrary, drawings, musicVideo]
 
 /** Drafts are only shown while running `npm run dev`. */
 export const projects = allProjects.filter((p) => import.meta.env.DEV || !p.draft)

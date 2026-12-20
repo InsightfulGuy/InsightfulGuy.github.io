@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import Home from "./Home"
+import About from "./About"
 import ProjectPage from "./ProjectPage"
 import { LANGS, useLang } from "./i18n"
 import { useRoute } from "./router"
@@ -61,8 +62,8 @@ function App() {
                     </a>
                     <div className="topbar-right">
                         <nav aria-label={t("navLabel")}>
-                            <a href="#work">{t("navWork")}</a>
-                            <a href="#about">{t("navAbout")}</a>
+                            <a href="#work">{t("navContents")}</a>
+                            <a href="#/about">{t("navAbout")}</a>
                             <a href="#contact">{t("navContact")}</a>
                         </nav>
                         <LangSwitch />
@@ -72,6 +73,8 @@ function App() {
 
             {route.name === "project" ? (
                 <ProjectPage id={route.id} />
+            ) : route.name === "about" ? (
+                <About />
             ) : (
                 <Home anchor={route.anchor} />
             )}

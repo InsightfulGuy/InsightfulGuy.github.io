@@ -1,5 +1,5 @@
 /**
- * My scanned marks in public/hand/ (transparent WebP).
+ * Hand-drawn marks in public/hand/ (transparent WebP).
  * size = the file's real pixel size [width, height]. Only used for the width/height
  * attributes (no layout jump), so update it when you add or rescan a file.
  * A missing file is simply left out.
@@ -7,9 +7,13 @@
 export type HandFile = { src: string; size: [number, number] }
 
 export const HAND = {
-    star: { src: "/hand/star.webp", size: [200, 200] },
-    arrow: { src: "/hand/arrow.webp", size: [240, 160] },
-    tape: { src: "/hand/tape.webp", size: [400, 140] },
+    star: { src: "/hand/star.webp", size: [140, 132] },
+    arrow: { src: "/hand/arrow.webp", size: [274, 181] },
+    tape: { src: "/scrap/tape-3.webp", size: [340, 168] },
+    notes: { src: "/hand/notes.webp", size: [186, 221] },
+    strokes: { src: "/hand/strokes.webp", size: [432, 207] },
+    spark: { src: "/hand/spark.webp", size: [146, 220] },
+    arrow2: { src: "/hand/arrow2.webp", size: [183, 194] },
 } satisfies Record<string, HandFile>
 
 /** Hand-drawn card numbers num-01.webp ... num-12.webp. */

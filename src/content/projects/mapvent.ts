@@ -11,10 +11,19 @@ const mapvent: Project = {
         en: "A small map app for Zürich: public transport directions, your own calendar events, and Zürich's events on the side.",
         de: "Eine kleine Karten-App für Zürich: ÖV-Verbindungen, deine eigenen Kalender-Termine und Events in Zürich nebenbei.",
     },
+    question: {
+        en: "How do I get to an event without leaving the map?",
+        de: "Wie komme ich zu einem Event, ohne die Karte zu verlassen?",
+    },
+    signals: ["screen"],
+    forWhom: "TODO: who is it for, besides you?",
+    testedWith: "TODO: who did you test it with?",
+    tools: ["React", "TypeScript", "MapLibre"],
+    timeSpan: { en: "Since January 2026", de: "Seit Januar 2026" },
     year: "2026",
     role: { en: "Concept, interaction design, code", de: "Konzept, Interaction Design, Code" },
     status: "wip",
-    tags: ["React", "TypeScript", "PWA", "MapLibre", { en: "Maps", de: "Karten" }, { en: "Open data", de: "Offene Daten" }],
+    tags: ["PWA", { en: "Maps", de: "Karten" }, { en: "Open data", de: "Offene Daten" }],
     thumbnail: {
         src: "/work/mapvent/cover.png",
         alt: { en: "Mapvent app icon: a white map pin on rust red", de: "Mapvent-App-Icon: eine weisse Kartennadel auf Rostrot" },
@@ -68,6 +77,10 @@ const mapvent: Project = {
         },
     },
 
+    research: {
+        text: ["TODO: who did you talk to or watch, and what did you learn? Keep quotes anonymous."],
+    },
+
     process: {
         text: [
             {
@@ -98,10 +111,6 @@ const mapvent: Project = {
             {
                 en: "It became ==more of a map app than an events list==, so I renamed it from Zuri Tonight to Mapvent.",
                 de: "Es wurde ==mehr eine Karten-App als eine Event-Liste==, darum habe ich es von Zuri Tonight in Mapvent umbenannt.",
-            },
-            {
-                en: "Earlier test fixes still hold: the sport icon looked like a “no entry” sign on the map (now it's a dumbbell), the fourth filter didn't fit on small phones, and keyboard users lost their place after closing a detail view.",
-                de: "Frühere Fixes aus Tests gelten weiterhin: Das Sport-Icon sah auf der Karte wie ein Fahrverbot aus (jetzt ist es eine Hantel), der vierte Filter passte nicht auf kleine Handys, und mit der Tastatur verlor man nach dem Schliessen einer Detailansicht seine Position.",
             },
         ],
         points: {
@@ -198,17 +207,24 @@ const mapvent: Project = {
                 type: "embed",
                 src: "https://insightfulguy.github.io/mapvent/",
                 title: { en: "Mapvent, live demo", de: "Mapvent, Live-Demo" },
+                caption: { en: "This is the real app. You can use it right here.", de: "Das ist die echte App. Du kannst sie direkt hier benutzen." },
                 aspectRatio: "4 / 3",
             },
         ],
     },
 
-    people: {
-        text: [],
+    testing: {
+        text: [
+            {
+                en: "Earlier test fixes still hold: the sport icon looked like a “no entry” sign on the map (now it's a dumbbell), the fourth filter didn't fit on small phones, and keyboard users lost their place after closing a detail view.",
+                de: "Frühere Fixes aus Tests gelten weiterhin: Das Sport-Icon sah auf der Karte wie ein Fahrverbot aus (jetzt ist es eine Hantel), der vierte Filter passte nicht auf kleine Handys, und mit der Tastatur verlor man nach dem Schliessen einer Detailansicht seine Position.",
+            },
+            "TODO: who tested it and how, and what they did that surprised you.",
+        ],
     },
 
     reflection: {
-        text: [],
+        text: ["TODO: what worked, what didn't, what would you do differently?"],
     },
 }
 

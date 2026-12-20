@@ -10,7 +10,19 @@ const mediaLibrary: Project = {
         en: "A media library that displays, plays and reads the metadata of my songs, with a built-in BPM extractor (beats per minute).",
         de: "Eine Mediathek, die meine Songs anzeigt, abspielt und ihre Metadaten ausliest, mit eingebautem BPM-Extractor (Beats pro Minute).",
     },
-    tags: ["Python", "JavaScript", { en: "Audio", de: "Audio" }],
+    question: {
+        en: "How do I find the exact tempo of a song I only know by feel?",
+        de: "Wie finde ich das genaue Tempo eines Songs, den ich nur nach Gefühl kenne?",
+    },
+    signals: ["screen", "sound"],
+    forWhom: {
+        en: "Me, and anyone who wants to practise drums to their own songs",
+        de: "Für mich und alle, die zu ihren eigenen Songs Schlagzeug üben wollen",
+    },
+    testedWith: "TODO: who did you test it with?",
+    tools: ["Python", "FastAPI", "SQLite", "librosa", "JavaScript"],
+    timeSpan: "TODO: when did you make it?",
+    tags: ["Audio"],
     links: [
         { label: "GitHub", url: "https://github.com/InsightfulGuy/Media_library" },
         {
@@ -38,10 +50,6 @@ const mediaLibrary: Project = {
                 en: "Then I made a version that runs in the browser, so anyone can try it right here without installing anything.",
                 de: "Danach habe ich eine Version gebaut, die im Browser läuft, damit alle sie direkt hier ausprobieren können, ohne etwas zu installieren.",
             },
-            {
-                en: "Testing it with a real song broke it. “Smells Like Teen Spirit” is officially 117 BPM, my tool said 106. In a dense rock mix it skipped a lot of beats, and the skipped ones dragged the tempo down. So I changed the method to a “tempo wheel”: wrap the song around a circle where one lap is one beat. At the right tempo all the hits stack up in the same spot, at a wrong one they smear around the circle. It also measures every 20 seconds separately, because a real drummer speeds up: Nirvana: Smells Like Teen Spirit for example goes from about 116 to 118. Now it says 117.",
-                de: "Beim Test mit einem echten Song ist es kaputtgegangen. «Smells Like Teen Spirit» hat offiziell 117 BPM, mein Tool sagte 106. In einem dichten Rock-Mix hat es viele Beats übersprungen, und die übersprungenen haben das Tempo nach unten gezogen. Also habe ich die Methode zu einem «Tempo-Rad» geändert: Man wickelt den Song um einen Kreis, bei dem eine Runde ein Beat ist. Beim richtigen Tempo stapeln sich alle Schläge an derselben Stelle, bei einem falschen verschmieren sie rund um den Kreis. Ausserdem misst es alle 20 Sekunden einzeln, weil ein echter Drummer schneller wird: Nirvana: Smells like Teen Spirit zum Beispiel geht von etwa 116 auf 118. Jetzt sagt es 117.",
-            }
         ],
     },
 
@@ -58,16 +66,23 @@ const mediaLibrary: Project = {
                 src: "/work/media-library/app/index.html",
                 title: { en: "BPM Extractor, browser version", de: "BPM-Extractor, Browser-Version" },
                 aspectRatio: "16 / 10",
+                caption: { en: "Try it: drop in a song or use the demo loops.", de: "Probier's aus: Zieh einen Song rein oder nimm die Demo-Loops." },
             },
         ],
     },
 
-    people: {
-        text: [],
+    testing: {
+        text: [
+            {
+                en: "Testing it with a real song broke it. “Smells Like Teen Spirit” is officially 117 BPM, my tool said 106. In a dense rock mix it skipped a lot of beats, and the skipped ones dragged the tempo down. So I changed the method to a “tempo wheel”: wrap the song around a circle where one lap is one beat. At the right tempo all the hits stack up in the same spot, at a wrong one they smear around the circle. It also measures every 20 seconds separately, because a real drummer speeds up: Nirvana: Smells Like Teen Spirit for example goes from about 116 to 118. Now it says 117.",
+                de: "Beim Test mit einem echten Song ist es kaputtgegangen. «Smells Like Teen Spirit» hat offiziell 117 BPM, mein Tool sagte 106. In einem dichten Rock-Mix hat es viele Beats übersprungen, und die übersprungenen haben das Tempo nach unten gezogen. Also habe ich die Methode zu einem «Tempo-Rad» geändert: Man wickelt den Song um einen Kreis, bei dem eine Runde ein Beat ist. Beim richtigen Tempo stapeln sich alle Schläge an derselben Stelle, bei einem falschen verschmieren sie rund um den Kreis. Ausserdem misst es alle 20 Sekunden einzeln, weil ein echter Drummer schneller wird: Nirvana: Smells like Teen Spirit zum Beispiel geht von etwa 116 auf 118. Jetzt sagt es 117.",
+            },
+            "TODO: did other people try it? What did they do, and what did you change?",
+        ],
     },
 
     reflection: {
-        text: [],
+        text: ["TODO: what worked, what didn't, what would you do differently?"],
     },
 }
 

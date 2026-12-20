@@ -83,11 +83,14 @@ export default function Hero() {
                 </div>
                 {/* pictures instead of a paragraph; captions are heroPanel1..3 in i18n.tsx */}
                 <ComicPanels />
-                <p className="hero-note">{t("heroNote")}</p>
+                <p className="hero-note">
+                    {t("heroInterest")} {t("heroNote")}
+                </p>
                 <div className="actions">
                     <a className="btn btn-primary" href="#work">
                         {t("viewWork")} <ArrowIcon />
                     </a>
+                    <Scribble src={HAND.arrow2.src} size={HAND.arrow2.size} width={54} top="18px" left="calc(100% + 16px)" rotate={14} hideOnMobile />
                 </div>
             </div>
         </section>

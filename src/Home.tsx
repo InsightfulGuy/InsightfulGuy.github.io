@@ -1,78 +1,63 @@
-import { useEffect, type CSSProperties } from "react"
+import { useEffect } from "react"
 import { projects } from "./content"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
 import { StatusLabel } from "./ProjectPage"
 import { workHref } from "./router"
-import { skillGroups } from "./skills"
 import Hero, { ArrowIcon } from "./Hero"
-import Portrait from "./Portrait"
-import CcdCamera from "./CcdCamera"
+import HowIWork from "./HowIWork"
+import Signals from "./Signals"
+import Contact from "./Contact"
+import { isVisible } from "./content/todo"
 import Scribble, { HandNumber } from "./Scribble"
 import { HAND } from "./hand"
-import { accentStyle } from "./accent"
 import "./visuals.css"
 
-function WorkGrid() {
+/** The table of contents: every work is one row with the same layout. */
+function WorkList() {
     const { t, tx } = useLang()
     return (
-        <ol className="work-grid">
-            {projects.map((p, i) => {
-                const number = String(i + 1).padStart(2, "0")
-                // pinned photos alternate their tilt, like on a wall
-                const tilt = { "--tilt": i % 2 === 0 ? "-1.5deg" : "1.5deg" } as CSSProperties
-                return (
-                    <li key={p.id} style={accentStyle(i)}>
-                        <a className="work-card" href={workHref(p.id)}>
+        <ol className="work-list">
+            {projects.map((p, i) => (
+                <li key={p.id}>
+                    <a className="work-row" href={workHref(p.id)}>
+                        <span className="work-num" aria-hidden="true">
+                            {i + 1}
+                        </span>
+                        <div className="work-pic">
+                            {/* Decorative here: the title already names the link. */}
                             {p.thumbnail ? (
-                                <div className="work-thumb pinned" style={tilt}>
-                                    <div className="pin">
-                                        {/* Decorative here: the card's title already names the link. */}
-                                        <img
-                                            src={p.thumbnail.src}
-                                            alt=""
-                                            width={p.thumbnail.width}
-                                            height={p.thumbnail.height}
-                                            loading={i < 2 ? "eager" : "lazy"}
-                                            decoding="async"
-                                        />
-                                        <Scribble
-                                            src={HAND.tape.src}
-                                            size={HAND.tape.size}
-                                            width="34%"
-                                            top="-12px"
-                                            left="33%"
-                                            rotate={i % 2 === 0 ? -4 : 3}
-                                            mobileScale={1}
-                                        />
-                                    </div>
-                                </div>
+                                <img
+                                    src={p.thumbnail.src}
+                                    alt=""
+                                    width={p.thumbnail.width}
+                                    height={p.thumbnail.height}
+                                    loading={i < 2 ? "eager" : "lazy"}
+                                    decoding="async"
+                                />
                             ) : (
-                                <div className="work-thumb">
-                                    <HandNumber n={i + 1} />
-                                </div>
+                                <HandNumber n={i + 1} />
                             )}
-                            <div className="work-body">
-                                <p className="card-type">
-                                    {number} · {tx(p.type)}
-                                </p>
-                                <h3>{tx(p.title)}</h3>
-                                <div className="work-foot">
-                                    <StatusLabel status={p.status} />
-                                    {p.draft && <span className="status draft">{t("draft")}</span>}
-                                </div>
-                            </div>
-                        </a>
-                    </li>
-                )
-            })}
+                        </div>
+                        <div className="work-info">
+                            <h3>{tx(p.title)}</h3>
+                            {p.question && isVisible(tx(p.question)) && <p className="work-question">{tx(p.question)}</p>}
+                        </div>
+                        <div className="work-facts">
+                            <p className="work-type">{tx(p.type)}</p>
+                            <Signals signals={p.signals} />
+                            <StatusLabel status={p.status} />
+                            {p.draft && <span className="status draft">{t("draft")}</span>}
+                        </div>
+                    </a>
+                </li>
+            ))}
         </ol>
     )
 }
 
 export default function Home({ anchor }: { anchor?: string }) {
-    const { t, tx } = useLang()
-    const designIntro = t("heroDesignIntro")
+    const { t } = useLang()
 
     useEffect(() => {
         document.title = t("pageTitle")
@@ -90,63 +75,35 @@ export default function Home({ anchor }: { anchor?: string }) {
 
             <section className="section container" id="work" aria-labelledby="work-title">
                 <h2 id="work-title" className="caption-title">
-                    {t("workTitle")}
+                    {t("contentsTitle")}
                 </h2>
-                <WorkGrid />
+                <p className="work-sub">{t("workTitle")}</p>
+                <WorkList />
             </section>
+
+            <HowIWork />
 
             <section className="section container band band-olive" id="about" aria-labelledby="about-title">
                 <h2 id="about-title" className="caption-title">
                     {t("aboutTitle")}
                 </h2>
-                <div className="about-layout with-visual">
-                    <div className="about-main">
+                <div className="teaser">
+                    <div>
                         <p className="about-text">
                             <RichText text={t("aboutText")} />
                         </p>
-                        <a
-                            className="more-link"
-                            href="https://github.com/InsightfulGuy"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            {t("githubLink")}
+                        <a className="btn btn-ghost" href="#/about">
+                            {t("aboutMore")} <ArrowIcon />
                         </a>
                     </div>
-                    <div className="about-visual">
-                        <Portrait />
-                        <CcdCamera />
+                    <div className="teaser-art">
+                        <img className="about-book" src="/scrap/sketchbook.webp" alt="" width={949} height={697} loading="lazy" decoding="async" />
+                        <Scribble src={HAND.notes.src} size={HAND.notes.size} width={64} top="-8%" right="-2%" rotate={10} />
                     </div>
-                    <dl className="skills-compact" aria-label={t("skillsTitle")}>
-                        {[...skillGroups].sort((a, b) => Number(!!b.learning) - Number(!!a.learning)).map((g, i) => (
-                            <div key={i} className={g.learning ? "learning" : undefined}>
-                                <dt>{tx(g.title)}</dt>
-                                <dd>{g.items.map(tx).join(" · ")}</dd>
-                            </div>
-                        ))}
-                    </dl>
                 </div>
             </section>
 
-            <section className="section container contact band band-ink" id="contact" aria-labelledby="contact-title">
-                <h2 id="contact-title" className="caption-title">
-                    {t("contactTitle")}
-                </h2>
-                <p>
-                    <RichText text={t("contactText")} />
-                </p>
-                <a className="btn btn-primary" href="mailto:tristan.evans@bluewin.ch">
-                    tristan.evans@bluewin.ch <ArrowIcon />
-                </a>
-                <div className="social">
-                    <a href="https://www.linkedin.com/in/tristan-evans-862b84222" target="_blank" rel="noreferrer">
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/InsightfulGuy" target="_blank" rel="noreferrer">
-                        GitHub
-                    </a>
-                </div>
-            </section>
+            <Contact />
         </main>
     )
 }
