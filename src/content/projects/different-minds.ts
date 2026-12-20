@@ -8,10 +8,10 @@ const differentMinds: Project = {
     title: { en: "Designing my portfolio for different minds", de: "Mein Portfolio für verschiedene Köpfe gestalten" },
     type: { en: "Web · Inclusive design", de: "Web · Inklusives Design" },
     summary: {
-        en: "TODO: what I made, in one or two sentences. Draft: This website, with a calm mode you can switch on.",
-        de: "TODO: was ich gemacht habe, in ein bis zwei Sätzen. Entwurf: Diese Website, mit einem ruhigen Modus zum Einschalten.",
+        en: "This website, with a calm mode you can switch on at the top of every page.",
+        de: "Diese Website, mit einem ruhigen Modus, den man oben auf jeder Seite einschalten kann.",
     },
-    // only visible in `npm run dev`. Publish it after the tests, because `idea` says they happened.
+    // only visible in `npm run dev`. Publish it after the tests, and add them to `testing`.
     draft: true,
     status: "wip",
     question: {
@@ -19,28 +19,93 @@ const differentMinds: Project = {
         de: "Wie behält mein Portfolio seinen Charakter und bleibt trotzdem ruhig und lesbar für neurodivergente Menschen?",
     },
     signals: ["people", "screen"],
-    role: "TODO: what did you do, and where did AI help?",
-    forWhom: "TODO: who is it for?",
+    role: { en: "Concept, interviews, design", de: "Konzept, Interviews, Design" },
+    forWhom: { en: "Neurodivergent readers, and anyone who wants a calmer page", de: "Neurodivergente Menschen und alle, die eine ruhigere Seite möchten" },
     testedWith: "TODO: after the tests, e.g. three friends (P1 to P3).",
     tools: ["React", "TypeScript", "CSS"],
-    timeSpan: "TODO: from when to when?",
+    timeSpan: { en: "Since December 2026", de: "Seit Dezember 2026" },
 
     idea: {
         text: [
             {
-                en: "While building this portfolio, I researched how neurodivergent people read websites and tested my site with three friends. Since then, I check my work for it.",
-                de: "Während ich dieses Portfolio gebaut habe, habe ich recherchiert, wie neurodivergente Menschen Websites lesen, und meine Seite mit drei Freunden getestet. Seither prüfe ich meine Arbeiten darauf.",
+                en: "While building this portfolio, I researched how neurodivergent people read websites and interviewed two people. Since then, I check my work for it.",
+                de: "Während ich dieses Portfolio gebaut habe, habe ich recherchiert, wie neurodivergente Menschen Websites lesen, und zwei Personen interviewt. Seither prüfe ich meine Arbeiten darauf.",
             },
         ],
     },
-    research: { text: ["TODO: what the guidelines say, in 3 points. Sources: W3C (COGA) and the UK Home Office posters."] },
+    research: {
+        text: [
+            {
+                en: "I interviewed two people for this project. I call them P1 and P2 here, because who they are stays private. I wanted to hear from them directly, and not only read guidelines.",
+                de: "Für dieses Projekt habe ich zwei Personen interviewt. Ich nenne sie hier P1 und P2, denn wer sie sind, bleibt privat. Ich wollte es direkt von ihnen hören und nicht nur Richtlinien lesen.",
+            },
+            {
+                en: "TODO: P1 told me that ... On websites, ... is hard for them. What helps is ...",
+                de: "TODO: P1 hat mir erzählt, dass ... Auf Websites ist ... schwierig. Was hilft, ist ...",
+            },
+            {
+                en: "TODO: P2 told me that ... On websites, ... is hard for them. What helps is ...",
+                de: "TODO: P2 hat mir erzählt, dass ... Auf Websites ist ... schwierig. Was hilft, ist ...",
+            },
+            {
+                en: "TODO: Both said ... They disagreed about ... Because of that, I changed ...",
+                de: "TODO: Beide sagten ... Nicht einig waren sie sich bei ... Deshalb habe ich ... geändert.",
+            },
+            {
+                en: "I also used two published guides: “Making Content Usable” by the [W3C](https://www.w3.org/TR/coga-usable/) and the [accessibility posters](https://ukhomeoffice.github.io/accessibility-posters/) by the UK Home Office.",
+                de: "Dazu habe ich zwei veröffentlichte Leitfäden benutzt: «Making Content Usable» vom [W3C](https://www.w3.org/TR/coga-usable/) und die [Accessibility-Poster](https://ukhomeoffice.github.io/accessibility-posters/) vom britischen Home Office.",
+            },
+        ],
+        points: {
+            title: { en: "What the guides say, in short", de: "Was die Leitfäden sagen, kurz" },
+            items: [
+                {
+                    title: { en: "Keep text short and plain", de: "Text kurz und einfach halten" },
+                    text: { en: "One topic per paragraph, short sentences, no wall of text.", de: "Ein Thema pro Absatz, kurze Sätze, keine Textwand." },
+                },
+                {
+                    title: { en: "Keep the page calm", de: "Die Seite ruhig halten" },
+                    text: { en: "Plain backgrounds behind text, simple colours, the same layout everywhere.", de: "Ruhige Hintergründe hinter Text, einfache Farben, überall das gleiche Layout." },
+                },
+                {
+                    title: { en: "Let people decide", de: "Die Leute entscheiden lassen" },
+                    text: { en: "Nothing moves by surprise, and there's a simpler version if you want it.", de: "Nichts bewegt sich überraschend, und wer will, bekommt eine einfachere Version." },
+                },
+            ],
+        },
+    },
     process: {
         text: [
-            "TODO: what my own check of the site found (docs/neurodivergent-audit.md).",
-            "TODO: what P1 to P3 did in the first test, anonymised.",
-            "TODO: what I changed because of it, and what I left as it was.",
+            {
+                en: "First I checked my own site against the guides. My zine style was part of the problem: a grain texture behind all the text, tilted photos, and a lot going on at the top.",
+                de: "Zuerst habe ich meine eigene Seite mit den Leitfäden verglichen. Mein Zine-Stil war ein Teil des Problems: eine Körnung hinter dem ganzen Text, schräge Fotos und ganz oben sehr viel auf einmal.",
+            },
+            {
+                en: "I didn't want to throw the style away. So there are two versions of the same page: the normal one, and ==a calm mode with the same content in the same order==.",
+                de: "Den Stil wollte ich nicht wegwerfen. Darum gibt es zwei Versionen derselben Seite: die normale und ==einen ruhigen Modus mit dem gleichen Inhalt in der gleichen Reihenfolge==.",
+            },
         ],
-        // TODO: before/after screenshots with calm mode on and off, as a "compare" block (see album.ts)
+        points: {
+            title: { en: "What calm mode changes", de: "Was der ruhige Modus ändert" },
+            items: [
+                {
+                    title: { en: "Plain background", de: "Ruhiger Hintergrund" },
+                    text: { en: "No texture, no tape, no torn paper.", de: "Keine Körnung, kein Klebeband, kein gerissenes Papier." },
+                },
+                {
+                    title: { en: "Nothing moves", de: "Nichts bewegt sich" },
+                    text: { en: "No animations, and nothing tilts.", de: "Keine Animationen, und nichts steht schräg." },
+                },
+                {
+                    title: { en: "Easier to read", de: "Leichter zu lesen" },
+                    text: { en: "Bigger text, more space, short lines, and plain type instead of handwriting.", de: "Grösserer Text, mehr Abstand, kurze Zeilen und normale Schrift statt Handschrift." },
+                },
+                {
+                    title: { en: "It remembers you", de: "Er merkt sich deine Wahl" },
+                    text: { en: "It's also on by itself if your device is set to reduce motion.", de: "Er ist auch von selbst an, wenn dein Gerät auf weniger Bewegung eingestellt ist." },
+                },
+            ],
+        },
     },
     outcome: {
         text: [
@@ -48,11 +113,55 @@ const differentMinds: Project = {
                 en: "Try it yourself: switch on Calm mode at the top of the page.",
                 de: "Probier es selbst aus: Schalte oben auf der Seite den ruhigen Modus ein.",
             },
-            "TODO: before/after screenshots with calm mode on and off.",
+        ],
+        media: [
+            {
+                type: "compare",
+                before: {
+                    src: "/work/different-minds/home-normal.webp",
+                    alt: { en: "Screenshot of the homepage, normal version with tape, texture and tilted photos", de: "Screenshot: die Startseite, normale Version mit Klebeband, Körnung und schrägen Fotos" },
+                    width: 1440,
+                    height: 1300,
+                },
+                after: {
+                    src: "/work/different-minds/home-calm.webp",
+                    alt: { en: "Screenshot of the homepage, calm mode with a plain background and straight pictures", de: "Screenshot: die Startseite, ruhiger Modus mit einfarbigem Hintergrund und geraden Bildern" },
+                    width: 1440,
+                    height: 1300,
+                },
+                beforeLabel: { en: "Normal", de: "Normal" },
+                afterLabel: { en: "Calm mode", de: "Ruhiger Modus" },
+                caption: { en: "The homepage: same content, same order.", de: "Die Startseite: gleicher Inhalt, gleiche Reihenfolge." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/different-minds/project-normal.webp",
+                    alt: { en: "Screenshot of a project page, normal version with a bright card and handwriting", de: "Screenshot: eine Projektseite, normale Version mit heller Karte und Handschrift" },
+                    width: 1440,
+                    height: 1300,
+                },
+                after: {
+                    src: "/work/different-minds/project-calm.webp",
+                    alt: { en: "Screenshot of a project page, calm mode with a dark box and plain type", de: "Screenshot: eine Projektseite, ruhiger Modus mit dunkler Box und normaler Schrift" },
+                    width: 1440,
+                    height: 1300,
+                },
+                beforeLabel: { en: "Normal", de: "Normal" },
+                afterLabel: { en: "Calm mode", de: "Ruhiger Modus" },
+                caption: { en: "A project page: the short version stays at the top.", de: "Eine Projektseite: Die Kurzversion bleibt oben." },
+            },
         ],
     },
-    testing: { text: ["TODO: the second test with P1 to P3, with calm mode on and off. What was different?"] },
-    reflection: { text: ["TODO: what helped everyone, not only neurodivergent readers?"] },
+    testing: { text: ["TODO: the test with P1 to P3, with calm mode on and off. What did they do, and what was different?"] },
+    reflection: {
+        text: [
+            {
+                en: "Not everything belongs in a special mode. Reading times, shorter lines and captions under the drawings are now in the normal version too, because they make the page easier to use for everyone.",
+                de: "Nicht alles gehört in einen eigenen Modus. Lesezeiten, kürzere Zeilen und Bildlegenden unter den Zeichnungen gibt es jetzt auch in der normalen Version, weil die Seite damit für alle einfacher wird.",
+            },
+        ],
+    },
 }
 
 export default differentMinds

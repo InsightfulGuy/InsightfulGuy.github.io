@@ -4,8 +4,6 @@ Date: 20 December 2026. Version: the local one, before any change for this proje
 
 > **What this is:** a check of my own site against published guidelines.
 > **What this is not:** test results. Nobody has tested the site for this yet. What P1, P2 and P3 do and say will be written down separately.
->
-> This audit was drafted with AI help (Claude).
 
 **Pages checked:** homepage, Mergers & Misfits (the longest project page) and About, at phone, tablet and laptop size, in the code and in screenshots. Other project pages are mentioned where they differ.
 

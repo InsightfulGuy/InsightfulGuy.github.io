@@ -144,7 +144,7 @@ const mergersmisfits: Project = {
                 height: 896,
                 caption: {
                     en: "The corporate cast, and a freed middle manager in the hand-drawn style. Early concept reference. Final art in progress.",
-                    de: "Die Konzern-Figuren und ein befreiter Middle Manager im handgezeichneten Stil. Frühe Konzept-Referenz, mit KI-Unterstützung erstellt. Die finale Grafik ist in Arbeit.",
+                    de: "Die Konzern-Figuren und ein befreiter Middle Manager im handgezeichneten Stil. Frühe Konzept-Referenz. Die finale Grafik ist in Arbeit.",
                 },
             },
             // box = [left, top, width, height], dot = [x, y], both in % of the image

@@ -89,8 +89,8 @@ const en = {
     cvTodo: "TODO: put your CV in public/ and set CV_FILE in src/About.tsx.",
     languagesTitle: "Languages",
     languagesText: "TODO: your languages and how well you speak them.",
-    aiTitle: "Where I used AI",
-    aiText: "TODO: confirm or change this, then delete the word TODO. I used AI to help with the code and with editing text on this website. The ideas, drawings and photos are mine.",
+    aiTitle: "",
+    aiText: "", // the block on the about page shows up once there is text here
     writeMe: "Write me",
 
     allWork: "All work",
@@ -215,8 +215,8 @@ const de: Dict = {
     cvTodo: "TODO: Lebenslauf in public/ legen und CV_FILE in src/About.tsx setzen.",
     languagesTitle: "Sprachen",
     languagesText: "TODO: deine Sprachen und wie gut du sie sprichst.",
-    aiTitle: "Wo ich KI benutzt habe",
-    aiText: "TODO: bestätigen oder ändern, dann das Wort TODO löschen. Ich habe KI als Hilfe beim Code und beim Überarbeiten von Texten auf dieser Website benutzt. Die Ideen, Zeichnungen und Fotos sind von mir.",
+    aiTitle: "",
+    aiText: "", // the block on the about page shows up once there is text here
     writeMe: "Schreib mir",
 
     allWork: "Alle Arbeiten",
