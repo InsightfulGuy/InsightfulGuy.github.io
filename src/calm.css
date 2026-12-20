@@ -282,3 +282,43 @@ html.calm {
         margin-top: 40px;
     }
 }
+
+/* ---------- light paper ---------- */
+
+/* on the light page the paper pieces just become plain light boxes */
+html:not(.dark).calm :is(.bubble, .panel, .notepad, .glance, .explore-panel, [aria-labelledby='sec-idea'] .pull-quote) {
+    --surface: #faf8f2;
+    --text: #1e1c1a;
+    --muted: #625c55;
+    --border: #cdc4b4;
+    --ink-line: #1e1c1a;
+    --heading: #1e1c1a;
+    --accent: #1e1c1a;
+    --focus: #1e1c1a;
+    color: #1e1c1a;
+}
+
+/* calm: no tilts and no tape in the sketchbook, text stays in one column */
+.calm .ed-sketchbook .zoom {
+    box-shadow: none;
+    border: 1px solid var(--border);
+    rotate: none;
+}
+
+.calm .ed-sketchbook .zoom::before {
+    display: none;
+}
+
+.calm .ed-sketchbook .sketch-2 {
+    margin-top: 0;
+}
+
+.calm .ed-text p,
+.calm .ed-lead {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.calm .ed-running {
+    position: static;
+}

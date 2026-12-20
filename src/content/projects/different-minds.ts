@@ -27,6 +27,20 @@ const differentMinds: Project = {
         height: 900,
     },
     bannerPosition: "50% 20%",
+    hero: {
+        type: "image",
+        src: "/work/different-minds/cover.webp",
+        alt: {
+            en: "The homepage of this site twice: on the left the normal version, on the right calm mode",
+            de: "Die Startseite dieser Website zweimal: links die normale Version, rechts der ruhige Modus",
+        },
+        width: 1600,
+        height: 900,
+        caption: {
+            en: "Normal on the left, calm mode on the right, in the earlier dark version of this site.",
+            de: "Links normal, rechts der ruhige Modus, in der früheren dunklen Version dieser Website.",
+        },
+    },
     role: { en: "Concept, interviews, design", de: "Konzept, Interviews, Design" },
     forWhom: { en: "Neurodivergent readers, and anyone who wants a calmer page", de: "Neurodivergente Menschen und alle, die eine ruhigere Seite möchten" },
     testedWith: "TODO: after the tests, e.g. three friends (P1 to P3).",

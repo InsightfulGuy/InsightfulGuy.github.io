@@ -53,6 +53,10 @@ export type Media =
     /** CSS aspect ratio, e.g. "16 / 9" (default) or "4 / 3". */
     aspectRatio?: string
     caption?: Localized
+    /** Screenshot shown while the frame loads, and instead of it if it doesn't load. */
+    fallback?: Image
+    /** Link for "Open the app". Default: src. */
+    openUrl?: string
 }
     | {
     /** Two images side by side, e.g. storyboard vs. final shot. Stacked on small screens. */
@@ -64,6 +68,15 @@ export type Media =
     afterLabel: Localized
     caption?: Localized
 }
+    | ({
+    /**
+     * An image with short labels on it, e.g. "the button that moved".
+     * x/y are in % of the image. On phones the labels become numbers with a list below.
+     */
+    type: "annotated"
+    labels: { x: number; y: number; text: Localized }[]
+    caption?: Localized
+} & Image)
 
 /** Colour of a card or badge. All from the site palette. */
 export type Tone = "sand" | "soft" | "rust" | "olive" | "ink"
@@ -107,6 +120,19 @@ export type Explorer = {
     spots: Spot[]
 }
 
+/** One test session on the Testing page. Keep people anonymous: "P1", "3 friends". */
+export type TestRound = {
+    who: Localized
+    /** What they did or tried. */
+    did: Localized
+    /** What I changed afterwards. */
+    changed: Localized
+    before?: Image
+    after?: Image
+    /** Photos or clips from the session. Each needs a caption. */
+    media?: Media[]
+}
+
 /** Order on the page: text, quote, points, explorer, media. */
 export type Section = {
     /** Paragraphs. Wrap words in ==double equals== to highlight them. */
@@ -115,6 +141,8 @@ export type Section = {
     points?: Points
     explore?: Explorer
     media?: Media[]
+    /** Testing page only: one block per session. */
+    rounds?: TestRound[]
 }
 
 /** "wip" shows a small "Work in progress" label. "done" (or leaving it out) shows nothing. */
@@ -145,8 +173,16 @@ export type Project = {
     forWhom?: Localized
     testedWith?: Localized
     tools?: string[]
-    /** e.g. "January to March 2026". */
+    /** e.g. "January to March 2026". Shown as "Duration". */
     timeSpan?: Localized
+    /** Fact box: what it's for, in a few words. */
+    purpose?: Localized
+    /** Fact box: where or for what, e.g. "Free time", "School project at TBZ". */
+    context?: Localized
+    /** Fact box: "Solo" or "Team of 3", ... */
+    team?: Localized
+    /** Big picture or video right after the opener. Without one, the thumbnail is used. */
+    hero?: Media
     status?: Status
     tags?: Localized[]
     /** Image on the overview card. Without one, a plain tile with the number is shown. */

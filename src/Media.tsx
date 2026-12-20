@@ -1,12 +1,13 @@
+import { useEffect, useRef, useState } from "react"
 import type { Image, Media } from "./content/types"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
+import { isTodo, isVisible } from "./content/todo"
 import Scribble from "./Scribble"
 import Zoom from "./Zoom"
 
 /** One image inside a "compare" pair, with its label above it as real text. */
 function ComparePane({ image, label }: { image: Image; label: string }) {
-    const { tx } = useLang()
     return (
         <div className="compare-pane">
             <p className="compare-label">{label}</p>
@@ -15,10 +16,94 @@ function ComparePane({ image, label }: { image: Image; label: string }) {
     )
 }
 
+/** How long a frame may take before the screenshot and the link take over. */
+const EMBED_WAIT_MS = 6000
+
+/**
+ * A playable app or game in a frame. Until it has loaded, a screenshot (or a plain
+ * card) sits behind it, so there is never an empty grey box. If it doesn't load in
+ * a few seconds it stays on the screenshot. "Open the app" is always there.
+ */
+function Embed({ item }: { item: Extract<Media, { type: "embed" }> }) {
+    const { t, tx } = useLang()
+    const [state, setState] = useState<"loading" | "loaded" | "failed">("loading")
+    const box = useRef<HTMLDivElement>(null)
+    const title = tx(item.title)
+
+    // the frame loads lazily, so the clock only starts once it is on screen
+    useEffect(() => {
+        const el = box.current
+        if (!el) return
+        let timer: number | undefined
+        const seen = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return
+            seen.disconnect()
+            timer = window.setTimeout(() => setState((s) => (s === "loading" ? "failed" : s)), EMBED_WAIT_MS)
+        })
+        seen.observe(el)
+        return () => {
+            seen.disconnect()
+            window.clearTimeout(timer)
+        }
+    }, [item.src])
+
+    return (
+        <div ref={box} className={`embed is-${state}`} style={{ aspectRatio: item.aspectRatio ?? "16 / 9" }}>
+            <div className="embed-fallback">
+                {item.fallback ? (
+                    <img src={item.fallback.src} alt={tx(item.fallback.alt)} width={item.fallback.width} height={item.fallback.height} loading="lazy" decoding="async" />
+                ) : (
+                    <p className="embed-name" aria-hidden="true">
+                        {title}
+                    </p>
+                )}
+                {state === "failed" && <p className="embed-note">{t("embedFailed")}</p>}
+            </div>
+            {/* stays in place when slow: if it loads later, it still takes over */}
+            <iframe
+                className="frame"
+                src={item.src}
+                title={title}
+                allow="autoplay; fullscreen; gamepad; geolocation"
+                allowFullScreen
+                loading="lazy"
+                onLoad={() => setState("loaded")}
+            />
+        </div>
+    )
+}
+
+/** Labels on top of the image on big screens; numbers with a list below on phones. */
+function Annotated({ item }: { item: Extract<Media, { type: "annotated" }> }) {
+    const { tx } = useLang()
+    return (
+        <div className="annotated">
+            <div className="annotated-pic">
+                <Zoom image={item} />
+                {item.labels.map((l, i) => (
+                    <span key={i} className="annotated-label" style={{ left: `${l.x}%`, top: `${l.y}%` }} aria-hidden="true">
+                        <b>{i + 1}</b>
+                        <span>{tx(l.text)}</span>
+                    </span>
+                ))}
+            </div>
+            <ol className="annotated-legend">
+                {item.labels.map((l, i) => (
+                    <li key={i}>{tx(l.text)}</li>
+                ))}
+            </ol>
+        </div>
+    )
+}
+
+/** Every picture needs a caption. A missing one shows up as a TODO in `npm run dev`. */
+const NEEDS_CAPTION = new Set<Media["type"]>(["image", "video", "compare", "annotated", "embed", "youtube"])
+
 /** One image, video, audio clip, YouTube video, playable embed or before/after pair. */
 export function MediaItem({ item }: { item: Media }) {
     const { t, tx } = useLang()
-    const caption = item.caption ? tx(item.caption) : undefined
+    const raw = item.caption ? tx(item.caption) : NEEDS_CAPTION.has(item.type) ? "TODO: add a caption" : ""
+    const caption = isVisible(raw) ? raw : undefined
     let content
     let extra = null
 
@@ -86,17 +171,15 @@ export function MediaItem({ item }: { item: Media }) {
             )
             break
         case "embed":
-            content = (
-                <iframe
-                    className="frame"
-                    src={item.src}
-                    title={tx(item.title)}
-                    style={{ aspectRatio: item.aspectRatio ?? "16 / 9" }}
-                    allow="autoplay; fullscreen; gamepad; geolocation"
-                    allowFullScreen
-                    loading="lazy"
-                />
+            content = <Embed item={item} />
+            extra = (
+                <a className="btn btn-ghost embed-open" href={item.openUrl ?? item.src} target="_blank" rel="noreferrer">
+                    {t("openApp")} ↗
+                </a>
             )
+            break
+        case "annotated":
+            content = <Annotated item={item} />
             break
         case "compare":
             content = (
@@ -113,7 +196,11 @@ export function MediaItem({ item }: { item: Media }) {
             {content}
             {(caption || extra) && (
                 <figcaption>
-                    {caption && <RichText text={caption} />}
+                    {caption && (
+                        <span className={isTodo(caption) ? "todo" : undefined}>
+                            <RichText text={caption} />
+                        </span>
+                    )}
                     {extra}
                 </figcaption>
             )}

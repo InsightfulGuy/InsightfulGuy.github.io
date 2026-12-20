@@ -30,6 +30,15 @@ const mapvent: Project = {
         width: 512,
         height: 512,
     },
+    hero: {
+        type: "image",
+        src: "/work/mapvent/cover.png",
+        alt: { en: "Mapvent app icon: a white map pin on rust red", de: "Mapvent-App-Icon: eine weisse Kartennadel auf Rostrot" },
+        width: 512,
+        height: 512,
+        // TODO: replace with a big screenshot or a short screen recording (with a poster image)
+        caption: { en: "The app icon.", de: "Das App-Icon." },
+    },
     links: [
         { label: { en: "Open the app", de: "App öffnen" }, url: "https://insightfulguy.github.io/mapvent/" },
         { label: "GitHub", url: "https://github.com/InsightfulGuy/mapvent" },

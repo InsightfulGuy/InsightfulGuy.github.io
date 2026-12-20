@@ -1,8 +1,9 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import Home from "./Home"
 import About from "./About"
 import ProjectPage from "./ProjectPage"
 import { useCalm } from "./calm"
+import { useDark } from "./dark"
 import { LANGS, useLang } from "./i18n"
 import { useRoute } from "./router"
 
@@ -37,11 +38,39 @@ function CalmSwitch() {
     )
 }
 
+/** Light paper or dark page. Same look otherwise. */
+function DarkSwitch() {
+    const { t } = useLang()
+    const { dark, toggle } = useDark()
+    return (
+        <button type="button" className="calm-switch dark-switch" aria-pressed={dark} onClick={toggle}>
+            <span className="calm-box" aria-hidden="true" />
+            {/* on very small phones only the moon shows; the word stays for screen readers */}
+            <span className="switch-text">{t("darkMode")}</span>
+            <span className="switch-icon" aria-hidden="true">
+                ☾
+            </span>
+        </button>
+    )
+}
+
 function App() {
     const { t } = useLang()
     const route = useRoute()
     const year = new Date().getFullYear()
     const projectId = route.name === "project" ? route.id : null
+    const topbar = useRef<HTMLElement>(null)
+
+    // the running header on project pages sticks right below the top bar
+    useEffect(() => {
+        const el = topbar.current
+        if (!el) return
+        const set = () => document.documentElement.style.setProperty("--topbar-h", `${el.offsetHeight}px`)
+        const watch = new ResizeObserver(set)
+        watch.observe(el)
+        set()
+        return () => watch.disconnect()
+    }, [])
 
     // New project page: start at the top.
     useEffect(() => {
@@ -62,7 +91,7 @@ function App() {
                 {t("skip")}
             </a>
 
-            <header className="topbar band-olive">
+            <header ref={topbar} className="topbar band-olive">
                 <div className="container topbar-inner">
                     <a className="brand" href="#/" aria-label={t("homeLink")}>
                         <img
@@ -81,6 +110,7 @@ function App() {
                         </nav>
                         <div className="topbar-tools">
                             <CalmSwitch />
+                            <DarkSwitch />
                             <LangSwitch />
                         </div>
                     </div>

@@ -60,16 +60,22 @@ export default function Hero() {
 
     return (
         <section className="hero hero-comic container band band-olive" id="top">
+            {/* cover: name, a thick rule, what this is */}
+            <div className="ed-cover">
+                <h1 className="ed-cover-name">Tristan Evans</h1>
+                <hr className="ed-rule" />
+                <p className="ed-cover-line">{t("coverLine")}</p>
+            </div>
             <div className="hero-text">
                 {/* like the first thing I'd say in the interview, in a speech bubble pointing at panel 1 */}
                 <div className="hero-title-wrap">
-                    <h1 className="hero-title bubble">
+                    <p className="hero-title bubble">
                         {t("heroHello")}
                         {/* the dot pulses to your tapped tempo; key restarts the animation */}
                         <span key={tempo.bpm ?? 0} className={`accent beat-dot${tempo.bpm ? " is-pulsing" : ""}`} style={beat}>
                             .
                         </span>
-                    </h1>
+                    </p>
                     <Scribble
                         src={HAND.star.src}
                         size={HAND.star.size}

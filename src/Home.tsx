@@ -22,7 +22,7 @@ function WorkList() {
                 <li key={p.id}>
                     <a className="work-row" href={workHref(p.id)}>
                         <span className="work-num" aria-hidden="true">
-                            {i + 1}
+                            {String(i + 1).padStart(2, "0")}
                         </span>
                         <div className="work-pic">
                             {/* Decorative here: the title already names the link. */}
@@ -36,6 +36,7 @@ function WorkList() {
                                     decoding="async"
                                 />
                             ) : (
+                                // TODO add thumbnail: a placeholder until there is a picture
                                 <HandNumber n={i + 1} />
                             )}
                         </div>
@@ -45,6 +46,7 @@ function WorkList() {
                         </div>
                         <div className="work-facts">
                             <p className="work-type">{tx(p.type)}</p>
+                            {p.year && <p className="work-year">{p.year}</p>}
                             <Signals signals={p.signals} />
                             <StatusLabel status={p.status} />
                             {p.draft && <span className="status draft">{t("draft")}</span>}
