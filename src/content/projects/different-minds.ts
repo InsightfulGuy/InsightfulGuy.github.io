@@ -11,14 +11,22 @@ const differentMinds: Project = {
         en: "This website, with a calm mode you can switch on at the top of every page.",
         de: "Diese Website, mit einem ruhigen Modus, den man oben auf jeder Seite einschalten kann.",
     },
-    // only visible in `npm run dev`. Publish it after the tests, and add them to `testing`.
-    draft: true,
     status: "wip",
     question: {
         en: "How can my portfolio keep its personality and still be calm and readable for neurodivergent readers?",
         de: "Wie behält mein Portfolio seinen Charakter und bleibt trotzdem ruhig und lesbar für neurodivergente Menschen?",
     },
     signals: ["people", "screen"],
+    thumbnail: {
+        src: "/work/different-minds/cover.webp",
+        alt: {
+            en: "The homepage of this site twice: on the left the normal version, on the right calm mode",
+            de: "Die Startseite dieser Website zweimal: links die normale Version, rechts der ruhige Modus",
+        },
+        width: 1600,
+        height: 900,
+    },
+    bannerPosition: "50% 20%",
     role: { en: "Concept, interviews, design", de: "Konzept, Interviews, Design" },
     forWhom: { en: "Neurodivergent readers, and anyone who wants a calmer page", de: "Neurodivergente Menschen und alle, die eine ruhigere Seite möchten" },
     testedWith: "TODO: after the tests, e.g. three friends (P1 to P3).",
@@ -153,7 +161,15 @@ const differentMinds: Project = {
             },
         ],
     },
-    testing: { text: ["TODO: the test with P1 to P3, with calm mode on and off. What did they do, and what was different?"] },
+    testing: {
+        text: [
+            {
+                en: "Still in the works. Next I'm testing this site with three friends, with calm mode off and on. I'll write down what they do, and change what doesn't work.",
+                de: "Noch in Arbeit. Als Nächstes teste ich diese Seite mit drei Leuten aus meinem Freundeskreis, mit und ohne ruhigen Modus. Ich schreibe auf, was sie machen, und ändere, was nicht funktioniert.",
+            },
+            "TODO: what did they do, and what was different with calm mode on?",
+        ],
+    },
     reflection: {
         text: [
             {
