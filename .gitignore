@@ -7,6 +7,7 @@ dist/
 # local-only files, kept out of the public repo
 archive/
 TODO.md
+docs/testing/
 
 # IDE / editor
 .idea/

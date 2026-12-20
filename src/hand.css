@@ -32,7 +32,6 @@
 }
 
 /* index.css styles every image in cards and media; scribbles keep their own look */
-.work-thumb img.scribble,
 .media img.scribble {
     background: none;
     border: 0;
@@ -40,10 +39,6 @@
     height: auto;
     object-fit: contain;
     width: var(--w);
-}
-
-.work-card:hover .work-thumb img.scribble {
-    transform: rotate(var(--r, 0deg));
 }
 
 /* fixed height, e.g. underlines stretched to the word */
@@ -140,31 +135,9 @@
 
 /* ---------- project cards ---------- */
 
-.work-thumb {
+.work-pic {
     position: relative;
 }
-
-/* photo pinned to the wall: only the image tilts, the card text stays straight */
-.work-thumb.pinned {
-    background: transparent;
-    overflow: visible;
-    padding: 18px 20px 6px;
-}
-
-.pinned .pin {
-    height: 100%;
-    position: relative;
-    transform: rotate(var(--tilt, 0deg));
-}
-
-.pinned .pin > img:not(.scribble) {
-    border-radius: 2px;
-    box-shadow: 0 6px 14px -8px rgb(23 23 15 / 0.55);
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-}
-
 
 /* hand-drawn number on paper, over the fallback serif number */
 .work-thumb-hand {
@@ -182,15 +155,11 @@
     opacity: 1;
 }
 
-.work-thumb .work-thumb-hand img {
+.work-pic .work-thumb-hand img {
     height: 62%;
     max-width: 80%;
     object-fit: contain;
     width: auto;
-}
-
-.work-card:hover .work-thumb .work-thumb-hand img {
-    transform: none;
 }
 
 /* ---------- notes on project images ---------- */
@@ -203,17 +172,12 @@
 
 @media (max-width: 760px) {
     .scribble,
-    .work-thumb img.scribble,
     .media img.scribble {
         width: calc(var(--w) * var(--m, 0.7));
     }
 
     .scribble-desktop {
         display: none;
-    }
-
-    .work-thumb.pinned {
-        padding: 14px 16px 4px;
     }
 
     .hero-name {
@@ -223,16 +187,11 @@
 
 @media (prefers-reduced-motion: reduce) {
     .scribble,
-    .work-thumb-hand,
-    .pinned .pin {
+    .work-thumb-hand {
         transition: none;
     }
 
     .beat-dot.is-pulsing {
         animation: none;
-    }
-
-    .work-card:hover .work-thumb.pinned .pin {
-        transform: rotate(var(--tilt, 0deg));
     }
 }

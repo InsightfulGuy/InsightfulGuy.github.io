@@ -161,6 +161,11 @@ const mapvent: Project = {
                 en: "All Zürich events are ==invented demo data==, and the app says so with a “Demo data” label. The demo week moves along with the current week, so there's always something on tonight.",
                 de: "Alle Events in Zürich sind ==erfundene Demo-Daten==, und die App zeigt das mit einem «Demo-Daten»-Label. Die Demo-Woche wandert mit der aktuellen Woche mit, darum ist heute Abend immer etwas los.",
             },
+            // Show this once different-minds is published: delete "TODO: " in both languages.
+            {
+                en: "TODO: I look at calm, readable design more closely in [another project](#/work/different-minds).",
+                de: "TODO: Mit ruhigem, gut lesbarem Design beschäftige ich mich in [einem anderen Projekt](#/work/different-minds) genauer.",
+            },
         ],
         points: {
             title: { en: "What it can do", de: "Was sie kann" },

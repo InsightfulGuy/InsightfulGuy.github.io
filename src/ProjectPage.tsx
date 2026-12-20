@@ -7,6 +7,8 @@ import Gallery from "./Gallery"
 import RichText from "./RichText"
 import { workHref } from "./router"
 import Signals from "./Signals"
+import { isCalm } from "./calm"
+import { readingMinutes } from "./readingTime"
 import { isTodo, isVisible } from "./content/todo"
 import { Explorer, Points, Quote } from "./Blocks"
 import "./blocks.css"
@@ -90,7 +92,7 @@ function SectionJump({ project }: { project: Project }) {
     const jump = (id: SectionId) => {
         const heading = document.getElementById(`sec-${id}`)
         if (!heading) return
-        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const smooth = !isCalm() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
         heading.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" })
         heading.focus({ preventScroll: true })
     }
@@ -208,6 +210,7 @@ export default function ProjectPage({ id }: { id: string }) {
 
     const prev = projects[(index - 1 + projects.length) % projects.length]
     const next = projects[(index + 1) % projects.length]
+    const minutes = readingMinutes(project, tx)
     const kicker = (
         <p className="kicker">
             {String(index + 1).padStart(2, "0")} · {tx(project.type)}
@@ -236,6 +239,12 @@ export default function ProjectPage({ id }: { id: string }) {
                         <div>
                             <dt>{t("role")}</dt>
                             <dd>{tx(project.role)}</dd>
+                        </div>
+                    )}
+                    {!project.draft && (
+                        <div>
+                            <dt>{t("readingTime")}</dt>
+                            <dd>{t("readingMinutes").replace("{n}", String(minutes))}</dd>
                         </div>
                     )}
                 </dl>
@@ -268,7 +277,8 @@ export default function ProjectPage({ id }: { id: string }) {
             <ProjectSection id="research" section={project.research} />
 
             {project.layout === "gallery" && project.gallery && project.gallery.length > 0 && (
-                <section className="project-section" aria-label={tx(project.title)}>
+                <section className="project-section" aria-labelledby="sec-gallery">
+                    <h2 id="sec-gallery">{t("galleryTitle")}</h2>
                     <Gallery images={project.gallery} />
                 </section>
             )}

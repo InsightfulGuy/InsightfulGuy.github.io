@@ -19,6 +19,7 @@ const LEGACY_PREFIX = "#project="
 const ALIASES: Record<string, string> = {
     "zuri-tonight": "mapvent",
     "album-artwork": "album", // merged into one project
+    "music-video": "album",
 }
 
 export const workHref = (id: string) => `${WORK_PREFIX}${encodeURIComponent(id)}`
