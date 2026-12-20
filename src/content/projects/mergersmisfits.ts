@@ -85,7 +85,7 @@ const mergersmisfits: Project = {
                 src: "/work/mergers-misfits/cover-art.jpg",
                 alt: {
                     en: "Cover art: the title Mergers & Misfits in first hand-drawn, later digital, zine-style letters on a red, yellow and purple collage, over a grey corporate skyline with the cast as black silhouettes.",
-                    de: "Cover-Art: der Titel Mergers & Misfits in handgezeichneten Zine-Buchstaben nachher Digital auf einer roten, gelben und violetten Collage, über einer grauen Konzern-Skyline mit den Figuren als schwarze Silhouetten.",
+                    de: "Cover-Art: der Titel Mergers & Misfits in Zine-Buchstaben, zuerst von Hand gezeichnet, später digital, auf einer roten, gelben und violetten Collage, über einer grauen Konzern-Skyline mit den Figuren als schwarze Silhouetten.",
                 },
                 width: 1916,
                 height: 1082,
@@ -162,7 +162,7 @@ const mergersmisfits: Project = {
                     dot: [15.3, 7.8],
                 },
                 {
-                    name: "The Middle Manager",
+                    name: { en: "The Middle Manager", de: "Der Middle Manager" },
                     kind: { en: "Manager", de: "Manager" },
                     tone: "soft",
                     status: { en: "Can be freed", de: "Kann befreit werden" },
@@ -201,7 +201,7 @@ const mergersmisfits: Project = {
                     dot: [51.3, 5],
                 },
                 {
-                    name: "The Executive",
+                    name: { en: "The Executive", de: "Der Executive" },
                     kind: { en: "Boss", de: "Boss" },
                     tone: "ink",
                     status: { en: "Can't be freed", de: "Kann nicht befreit werden" },

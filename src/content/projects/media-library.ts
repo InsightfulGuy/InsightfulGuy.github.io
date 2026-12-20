@@ -4,7 +4,7 @@ import type { Project } from "../types"
 // The browser version of the BPM extractor lives in public/work/media-library/app/index.html
 const mediaLibrary: Project = {
     id: "media-library",
-    title: "My personal Media Library",
+    title: { en: "My personal Media Library", de: "Meine persönliche Mediathek" },
     type: { en: "Software · Python", de: "Software · Python" },
     summary: {
         en: "A media library that displays, plays and reads the metadata of my songs, with a built-in BPM extractor (beats per minute).",

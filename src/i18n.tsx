@@ -30,17 +30,17 @@ const en = {
     kicker: "Apprentice application developer",
     heroHi: "Hi, I'm Tristan",
     // drafts from your own texts on the site; change anything that doesn't sound like you
-    heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music and draw in a messy zine/collage style",
+    heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
     heroInterest: "What interests me most is the moment where code, image and sound meet the person using them.",
     heroNote: "What I want to learn next: how code, pictures and sound can work together for the people who use them.",
     // hero comic panels: drafts from heroDesignIntro, rewrite them in your own words
     heroPanel1: "I play drums and record music",
-    heroPanel2: "I draw in a messy zine and collage style.",
+    heroPanel2: "I draw, collage and design in a messy zine style",
     heroPanel3: "I make games for fun",
     heroLead:
         "I do programming tasks/study during the week and games + music in my free time. Currently doing my apprenticeship at [Worldline Schweiz AG](https://worldline.com/en-ch/home) and my Berufsschule at [TBZ](https://tbz.ch/).",
     heroDesignIntro:
-        "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music and draw in a messy zine/collage style. What interests me most is the moment where code, image and sound meet the person using them.",
+        "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music, and draw, collage and design in a messy zine style. What interests me most is the moment where code, image and sound meet the person using them.",
     viewWork: "See what I've made",
     heroPanel1Alt: "Tristan playing his electronic drum kit in a dark room, a laptop open next to the cymbals",
     // describe the drawing / screenshot here once you add them
@@ -160,16 +160,16 @@ const de: Dict = {
 
     kicker: "Applikationsentwickler in Ausbildung",
     heroHi: "Hallo, ich bin Tristan",
-    heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf und zeichne im Zine- und Collage-Stil",
+    heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil",
     heroInterest: "Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     heroNote: "Was ich als Nächstes lernen will: wie Code, Bilder und Ton zusammen für die Menschen funktionieren, die sie benutzen.",
-    heroPanel1: "Ich spiele Schlagzeug und nehme Musik auf.",
-    heroPanel2: "Ich zeichne im chaotischen Zine- und Collage-Stil.",
-    heroPanel3: "Ich mache Games zum Spass.",
+    heroPanel1: "Ich spiele Schlagzeug und nehme Musik auf",
+    heroPanel2: "Ich zeichne, collagiere und gestalte im chaotischen Zine-Stil",
+    heroPanel3: "Ich mache Games zum Spass",
     heroLead:
         "Unter der Woche entwickle ich Webanwendungen, in meiner Freizeit Games und Musik. Zurzeit mache ich meine Lehre bei der [Worldline Schweiz AG](https://worldline.com/en-ch/home) und die Berufsschule an der [TBZ Zürich](https://tbz.ch/).",
     heroDesignIntro:
-        "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne im Zine- und Collage-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
+        "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     viewWork: "Schau, was ich gemacht habe",
     heroPanel1Alt: "Tristan spielt in einem dunklen Zimmer auf seinem E-Drum-Set, neben den Becken ein aufgeklappter Laptop",
     heroPanel2Alt: "Bleistiftskizze für ein Albumcover: zwei Gesichter schauen sich an",
@@ -242,9 +242,9 @@ const de: Dict = {
 
     aboutTitle: "Ein bisschen über mich",
     aboutText:
-        "Ich baue gerne Dinge, die zu meinen Interessen passen. Bei der Arbeit sind das Webanwendungen und Backend-Code, zu Hause Indie Games, eigene Songs und das Medienprojekt, das mich gerade begeistert.",
+        "Ich baue gerne Dinge, die zu meinen Interessen passen. Bei der Arbeit sind das Webanwendungen und Backend-Code, zu Hause Indie Games, eigene Songs und das Medienprojekt, das mich gerade begeistert. Ausserdem hat mich die Fotografie gepackt, und ich will sie irgendwann in ein Projekt einbauen :)",
     skillsTitle: "Womit ich arbeite",
-    githubLink: "Mehr Code auf GitHub ↗",
+    githubLink: "Mehr Code und mein Programmier-Portfolio auf GitHub ↗",
     portraitAlt: "Tristan, freigestelltes Porträt ab den Schultern",
     portraitPillsLabel: "Kurz über mich",
     portraitPill1: "",
@@ -265,7 +265,7 @@ const de: Dict = {
 
     contactTitle: "Sag hallo",
     contactText: "Fragen zu einem Projekt, Feedback oder einfach Lust, über Musik oder Games zu reden? Schreib mir, ich freue mich.",
-    builtWith: "Erstellt mit React + Vite",
+    builtWith: "Erstellt mit React + Vite, gestaltet mit Figma",
 }
 
 const dictionaries: Record<Lang, Dict> = { en, de }
