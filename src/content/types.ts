@@ -68,6 +68,18 @@ export type Media =
     afterLabel: Localized
     caption?: Localized
 }
+    | {
+    /**
+     * A picture I still have to add. Shows as a dashed box with the label in `npm run dev`,
+     * nothing at all on the live site. Replace it with the real media item when it exists.
+     */
+    type: "slot"
+    /** What goes here, e.g. "Phone screenshot: the map". */
+    label: Localized
+    /** What it will be, so the box has the right shape. Default "image". */
+    kind?: "image" | "video" | "audio" | "compare" | "annotated"
+    caption?: Localized
+}
     | ({
     /**
      * An image with short labels on it, e.g. "the button that moved".
@@ -155,6 +167,19 @@ export type ProjectLink = { label: Localized; url: string }
 
 export type GalleryImage = Image & { caption?: Localized }
 
+/** A drawing or collage I still have to add: dashed box in dev, nothing on the live site. */
+export type PieceSlot = { slot: Localized; caption?: Localized }
+
+/** A small series on the Drawings page: title, one sentence, then a grid of pieces. */
+export type Series = {
+    title: Localized
+    /** One sentence. */
+    intro?: Localized
+    /** Sound-related series get the hand-drawn wave as divider. */
+    sound?: boolean
+    pieces: (GalleryImage | PieceSlot)[]
+}
+
 export type Project = {
     /** Used in the URL (#/work/<id>) and as the media folder name. Lowercase, no spaces. */
     id: string
@@ -206,6 +231,11 @@ export type Project = {
     /** "gallery" adds an image grid with an enlarged view (for drawings, collages, ...). */
     layout?: "default" | "gallery"
     gallery?: GalleryImage[]
+    /** Drawings page: small series instead of one loose gallery. Used instead of `gallery` when set. */
+    series?: Series[]
+
+    /** Part of my red thread (image + sound). Shows a small tag in the table of contents. */
+    thread?: boolean
 
     /** true = only visible while running `npm run dev`, hidden on the live site. */
     draft?: boolean

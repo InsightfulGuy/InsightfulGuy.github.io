@@ -41,17 +41,6 @@ html.calm {
 }
 
 .calm :is(.panel, .notepad, .glance, .project-banner, .band-ink.contact)::before,
-.calm .project-banner::after,
-.calm [aria-labelledby='sec-idea'] .pull-quote::before,
-.calm [aria-labelledby='sec-idea'] .pull-quote::after,
-.calm .how-art {
-    display: none;
-}
-
-.calm .about-visual {
-    background: none;
-}
-
 .calm :is(mark, .skills-compact .learning dt) {
     background: none;
     font-weight: 700;
@@ -76,69 +65,13 @@ html.calm {
     box-shadow: none;
 }
 
-.calm .hero .hero-title.bubble,
-.calm .bubble::after {
-    background: var(--surface);
-    border-color: var(--dust);
-}
-
 .calm .btn-primary {
     clip-path: none;
-}
-
-/* ---------- homepage ---------- */
-
-/* captions stand under the pictures, not on them */
-.calm .comic {
-    align-items: start;
-    gap: 28px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto;
-    height: auto;
-    margin-bottom: 0;
-}
-
-.calm .panel {
-    aspect-ratio: auto;
-    background: none;
-    border: 0;
-    box-shadow: none;
-    grid-column: auto;
-    grid-row: auto;
-    margin: 0;
-}
-
-.calm .panel img {
-    aspect-ratio: 4 / 3;
-    height: auto;
-    position: static;
-}
-
-.calm .panel .panel-cap {
-    background: none;
-    clip-path: none;
-    color: var(--warm);
-    font-size: 18px;
-    line-height: 1.5;
-    max-width: none;
-    padding: 10px 0 0;
-    position: static;
-}
-
-.calm .notepad {
-    grid-column: 1 / -1;
-    margin-top: 0;
 }
 
 .calm .steps li {
     border-top: 1px solid var(--border);
     padding-block: 18px;
-}
-
-.calm .steps li::before {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.35;
 }
 
 /* ---------- text: bigger, more space, at most about 65 characters per line ---------- */
@@ -163,11 +96,6 @@ html.calm {
     max-width: 30rem;
 }
 
-.calm .glance .glanceQuestion dd {
-    font-size: 22px;
-    line-height: 1.5;
-}
-
 .calm :is(.signals, .kicker, .tag, .glance dt, .project-meta dt, .project-meta dd, .skills-compact dd, .section-jump-label) {
     font-size: 17px;
     line-height: 1.6;
@@ -180,11 +108,6 @@ html.calm {
 }
 
 .calm :is(.status, .compare-label, .skills-compact dt) {
-    font-weight: 700;
-}
-
-.calm .glance h2 {
-    font-size: 24px;
     font-weight: 700;
 }
 
@@ -253,22 +176,6 @@ html.calm {
 }
 
 @media (max-width: 760px) {
-    /* small pictures with the text beside them, so the contents come sooner */
-    .calm .comic {
-        gap: 16px;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .calm .panel {
-        align-items: center;
-        display: grid;
-        gap: 16px;
-        grid-template-columns: 112px minmax(0, 1fr);
-    }
-
-    .calm .panel .panel-cap {
-        padding: 0;
-    }
 
     .calm :is(.prose, .about-text, .about-block > p, .hero-note, .pull-quote-note, .contact > p:not(.email)) {
         font-size: 19px;
@@ -307,10 +214,6 @@ html:not(.dark).calm :is(.bubble, .panel, .notepad, .glance, .explore-panel, [ar
 
 .calm .ed-sketchbook .zoom::before {
     display: none;
-}
-
-.calm .ed-sketchbook .sketch-2 {
-    margin-top: 0;
 }
 
 .calm .ed-text p,

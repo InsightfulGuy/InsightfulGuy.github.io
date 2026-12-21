@@ -41,7 +41,7 @@ html:not(.dark) {
     --warm: #1e1c1a; /* "text on the page" in the older files */
     --white: #faf8f2;
     --rust-soft: rgb(240 68 131 / 0.24);
-    --lift: drop-shadow(1px 2px 3px rgb(30 28 26 / 0.22));
+    --lift: none;
 
     --bg: var(--page);
     --surface: #faf8f2;
@@ -492,7 +492,6 @@ html.dark .band-olive {
     color: #1e1c1a;
     font: 400 20px / 1.1 var(--font-hand);
     padding: 2px 8px;
-    rotate: -2deg;
 }
 
 .annotated-legend {
@@ -568,10 +567,7 @@ html.dark .band-olive {
 }
 
 .ed-sketchbook .zoom {
-    background: var(--white);
-    box-shadow: 1px 3px 8px rgb(0 0 0 / 0.22);
     display: block;
-    padding: 10px;
     position: relative;
     width: 100%;
 }
@@ -580,32 +576,6 @@ html.dark .band-olive {
     display: block;
     height: auto;
     width: 100%;
-}
-
-/* a strip of tape on every other page, at the edge, never over text */
-.ed-sketchbook .sketch-1 .zoom::before,
-.ed-sketchbook .sketch-3 .zoom::before {
-    background: rgb(240 230 200 / 0.78);
-    content: '';
-    height: 26px;
-    left: 50%;
-    position: absolute;
-    top: -12px;
-    translate: -50% 0;
-    width: 96px;
-    rotate: -4deg;
-}
-
-.ed-sketchbook .sketch-2 {
-    margin-top: 48px;
-}
-
-.ed-sketchbook .sketch-1 .zoom {
-    rotate: -1deg;
-}
-
-.ed-sketchbook .sketch-4 .zoom {
-    rotate: 1.2deg;
 }
 
 /* ---------- footer: previous, index, next ---------- */
@@ -689,9 +659,6 @@ html:not(.dark) .work-list > li {
     grid-template-columns: 64px 200px minmax(0, 1fr) 200px;
 }
 
-html:not(.dark) .work-pic {
-    box-shadow: 1px 2px 6px rgb(30 28 26 / 0.22);
-}
 
 .work-year {
     color: var(--muted);
@@ -789,10 +756,6 @@ html:not(.dark) .work-pic {
     .ed-images.is-grid,
     .ed-sketchbook {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .ed-sketchbook .sketch-2 {
-        margin-top: 0;
     }
 
     .ed-facts > div {

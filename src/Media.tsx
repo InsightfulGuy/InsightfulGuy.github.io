@@ -3,7 +3,6 @@ import type { Image, Media } from "./content/types"
 import { useLang } from "./i18n"
 import RichText from "./RichText"
 import { isTodo, isVisible } from "./content/todo"
-import Scribble from "./Scribble"
 import Zoom from "./Zoom"
 
 /** One image inside a "compare" pair, with its label above it as real text. */
@@ -96,12 +95,31 @@ function Annotated({ item }: { item: Extract<Media, { type: "annotated" }> }) {
     )
 }
 
+/** Dev only: a dashed box where a picture still has to go. Nothing on the live site. */
+export function SlotBox({ label, kind = "image" }: { label: string; kind?: string }) {
+    if (!import.meta.env.DEV) return null
+    return (
+        <div className={`slot slot-${kind}`}>
+            <span>TODO ({kind}): {label}</span>
+        </div>
+    )
+}
+
 /** Every picture needs a caption. A missing one shows up as a TODO in `npm run dev`. */
 const NEEDS_CAPTION = new Set<Media["type"]>(["image", "video", "compare", "annotated", "embed", "youtube"])
 
 /** One image, video, audio clip, YouTube video, playable embed or before/after pair. */
 export function MediaItem({ item }: { item: Media }) {
     const { t, tx } = useLang()
+    if (item.type === "slot") {
+        if (!import.meta.env.DEV) return null
+        return (
+            <figure className="media media-slot">
+                <SlotBox label={tx(item.label)} kind={item.kind} />
+                {item.caption && <figcaption>{tx(item.caption)}</figcaption>}
+            </figure>
+        )
+    }
     const raw = item.caption ? tx(item.caption) : NEEDS_CAPTION.has(item.type) ? "TODO: add a caption" : ""
     const caption = isVisible(raw) ? raw : undefined
     let content
@@ -109,27 +127,8 @@ export function MediaItem({ item }: { item: Media }) {
 
     switch (item.type) {
         case "image": {
-            const img = <Zoom image={item} />
-            // hand-drawn notes sit on top of the image, positioned in %
-            content = item.notes?.length ? (
-                <div className="media-frame">
-                    {img}
-                    {item.notes.map((n, i) => (
-                        <Scribble
-                            key={i}
-                            src={n.src}
-                            size={n.size}
-                            width={`${n.width}%`}
-                            top={`${n.top}%`}
-                            left={`${n.left}%`}
-                            rotate={n.rotate}
-                            mobileScale={1}
-                        />
-                    ))}
-                </div>
-            ) : (
-                img
-            )
+            // hand-drawn marks never sit on pictures, so `notes` isn't drawn anymore (use "annotated" for labels)
+            content = <Zoom image={item} />
             if (item.full) {
                 extra = (
                     <a className="full-res" href={item.full} target="_blank" rel="noreferrer">
@@ -173,9 +172,13 @@ export function MediaItem({ item }: { item: Media }) {
         case "embed":
             content = <Embed item={item} />
             extra = (
-                <a className="btn btn-ghost embed-open" href={item.openUrl ?? item.src} target="_blank" rel="noreferrer">
-                    {t("openApp")} ↗
-                </a>
+                <>
+                    <a className="btn btn-ghost embed-open" href={item.openUrl ?? item.src} target="_blank" rel="noreferrer">
+                        {t("openApp")} ↗
+                    </a>
+                    {/* ZHdK: works must be viewable on the site, so a screenshot stands in when the frame can't load */}
+                    {import.meta.env.DEV && !item.fallback && <span className="todo"> TODO: add a fallback screenshot (`fallback`)</span>}
+                </>
             )
             break
         case "annotated":

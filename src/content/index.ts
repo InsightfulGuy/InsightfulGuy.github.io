@@ -39,6 +39,13 @@ if (import.meta.env.DEV) {
         }
     }
 
+    // Drawings & Collage counts as one work: 8 to 10 pieces, warn under 6 or over 12 (slots don't count)
+    for (const p of allProjects) {
+        if (!p.series) continue
+        const n = p.series.flatMap((s) => s.pieces).filter((x) => !("slot" in x)).length
+        if (n < 6 || n > 12) console.warn(`[portfolio] ${p.id}: ${n} pieces in the series (aim for 8–10, at least 6, at most 12)`)
+    }
+
     // ==words== no longer highlights anything (shown as plain text), so list where it's still used
     const marked: string[] = []
     const walk = (v: unknown, path: string) => {

@@ -23,6 +23,7 @@ const mediaLibrary: Project = {
     tools: ["Python", "FastAPI", "SQLite", "librosa", "JavaScript"],
     timeSpan: "TODO: when did you make it?",
     tags: ["Audio"],
+    thread: true,
     links: [
         { label: "GitHub", url: "https://github.com/InsightfulGuy/Media_library" },
         {
@@ -41,6 +42,11 @@ const mediaLibrary: Project = {
     },
 
     process: {
+        media: [
+            { type: "slot", kind: "compare", label: "106 vs 117 BPM: the old method next to the tempo wheel (use type: \"compare\")" },
+            { type: "slot", label: "The current tool" },
+            { type: "slot", kind: "annotated", label: "Screenshot with labels (use type: \"annotated\")" },
+        ],
         text: [
             {
                 en: "It started as a Python tool (FastAPI and SQLite) for my music library. For the BPM I used the librosa library: find the hits in the song, check at which gap they repeat, and place the beats.",

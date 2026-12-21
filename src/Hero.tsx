@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react"
 import { useLang } from "./i18n"
-import ComicPanels from "./ComicPanels"
+import HeroImages from "./ComicPanels"
+import Mark from "./Mark"
 
 export const ArrowIcon = () => (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="icon">
@@ -8,83 +8,28 @@ export const ArrowIcon = () => (
     </svg>
 )
 
-/* ---------- tap the beat ---------- */
-
-const MIN_TAPS = 4
-const MAX_TAPS = 8 // only the last few taps count, so you can change tempo
-const RESET_MS = 2000
-
-function useTapTempo() {
-    const taps = useRef<number[]>([])
-    const timer = useRef<number | undefined>(undefined)
-    const [count, setCount] = useState(0)
-    const [bpm, setBpm] = useState<number | null>(null)
-    // screen readers hear the result once, when you stop tapping
-    const [announced, setAnnounced] = useState<number | null>(null)
-
-    useEffect(() => () => window.clearTimeout(timer.current), [])
-
-    const tap = () => {
-        const now = performance.now()
-        const list = taps.current
-        if (list.length && now - list[list.length - 1] > RESET_MS) list.length = 0
-        list.push(now)
-        if (list.length > MAX_TAPS) list.shift()
-        setCount(list.length)
-
-        let result: number | null = null
-        if (list.length >= MIN_TAPS) {
-            const raw = (60000 * (list.length - 1)) / (now - list[0])
-            result = Math.round(Math.min(300, Math.max(30, raw)))
-            setBpm(result)
-        }
-
-        window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => {
-            taps.current = []
-            setCount(0)
-            if (result) setAnnounced(result)
-        }, RESET_MS)
-    }
-
-    return { tap, count, bpm, announced }
-}
-
-
+/** Name, what this is, a short intro, three pictures, one button. */
 export default function Hero() {
     const { t } = useLang()
-    const tempo = useTapTempo()
-    const beat = tempo.bpm ? ({ "--beat": `${60 / tempo.bpm}s` } as CSSProperties) : undefined
 
     return (
-        <section className="hero hero-comic container band band-olive" id="top">
-            {/* cover: name, a thick rule, what this is */}
+        <section className="hero container" id="top">
             <div className="ed-cover">
                 <h1 className="ed-cover-name">Tristan Evans</h1>
                 <hr className="ed-rule" />
                 <p className="ed-cover-line">{t("coverLine")}</p>
             </div>
-            <div className="hero-text">
-                {/* like the first thing I'd say in the interview, in a speech bubble pointing at panel 1 */}
-                <div className="hero-title-wrap">
-                    <p className="hero-title bubble">
-                        {t("heroHello")}
-                        {/* the dot pulses to your tapped tempo; key restarts the animation */}
-                        <span key={tempo.bpm ?? 0} className={`accent beat-dot${tempo.bpm ? " is-pulsing" : ""}`} style={beat}>
-                            .
-                        </span>
-                    </p>
-                </div>
-                {/* pictures instead of a paragraph; captions are heroPanel1..3 in i18n.tsx */}
-                <ComicPanels />
-                <p className="hero-note">
-                    {t("heroInterest")} {t("heroNote")}
-                </p>
-                <div className="actions">
-                    <a className="btn btn-primary" href="#work">
-                        {t("viewWork")} <ArrowIcon />
-                    </a>
-                </div>
+            <div className="hero-intro">
+                <p>{t("heroIntro")}</p>
+                {/* the one spark on the homepage */}
+                <Mark name="spark" className="mark-intro" />
+            </div>
+            <HeroImages />
+            <div className="actions hero-actions">
+                <a className="btn btn-primary" href="#work">
+                    {t("viewWork")} <ArrowIcon />
+                </a>
+                <Mark name="arrow" className="mark-to-button" />
             </div>
         </section>
     )

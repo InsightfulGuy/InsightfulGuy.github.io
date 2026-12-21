@@ -31,9 +31,17 @@ const en = {
 
     kicker: "Apprentice application developer",
     heroHi: "Hi, I'm Tristan",
-    // TODO: name the field, e.g. "Portfolio · Interaction Design, games, music and zines" / "Portfolio · Interaction Design, Games, Musik und Zines"
-    coverLine: "Portfolio · games, music, apps and zines",
+    // DRAFT – Tristan to confirm
+    coverLine: "Interaction Design portfolio · image, sound and interaction", // was: "Portfolio · games, music, apps and zines"
     // drafts from your own texts on the site; change anything that doesn't sound like you
+    // DRAFT – Tristan to confirm (the hero intro; heroHello, heroInterest and heroNote below are kept but not shown anymore)
+    heroIntro:
+        "Hey, I'm Tristan, an application developer in training. When I read comics, I hear music. I want to learn how image, sound and interaction fit together, and whether other people feel the same connection.",
+    // DRAFT – Tristan to confirm
+    threadTag: "image + sound",
+    // DRAFT – Tristan to confirm
+    aboutThread:
+        "My red thread: I connect image, sound and interaction. When I read comics I hear music, and Interaction Design is how I want to turn that into something other people can try, and test whether they feel it too.",
     heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
     heroInterest: "What interests me most is the moment where code, image and sound meet the person using them.",
     heroNote: "What I want to learn next: how code, pictures and sound can work together for the people who use them.",
@@ -115,7 +123,8 @@ const en = {
     section_prototype: "Prototype",
     section_outcome: "Outcome",
     section_research: "Research & people",
-    section_reflection: "Reflection",
+    // DRAFT – Tristan to confirm
+    section_reflection: "What I learned", // was: "Reflection"
     fullRes: "Full resolution ↗",
     openImage: "Open image",
     prevImage: "Previous image",
@@ -149,7 +158,8 @@ const en = {
     factPurpose: "Purpose",
     factDuration: "Duration",
     factDate: "Date",
-    factContext: "Location",
+    // DRAFT – Tristan to confirm
+    factContext: "Context", // was: "Location"
     factTeam: "Type",
     factRole: "My part",
     factTools: "Tools",
@@ -194,7 +204,16 @@ const de: Dict = {
 
     kicker: "Applikationsentwickler in Ausbildung",
     heroHi: "Hallo, ich bin Tristan",
-    coverLine: "Portfolio · Games, Musik, Apps und Zines",
+    // DRAFT – Tristan to confirm
+    coverLine: "Interaction-Design-Portfolio · Bild, Ton und Interaktion", // war: "Portfolio · Games, Musik, Apps und Zines"
+    // DRAFT – Tristan to confirm
+    heroIntro:
+        "Hey, ich bin Tristan, angehender Applikationsentwickler. Wenn ich Comics lese, höre ich Musik. Ich will lernen, wie Bild, Ton und Interaktion zusammenpassen und ob andere Menschen die gleiche Verbindung spüren.",
+    // DRAFT – Tristan to confirm
+    threadTag: "Bild + Ton",
+    // DRAFT – Tristan to confirm
+    aboutThread:
+        "Mein roter Faden: Ich verbinde Bild, Ton und Interaktion. Wenn ich Comics lese, höre ich Musik, und mit Interaction Design will ich daraus etwas machen, das andere ausprobieren können, und testen, ob sie es auch so erleben.",
     heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil",
     heroInterest: "Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     heroNote: "Was ich als Nächstes lernen will: wie Code, Bilder und Ton zusammen für die Menschen funktionieren, die sie benutzen.",
@@ -271,7 +290,8 @@ const de: Dict = {
     section_prototype: "Prototyp",
     section_outcome: "Ergebnis",
     section_research: "Recherche & Menschen",
-    section_reflection: "Reflexion",
+    // DRAFT – Tristan to confirm
+    section_reflection: "Was ich gelernt habe", // war: "Reflexion"
     fullRes: "Volle Auflösung ↗",
     openImage: "Bild öffnen",
     prevImage: "Vorheriges Bild",
@@ -302,7 +322,8 @@ const de: Dict = {
     factPurpose: "Zweck",
     factDuration: "Dauer",
     factDate: "Datum",
-    factContext: "Ort",
+    // DRAFT – Tristan to confirm
+    factContext: "Kontext", // war: "Ort"
     factTeam: "Art",
     factRole: "Mein Teil",
     factTools: "Tools",

@@ -4,7 +4,7 @@ import type { Project } from "../types"
 // People are only P1, P2 and P3 here. No names, and nothing about a diagnosis.
 const differentMinds: Project = {
     id: "different-minds",
-    // TODO: I may rename it
+    // TODO: I may rename it. Idea, so it's about the principles and not only this site: "Designing for different minds" / "Gestalten für verschiedene Köpfe"
     title: { en: "Designing my portfolio for different minds", de: "Mein Portfolio für verschiedene Köpfe gestalten" },
     type: { en: "Web · Inclusive design", de: "Web · Inklusives Design" },
     summary: {
@@ -12,9 +12,12 @@ const differentMinds: Project = {
         de: "Diese Website, mit einem ruhigen Modus, den man oben auf jeder Seite einschalten kann.",
     },
     status: "wip",
+    // DRAFT – Tristan to confirm
+    // was: en "How can my portfolio keep its personality and still be calm and readable for neurodivergent readers?"
+    //      de "Wie behält mein Portfolio seinen Charakter und bleibt trotzdem ruhig und lesbar für neurodivergente Menschen?"
     question: {
-        en: "How can my portfolio keep its personality and still be calm and readable for neurodivergent readers?",
-        de: "Wie behält mein Portfolio seinen Charakter und bleibt trotzdem ruhig und lesbar für neurodivergente Menschen?",
+        en: "How can something I make keep its personality and still be clear for people who read and focus differently?",
+        de: "Wie kann etwas, das ich mache, seinen Charakter behalten und trotzdem klar sein für Menschen, die anders lesen und sich anders konzentrieren?",
     },
     signals: ["people", "screen"],
     thumbnail: {
@@ -42,18 +45,72 @@ const differentMinds: Project = {
         },
     },
     role: { en: "Concept, interviews, design", de: "Konzept, Interviews, Design" },
-    forWhom: { en: "Neurodivergent readers, and anyone who wants a calmer page", de: "Neurodivergente Menschen und alle, die eine ruhigere Seite möchten" },
+    // DRAFT – Tristan to confirm
+    // was: en "Neurodivergent readers, and anyone who wants a calmer page" / de "Neurodivergente Menschen und alle, die eine ruhigere Seite möchten"
+    forWhom: {
+        en: "Everyone who uses what I make, including people who read and focus differently",
+        de: "Alle, die meine Sachen benutzen, auch Menschen, die anders lesen und sich anders konzentrieren",
+    },
     testedWith: "TODO: after the tests, e.g. three friends (P1 to P3).",
     tools: ["React", "TypeScript", "CSS"],
     timeSpan: { en: "Since December 2026", de: "Seit Dezember 2026" },
 
     idea: {
         text: [
+            // was: en "While building this portfolio, I researched how neurodivergent people read websites and interviewed two people. Since then, I check my work for it."
+            //      de "Während ich dieses Portfolio gebaut habe, habe ich recherchiert, wie neurodivergente Menschen Websites lesen, und zwei Personen interviewt. Seither prüfe ich meine Arbeiten darauf."
+            // DRAFT – Tristan to confirm
             {
-                en: "While building this portfolio, I researched how neurodivergent people read websites and interviewed two people. Since then, I check my work for it.",
-                de: "Während ich dieses Portfolio gebaut habe, habe ich recherchiert, wie neurodivergente Menschen Websites lesen, und zwei Personen interviewt. Seither prüfe ich meine Arbeiten darauf.",
+                en: "Not everyone reads a screen the same way. Some people, for example with ADHD, autism or dyslexia, get lost in long text, busy layouts or things that move by surprise.",
+                de: "Nicht alle lesen einen Bildschirm gleich. Manche, zum Beispiel mit ADHS, Autismus oder Legasthenie, verlieren sich in langen Texten, vollen Layouts oder Dingen, die sich überraschend bewegen.",
+            },
+            // DRAFT – Tristan to confirm
+            {
+                en: "While building this portfolio, I read two guides and interviewed two people about it. Out of that came a few principles that I now use in my apps and websites. They don't take anything away, they make things clearer for everyone.",
+                de: "Während ich dieses Portfolio gebaut habe, habe ich zwei Leitfäden gelesen und zwei Personen dazu interviewt. Daraus sind ein paar Prinzipien entstanden, die ich jetzt in meinen Apps und Websites benutze. Sie nehmen nichts weg, sie machen die Dinge für alle klarer.",
             },
         ],
+        // DRAFT – Tristan to confirm
+        points: {
+            title: { en: "The principles I use in my apps", de: "Die Prinzipien in meinen Apps" },
+            items: [
+                {
+                    title: { en: "Short, plain text", de: "Kurzer, einfacher Text" },
+                    text: {
+                        en: "One topic per paragraph and short sentences. Here: every project starts with one question and a fact box.",
+                        de: "Ein Thema pro Absatz und kurze Sätze. Hier: Jedes Projekt beginnt mit einer Frage und einer Faktenbox.",
+                    },
+                },
+                {
+                    title: { en: "The same place every time", de: "Immer am gleichen Ort" },
+                    text: {
+                        en: "A calm background and the same layout on every page, so you know where to look.",
+                        de: "Ein ruhiger Hintergrund und auf jeder Seite das gleiche Layout, damit man weiss, wo man hinschauen muss.",
+                    },
+                },
+                {
+                    title: { en: "No surprises", de: "Keine Überraschungen" },
+                    text: {
+                        en: "Nothing moves or pops up without a reason. In Mapvent, a short screen explains why before the phone asks for notifications.",
+                        de: "Nichts bewegt sich oder springt auf ohne Grund. In Mapvent erklärt ein kurzer Screen das Warum, bevor das Handy nach Mitteilungen fragt.",
+                    },
+                },
+                {
+                    title: { en: "Not only colour", de: "Nicht nur Farbe" },
+                    text: {
+                        en: "Meaning never depends on colour alone. Mapvent uses one pin colour and icons for the categories.",
+                        de: "Bedeutung hängt nie nur an der Farbe. Mapvent nutzt eine Pin-Farbe und Icons für die Kategorien.",
+                    },
+                },
+                {
+                    title: { en: "People choose", de: "Die Leute entscheiden" },
+                    text: {
+                        en: "A simpler version is one click away, and the device setting for less motion is respected. Here: Calm mode.",
+                        de: "Eine einfachere Version ist einen Klick entfernt, und die Geräte-Einstellung für weniger Bewegung wird beachtet. Hier: der ruhige Modus.",
+                    },
+                },
+            ],
+        },
     },
     research: {
         text: [
@@ -183,6 +240,7 @@ const differentMinds: Project = {
             },
             "TODO: what did they do, and what was different with calm mode on?",
         ],
+        media: [{ type: "slot", label: "Photo of a test session (hands and screen, no faces)" }],
     },
     reflection: {
         text: [

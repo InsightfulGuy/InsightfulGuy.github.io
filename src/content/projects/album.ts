@@ -31,9 +31,12 @@ const album: Project = {
         height: 1000,
     },
     links: [],
+    thread: true,
 
     idea: {
         text: [
+            // DRAFT – Tristan to confirm
+            { en: "The cover should look like the album sounds.", de: "Das Cover soll so aussehen, wie das Album klingt." },
             {
                 en: "An album about the worries and struggles of people my age, based on what they told me.",
                 de: "Ein Album über die Sorgen und Probleme von Leuten in meinem Alter, basierend auf dem, was sie mir erzählt haben.",
@@ -105,6 +108,7 @@ const album: Project = {
             "TODO: how many answers did you get, and which worries came up most? One or two anonymous quotes.",
             "TODO: the interview with the musician: what else did they tell you?",
         ],
+        media: [{ type: "slot", label: "The research overview, anonymised (no names, no usernames)" }],
     },
 
     process: {
@@ -202,6 +206,8 @@ const album: Project = {
             "TODO: the finished music video. What are you happy with?",
         ],
         media: [
+            { type: "slot", kind: "audio", label: "One song, my own recording (use type: \"audio\")" },
+            { type: "slot", label: "Photo of the printed CD and booklet" },
             // Music video: upload it to YouTube as "unlisted", put its ID here and remove the comment markers.
             // The ID is the part after "watch?v=" in the link.
             // {

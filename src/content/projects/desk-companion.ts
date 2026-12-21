@@ -22,7 +22,17 @@ const deskCompanion: Project = {
 
     idea: { text: ["TODO: where does the idea come from? Which moment in your day goes wrong without it?"] },
     research: { text: ["TODO: talk to or watch 3 to 5 people. How do they remember things today? Keep quotes anonymous."] },
-    process: { text: ["TODO: sketches, a paper version, different places on the desk. What did you decide, and why?"] },
+    // the demo always uses invented example medication, never real data
+    process: {
+        text: ["TODO: sketches, a paper version, different places on the desk. What did you decide, and why?"],
+        // process strip: replace each slot with the real image when you have it
+        media: [
+            { type: "slot", label: "Sketches of the four moments" },
+            { type: "slot", label: "Figma screens" },
+            { type: "slot", label: "The phone on its stand" },
+            { type: "slot", label: "Someone at their desk (no face needed)" },
+        ],
+    },
     outcome: { text: ["TODO: photo of it standing on a desk, plus a short video or a playable demo."] },
     testing: { text: ["TODO: what did people do, what surprised you, what did you change?"] },
     reflection: { text: ["TODO: what worked, what didn't, what would you do differently?"] },

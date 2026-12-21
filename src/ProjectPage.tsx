@@ -18,9 +18,11 @@ import {
     RunningHeader,
     SectionTitle,
     Sketchbook,
+    SeriesGrid,
     TestingRounds,
     TextPage,
 } from "./Editorial"
+import Mark from "./Mark"
 import "./blocks.css"
 
 export function Paragraphs({ texts }: { texts: string[] }) {
@@ -57,7 +59,9 @@ function visibleTexts(section: Section | undefined, tx: (v: Localized) => string
     return (section?.text ?? []).map(tx).filter(isVisible)
 }
 
-const hasVisuals = (section?: Section) => !!section?.media?.length || !!section?.explore
+// slots (pictures still to add) only count in dev
+const shownMedia = (section?: Section) => (section?.media ?? []).filter((m) => m.type !== "slot" || import.meta.env.DEV)
+const hasVisuals = (section?: Section) => shownMedia(section).length > 0 || !!section?.explore
 const hasContent = (section: Section | undefined, texts: string[]) =>
     texts.length > 0 || hasVisuals(section) || !!section?.quote || !!section?.points || !!section?.rounds?.length
 
@@ -164,16 +168,39 @@ export default function ProjectPage({ id }: { id: string }) {
             title: t(`section_${key}`),
             render: (hid, n) => (
                 <>
+                    {key === "idea" && wave && <Mark name="wave" className="mark-divider" />}
                     <SectionTitle id={hid} num={n} title={t(`section_${key}`)} />
                     <SectionBody section={section} texts={texts} />
                 </>
             ),
         })
     }
+    // red-thread projects with sound get the hand-drawn wave above the idea
+    const wave = !!project.thread && !project.series
     if (ideaPage) sectionPage("idea")
     sectionPage("research")
     sectionPage("process")
-    if (project.layout === "gallery" && project.gallery?.length) {
+    // Drawings: one page per series (title, one sentence, grid); replaces the loose gallery
+    if (project.series?.length) {
+        project.series.forEach((s, i) => {
+            // online, a series only shows up once it has at least one real piece
+            if (!import.meta.env.DEV && s.pieces.every((p) => "slot" in p)) return
+            const title = tx(s.title)
+            const intro = s.intro ? tx(s.intro) : ""
+            defs.push({
+                key: `series-${i + 1}`,
+                title,
+                render: (hid, n) => (
+                    <>
+                        {s.sound && <Mark name="wave" className="mark-divider" />}
+                        <SectionTitle id={hid} num={n} title={title} />
+                        {isVisible(intro) && <TextPage texts={[intro]} />}
+                        <SeriesGrid pieces={s.pieces} />
+                    </>
+                ),
+            })
+        })
+    } else if (project.layout === "gallery" && project.gallery?.length) {
         const gallery = project.gallery
         defs.push({
             key: "sketchbook",
@@ -217,7 +244,7 @@ export default function ProjectPage({ id }: { id: string }) {
             render: (hid, n) => (
                 <>
                     <SectionTitle id={hid} num={n} title={t("section_reflection")} />
-                    <DevTodo text="TODO: what I learned. 3 to 5 sentences: what worked, what didn't, what I'd do differently." />
+                    <DevTodo text="TODO: what I learned. 2 to 4 sentences: what worked, what didn't, what I'd do differently." />
                 </>
             ),
         })
@@ -254,6 +281,7 @@ export default function ProjectPage({ id }: { id: string }) {
 
                 {ideaInline && project.idea && (
                     <div className="ed-idea">
+                        {wave && <Mark name="wave" className="mark-divider" />}
                         <h2 className="ed-idea-title">{t("section_idea")}</h2>
                         <SectionBody section={project.idea} texts={ideaTexts} />
                     </div>

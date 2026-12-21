@@ -31,9 +31,15 @@ const mergersmisfits: Project = {
         height: 1082,
     },
     links: [],
+    thread: true,
 
     idea: {
         text: [
+            // DRAFT – Tristan to confirm
+            {
+                en: "What does the same action feel like when it's grey and corporate, or handmade and loud, in time with the music?",
+                de: "Wie fühlt sich dieselbe Aktion an, wenn sie grau und nach Konzern aussieht, oder handgemacht und laut, im Takt der Musik?",
+            },
             {
                 en: "The player is a desk worker who does music and art in his free time. The game is about taking your life and creativity back.",
                 de: "Der Spieler ist ein Bürojob-Typ, der in seiner Freizeit Musik und Kunst macht. Im Game geht es darum, sich sein Leben und seine Kreativität zurückzuholen.",
@@ -107,6 +113,11 @@ const mergersmisfits: Project = {
     },
 
     process: {
+        media: [
+            { type: "slot", label: "Notebook doodles (the first characters)" },
+            { type: "slot", kind: "compare", label: "Corporate vs hand-drawn, side by side (use type: \"compare\")" },
+            { type: "slot", kind: "annotated", label: "Unity screenshot with labels (use type: \"annotated\")" },
+        ],
         text: [
             {
                 en: "It started as doodles in my notebook. My ideas went back and forth between a goofy world and a serious one, mostly inspired by Hollow Knight, Scott Pilgrim and Deltarune. In the end I kept both: ==a goofy surface with a sincere heart==.",
@@ -242,6 +253,7 @@ const mergersmisfits: Project = {
     },
 
     outcome: {
+        media: [{ type: "slot", kind: "video", label: "Gameplay clip (use type: \"video\")" }],
         text: [
             {
                 en: "Not playable yet. The Phase 1 prototype code already has:",

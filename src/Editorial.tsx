@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react"
-import type { Media, Project, Section, TestRound } from "./content/types"
-import { useLang } from "./i18n"
+import type { Media, Project, Section, Series, TestRound } from "./content/types"
+import { useLang, type Localized } from "./i18n"
 import RichText from "./RichText"
-import { MediaItem } from "./Media"
+import { MediaItem, SlotBox } from "./Media"
+import Mark from "./Mark"
 import Zoom from "./Zoom"
 import { workHref } from "./router"
 import { isCalm } from "./calm"
@@ -64,12 +65,15 @@ export function ImagePage({ items }: { items: Media[] }) {
     )
 }
 
-/** Splits media into image runs (pair/grid) and single pieces (videos, apps, comparisons). */
+/** Splits media into image runs (pair/grid) and single pieces (videos, apps, comparisons).
+ *  Slots for images count as images in dev; on the live site slots are left out. */
 export function groupMedia(items: Media[] = []) {
     const groups: Media[][] = []
+    const imageLike = (m: Media) => m.type === "image" || (m.type === "slot" && (m.kind ?? "image") === "image")
     for (const m of items) {
+        if (m.type === "slot" && !import.meta.env.DEV) continue
         const last = groups[groups.length - 1]
-        if (m.type === "image" && last && last[0].type === "image") last.push(m)
+        if (imageLike(m) && last && imageLike(last[0])) last.push(m)
         else groups.push([m])
     }
     return groups
@@ -85,9 +89,9 @@ function FactBox({ project }: { project: Project }) {
         ["factPurpose", project.purpose ?? "TODO: what is it for, in a few words?"],
         ["factDuration", project.timeSpan ?? "TODO: how long, e.g. January to March 2026"],
         ["factDate", project.year ?? "TODO: year"],
-        ["factContext", project.context ?? "TODO: where, e.g. free time, school (TBZ), work"],
-        ["factTeam", project.team ?? "TODO: solo or team?"],
+        ["factContext", project.context ?? "TODO: context: school (TBZ), free time or apprenticeship?"],
         ["factRole", project.role ?? "TODO: what did you do?"],
+        ["factTeam", project.team ?? "TODO: solo or team?"],
         ["factTools", tools || "TODO: tools"],
         ["factTested", project.testedWith ?? "TODO: who tested it? e.g. P1, P2, 3 classmates"],
     ] as const
@@ -134,7 +138,11 @@ export function ProjectOpener({
             </p>
             <hr className="ed-rule" />
             <p className="ed-type">{tx(project.type)}</p>
-            <h1 className="ed-title">{tx(project.title)}</h1>
+            {/* the one star on a project page sits next to its title */}
+            <h1 className="ed-title">
+                {tx(project.title)}
+                <Mark name="star" className="mark-title" />
+            </h1>
             {isVisible(question) && <p className={`ed-question${isTodo(question) ? " todo" : ""}`}>{question}</p>}
             {meta}
             {lead && <div className="ed-opener-lead">{lead}</div>}
@@ -206,9 +214,14 @@ const EMPTY_ROUND: TestRound = {
     changed: "TODO: what did you change afterwards? Add a before/after.",
 }
 
+/** A round is only shown online once at least one of its fields is written. */
+const isFilled = (r: TestRound, tx: (v: Localized) => string) => [r.who, r.did, r.changed].some((v) => isVisible(tx(v)))
+
 /** Testing: photos or clips, who, what they did, what changed. */
 export function TestingRounds({ section }: { section: Section }) {
-    const rounds = section.rounds?.length ? section.rounds : import.meta.env.DEV ? [EMPTY_ROUND] : []
+    const { tx } = useLang()
+    const written = (section.rounds ?? []).filter((r) => import.meta.env.DEV || isFilled(r, tx))
+    const rounds = written.length ? written : import.meta.env.DEV ? [EMPTY_ROUND] : []
     if (!rounds.length) return null
     return (
         <div className="ed-rounds">
@@ -230,6 +243,32 @@ export function Sketchbook({ images }: { images: NonNullable<Project["gallery"]>
                     <li key={img.src} className={`sketch sketch-${(i % 4) + 1}`}>
                         <figure>
                             <Zoom image={img} />
+                            {isVisible(caption) && (
+                                <figcaption className={isTodo(caption) ? "todo" : undefined}>
+                                    <RichText text={caption} />
+                                </figcaption>
+                            )}
+                        </figure>
+                    </li>
+                )
+            })}
+        </ul>
+    )
+}
+
+/** One series on the Drawings page: 2 columns (1 on phones), a caption under each piece, click to enlarge. */
+export function SeriesGrid({ pieces }: { pieces: Series["pieces"] }) {
+    const { tx } = useLang()
+    const shown = pieces.filter((p) => !("slot" in p) || import.meta.env.DEV)
+    if (!shown.length) return null
+    return (
+        <ul className="ed-series">
+            {shown.map((p, i) => {
+                const caption = p.caption ? tx(p.caption) : "slot" in p ? "" : "TODO: add a caption"
+                return (
+                    <li key={i}>
+                        <figure>
+                            {"slot" in p ? <SlotBox label={tx(p.slot)} /> : <Zoom image={p} />}
                             {isVisible(caption) && (
                                 <figcaption className={isTodo(caption) ? "todo" : undefined}>
                                     <RichText text={caption} />
@@ -302,6 +341,7 @@ export function ProjectFooter({ prev, next, prevNum, nextNum }: { prev: Project;
                 {t("backToIndex")}
             </a>
             <a href={workHref(next.id)} rel="next">
+                <Mark name="arrow2" className="mark-next" />
                 <span>{t("next")} →</span>
                 <strong>
                     {nextNum} {tx(next.title)}

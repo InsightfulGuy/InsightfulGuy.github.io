@@ -673,14 +673,6 @@
     min-height: 560px;
 }
 
-/* Portrait videos: don't let them get taller than the screen. */
-.media video.portrait {
-    margin-inline: auto;
-    max-height: 80vh;
-    width: auto;
-    max-width: 100%;
-}
-
 .media audio {
     width: 100%;
 }
@@ -724,6 +716,13 @@
 
 .full-res:hover {
     text-decoration: underline;
+}
+
+.media video.portrait {
+    margin-inline: auto;
+    max-height: 80vh;
+    width: auto;
+    max-width: 100%;
 }
 
 /* ---------- gallery + lightbox ---------- */

@@ -91,6 +91,7 @@ const mapvent: Project = {
     },
 
     process: {
+        media: [{ type: "slot", label: "One early sketch (paper or first screen)" }],
         text: [
             {
                 en: "I started working on this in January 2026, back then as “Zuri Tonight”, and only made it public now.",
@@ -223,6 +224,11 @@ const mapvent: Project = {
                 caption: { en: "This is the real app. You can use it right here.", de: "Das ist die echte App. Du kannst sie direkt hier benutzen." },
                 aspectRatio: "4 / 3",
             },
+            // phone screenshots: a process strip under the live demo
+            { type: "slot", label: "Phone screenshot: the map" },
+            { type: "slot", label: "Phone screenshot: the detail sheet" },
+            { type: "slot", label: "Phone screenshot: directions" },
+            { type: "slot", label: "Phone screenshot: My evening" },
         ],
     },
 
@@ -233,6 +239,14 @@ const mapvent: Project = {
                 de: "Frühere Fixes aus Tests gelten weiterhin: Das Sport-Icon sah auf der Karte wie ein Fahrverbot aus (jetzt ist es eine Hantel), der vierte Filter passte nicht auf kleine Handys, und mit der Tastatur verlor man nach dem Schliessen einer Detailansicht seine Position.",
             },
             "TODO: who tested it and how, and what they did that surprised you.",
+        ],
+        // one round: fill in who / what they did / what you changed (hidden online while it's all TODO)
+        rounds: [
+            {
+                who: "TODO: who tested it? e.g. P1, or 3 friends",
+                did: "TODO: what did they try, and what happened?",
+                changed: "TODO: what did you change afterwards? Add a before/after.",
+            },
         ],
     },
 

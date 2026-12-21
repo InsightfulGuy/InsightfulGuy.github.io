@@ -10,82 +10,10 @@
     overflow-x: clip;
 }
 
-/* ---------- <Scribble> ---------- */
-
-.scribble {
-    height: auto;
-    max-width: none;
-    object-fit: contain;
-    opacity: 0;
-    pointer-events: none;
-    position: absolute;
-    transform: rotate(var(--r, 0deg));
-    transition: opacity 0.3s;
-    user-select: none;
-    width: var(--w);
-    z-index: 1;
-}
-
-/* fades in once loaded, so a slow or missing file never flashes a broken image */
-.scribble.is-loaded {
-    opacity: 1;
-}
-
-/* index.css styles every image in cards and media; scribbles keep their own look */
-.media img.scribble {
-    background: none;
-    border: 0;
-    border-radius: 0;
-    height: auto;
-    object-fit: contain;
-    width: var(--w);
-}
-
-/* fixed height, e.g. underlines stretched to the word */
-.scribble-fill {
-    height: var(--h);
-    object-fit: fill;
-}
-
 /* ---------- hero ---------- */
 
 .hero-text {
     min-width: 0;
-}
-
-.hero-title-wrap {
-    display: inline-block;
-    max-width: 100%;
-    position: relative;
-}
-
-.hero .hero-title {
-    align-items: flex-end;
-    display: flex;
-    max-width: 100%;
-}
-
-/* text name (no scan): plain text so the dot stays right after it when it wraps */
-.hero .hero-title:not(:has(.hero-name)) {
-    display: block;
-}
-
-/* leaves room for the dot after it */
-.hero-name {
-    display: block;
-    height: auto;
-    max-width: calc(100% - 0.35em);
-    width: 560px;
-}
-
-.beat-dot {
-    display: inline-block;
-    transform-origin: 50% 80%;
-}
-
-/* one quick bump per beat */
-.beat-dot.is-pulsing {
-    animation: beat-pulse var(--beat, 0.5s) ease-out infinite;
 }
 
 @keyframes beat-pulse {
@@ -122,44 +50,10 @@
     min-width: 6ch;
 }
 
-/* ---------- section titles with my underline ---------- */
-
-.section .hand-title {
-    position: relative;
-    width: fit-content;
-}
-
-.contact .hand-title {
-    align-self: flex-start;
-}
-
 /* ---------- project cards ---------- */
 
 .work-pic {
     position: relative;
-}
-
-/* hand-drawn number on paper, over the fallback serif number */
-.work-thumb-hand {
-    align-items: center;
-    background: var(--sand);
-    display: flex;
-    inset: 0;
-    justify-content: center;
-    opacity: 0;
-    position: absolute;
-    transition: opacity 0.3s;
-}
-
-.work-thumb-hand.is-loaded {
-    opacity: 1;
-}
-
-.work-pic .work-thumb-hand img {
-    height: 62%;
-    max-width: 80%;
-    object-fit: contain;
-    width: auto;
 }
 
 /* ---------- notes on project images ---------- */
@@ -168,30 +62,3 @@
     position: relative;
 }
 
-/* ---------- phones: fewer, smaller marks ---------- */
-
-@media (max-width: 760px) {
-    .scribble,
-    .media img.scribble {
-        width: calc(var(--w) * var(--m, 0.7));
-    }
-
-    .scribble-desktop {
-        display: none;
-    }
-
-    .hero-name {
-        width: calc(100% - 0.35em);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .scribble,
-    .work-thumb-hand {
-        transition: none;
-    }
-
-    .beat-dot.is-pulsing {
-        animation: none;
-    }
-}
