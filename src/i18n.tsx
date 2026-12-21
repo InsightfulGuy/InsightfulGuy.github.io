@@ -22,6 +22,8 @@ const en = {
     homeLink: "Tristan Evans, home",
     langLabel: "Language",
     calmMode: "Calm mode",
+    calmHint: "Less movement, straight pictures instead of tilted ones, plainer pages. Easier to read if you get distracted easily.",
+    calmWhy: "Why? → Different Minds",
     navContents: "Contents",
     navWork: "Projects",
     navAbout: "About me",
@@ -29,6 +31,7 @@ const en = {
 
     kicker: "Apprentice application developer",
     heroHi: "Hi, I'm Tristan",
+    // TODO: name the field, e.g. "Portfolio · Interaction Design, games, music and zines" / "Portfolio · Interaction Design, Games, Musik und Zines"
     coverLine: "Portfolio · games, music, apps and zines",
     // drafts from your own texts on the site; change anything that doesn't sound like you
     heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
@@ -64,11 +67,12 @@ const en = {
     step3: "Sketch & prototype",
     step3Text: "First on paper, then something rough you can try.",
     step4: "Test",
-    step4Text: "I try it with something real, like a song that breaks my tool.",
+    // was: "I try it with something real, like a song that breaks my tool."
+    step4Text: "I test my work with people who read and think differently than I do.", // TODO: confirm
     step5: "Change",
     step5Text: "What breaks gets changed, even if I liked it.",
     // only true after the test sessions: confirm it, then delete the word TODO
-    stepsNote: "TODO: I test my work with people who read and think differently than I do.",
+    stepsNote: "", // moved into step 4
 
     signalsLabel: "What this project is made of",
     signal_people: "People",
@@ -90,8 +94,9 @@ const en = {
     cvTodo: "TODO: put your CV in public/ and set CV_FILE in src/About.tsx.",
     languagesTitle: "Languages",
     languagesText: "TODO: your languages and how well you speak them.",
-    aiTitle: "",
-    aiText: "", // the block on the about page shows up once there is text here
+    aiTitle: "AI declaration",
+    // only shown on the live site once it no longer starts with TODO
+    aiText: "TODO: write your AI declaration (ZHdK asks for it). Which AI tools did you use, for which works and which parts (code, texts, translations, pictures)? What did you make yourself?",
     writeMe: "Write me",
 
     allWork: "All work",
@@ -106,7 +111,8 @@ const en = {
     galleryTitle: "Pictures",
     section_idea: "Idea",
     section_testing: "Testing",
-    section_process: "Process",
+    section_process: "Sketches & process",
+    section_prototype: "Prototype",
     section_outcome: "Outcome",
     section_research: "Research & people",
     section_reflection: "Reflection",
@@ -143,10 +149,11 @@ const en = {
     factPurpose: "Purpose",
     factDuration: "Duration",
     factDate: "Date",
-    factContext: "Context",
+    factContext: "Location",
     factTeam: "Type",
     factRole: "My part",
     factTools: "Tools",
+    factTested: "Tested with",
     moreIdea: "More about the idea",
     openApp: "Open the app",
     embedFailed: "The app didn't load here. Open it in a new tab instead.",
@@ -178,6 +185,8 @@ const de: Dict = {
     homeLink: "Tristan Evans, Startseite",
     langLabel: "Sprache",
     calmMode: "Ruhiger Modus",
+    calmHint: "Weniger Bewegung, gerade statt schräge Bilder, schlichtere Seiten. Leichter zu lesen, wenn man schnell abgelenkt ist.",
+    calmWhy: "Warum? → Different Minds",
     navContents: "Inhalt",
     navWork: "Projekte",
     navAbout: "Über mich",
@@ -216,10 +225,11 @@ const de: Dict = {
     step3: "Skizze & Prototyp",
     step3Text: "Zuerst auf Papier, dann etwas Grobes zum Ausprobieren.",
     step4: "Testen",
-    step4Text: "Ich probiere es mit etwas Echtem aus, zum Beispiel mit einem Song, an dem mein Tool scheitert.",
+    // vorher: "Ich probiere es mit etwas Echtem aus, zum Beispiel mit einem Song, an dem mein Tool scheitert."
+    step4Text: "Ich teste meine Arbeiten mit Menschen, die anders lesen und denken als ich.", // TODO: bestätigen
     step5: "Ändern",
     step5Text: "Was nicht funktioniert, wird geändert, auch wenn es mir gefallen hat.",
-    stepsNote: "TODO: Ich teste meine Arbeiten mit Menschen, die anders lesen und denken als ich.",
+    stepsNote: "", // jetzt in Schritt 4
 
     signalsLabel: "Woraus dieses Projekt besteht",
     signal_people: "Menschen",
@@ -241,8 +251,8 @@ const de: Dict = {
     cvTodo: "TODO: Lebenslauf in public/ legen und CV_FILE in src/About.tsx setzen.",
     languagesTitle: "Sprachen",
     languagesText: "TODO: deine Sprachen und wie gut du sie sprichst.",
-    aiTitle: "",
-    aiText: "", // the block on the about page shows up once there is text here
+    aiTitle: "KI-Deklaration",
+    aiText: "TODO: KI-Deklaration schreiben (verlangt die ZHdK). Welche KI-Tools hast du für welche Arbeiten und welche Teile benutzt (Code, Texte, Übersetzungen, Bilder)? Was hast du selbst gemacht?",
     writeMe: "Schreib mir",
 
     allWork: "Alle Arbeiten",
@@ -257,7 +267,8 @@ const de: Dict = {
     galleryTitle: "Bilder",
     section_idea: "Idee",
     section_testing: "Testen",
-    section_process: "Prozess",
+    section_process: "Skizzen & Prozess",
+    section_prototype: "Prototyp",
     section_outcome: "Ergebnis",
     section_research: "Recherche & Menschen",
     section_reflection: "Reflexion",
@@ -291,10 +302,11 @@ const de: Dict = {
     factPurpose: "Zweck",
     factDuration: "Dauer",
     factDate: "Datum",
-    factContext: "Kontext",
+    factContext: "Ort",
     factTeam: "Art",
     factRole: "Mein Teil",
     factTools: "Tools",
+    factTested: "Getestet mit",
     moreIdea: "Mehr zur Idee",
     openApp: "App öffnen",
     embedFailed: "Die App hat hier nicht geladen. Öffne sie stattdessen in einem neuen Tab.",

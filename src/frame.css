@@ -1,0 +1,373 @@
+/*
+ * "Clean editorial frame, handmade content."
+ * The frame (titles, labels, lists) is one calm grotesk. Handwriting stays only for small accents:
+ * the hero panel captions, the How I work notepad, labels on pictures and quote kickers.
+ * Loaded after editorial.css, before calm.css.
+ */
+
+/* ---------- section titles: no wavy underline, plain subtitle ---------- */
+
+.section .caption-title {
+    padding-bottom: 0;
+}
+
+.section .caption-title::after {
+    content: none;
+    display: none;
+}
+
+.section .caption-title + .work-sub {
+    color: var(--muted);
+    font: 400 clamp(17px, 1.4vw, 19px) / 1.45 var(--sans);
+    margin: 4px 0 32px;
+}
+
+/* ---------- labels in the text font, not handwriting ---------- */
+
+.status {
+    border: 1.5px solid currentColor;
+    display: inline-block;
+    font: 600 13px / 1 var(--sans);
+    padding: 5px 8px;
+    width: fit-content;
+}
+
+.compare-label {
+    color: var(--muted);
+    font: 500 14px / 1.3 var(--sans);
+}
+
+.skills-compact dt {
+    font: 700 15px / 1.35 var(--sans);
+}
+
+.explore-hint {
+    font: 400 15px / 1.4 var(--sans);
+}
+
+/* ---------- hero: the intro reads like text, the panels sit in one calm row ---------- */
+
+.hero .hero-title.bubble {
+    font: 500 clamp(18px, 1.7vw, 22px) / 1.45 var(--sans);
+    letter-spacing: 0;
+    max-width: 44rem;
+    padding: 20px 28px 22px;
+}
+
+.hero .comic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    height: auto;
+}
+
+.hero .panel {
+    aspect-ratio: 4 / 3;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.hero .panel:hover {
+    translate: none;
+}
+
+/* ---------- index: a paper card when a work has no thumbnail yet ---------- */
+
+.work-thumb-card {
+    align-content: space-between;
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: grid;
+    padding: 10px 12px;
+    width: 100%;
+}
+
+.work-thumb-card b {
+    font: 800 28px / 1 var(--display);
+}
+
+.work-thumb-card span {
+    color: var(--muted);
+    font: 500 12px / 1.3 var(--sans);
+}
+
+.work-thumb-card em {
+    color: var(--accent);
+    font: 600 11px / 1.3 var(--sans);
+    font-style: normal;
+}
+
+/* ---------- project page: the question under the title ---------- */
+
+.ed-question {
+    color: var(--text);
+    font: 500 clamp(19px, 1.8vw, 24px) / 1.35 var(--sans);
+    margin: 14px 0 0;
+    max-width: 38rem;
+    text-wrap: balance;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 760px) {
+    .hero .comic {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero .panel-1 {
+        grid-column: 1 / -1;
+    }
+
+    .hero .panel-1,
+    .hero .panel-2,
+    .hero .panel-3 {
+        rotate: none;
+    }
+}
+
+/* ---------- titles that still had the old single-weight font's 400 ---------- */
+
+.section h2,
+.contact h2,
+.project-section > h2 {
+    font-weight: 800;
+}
+
+/* fact rows stay compact, even when the paragraph next to them is long */
+.ed-facts {
+    align-content: start;
+}
+
+.project-title.project-title,
+.points-title,
+.explore-panel h3,
+.project-nav strong,
+.glance h2 {
+    font-weight: 800;
+}
+
+.pull-quote blockquote p {
+    font-weight: 700;
+}
+
+/* the subtitle sits right under its title */
+.section .caption-title:has(+ .work-sub) {
+    margin-bottom: 0;
+}
+
+/* ---------- accent: rust, only for the main buttons ----------
+ * ("See what I've made", "Open the app", "Write me"). Links and the nav are ink with an underline.
+ * Light: #b8361a on paper 5.0:1, paper text on it 5.5:1. Dark: #ee8467 on dark 6.7:1, ink on it 6.6:1.
+ * Want a different accent? Change these 8 values: dark green #2f5d3a / #7fbf8e, or pink. */
+html {
+    --accent-link: #b8361a;
+    --accent-fill: #b8361a;
+    --accent-hover: #9a2c14;
+    --accent-on: #faf8f2;
+    --tint: rgb(30 28 26 / 0.08); /* neutral wash, replaces the soft pink */
+}
+
+/* dark mode and the "Say hi" band (dark in both modes) */
+html.dark,
+html:is(.dark, :not(.dark)) .band-ink {
+    --accent-link: #ee8467;
+    --accent-fill: #ee8467;
+    --accent-hover: #f4a087;
+    --accent-on: #1e1c1a;
+    --tint: rgb(241 237 228 / 0.1);
+}
+
+/* light paper pieces in dark mode keep the light values (calm turns them dark, so skip it) */
+html.dark:not(.calm) :is(.bubble, .panel, .notepad, .glance, .explore-panel, [aria-labelledby='sec-idea'] .pull-quote) {
+    --accent-link: #b8361a;
+    --accent-fill: #b8361a;
+    --accent-hover: #9a2c14;
+    --accent-on: #faf8f2;
+    --tint: rgb(30 28 26 / 0.08);
+}
+
+/* the old colour names are all neutral now; only .btn-primary below uses the accent */
+html:is(.dark, :not(.dark)),
+html:is(.dark, :not(.dark)) :is(.band-olive, .band-ink, .pull-quote, .bubble, .panel, .notepad, .glance, .explore-panel) {
+    --pink: var(--text);
+    --pink-text: var(--text);
+    --fill: var(--text);
+    --fill-hover: var(--text);
+    --on-fill: var(--surface);
+    --rust: var(--text);
+    --rust-dark: var(--text);
+    --rust-soft: var(--tint);
+}
+
+html:is(.dark, :not(.dark)),
+html:is(.dark, :not(.dark)) :is(.band-olive, .band-ink, .pull-quote),
+html:not(.calm) :is(.bubble, .panel, .notepad, .glance, .explore-panel) {
+    --accent: var(--text);
+}
+
+.btn.btn-primary {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-on);
+}
+
+.btn.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-on);
+}
+
+/* ---------- everything that was pink but isn't a link/button: neutral ---------- */
+
+::selection {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.accent, /* the beat dot in the hero bubble */
+.kicker::before,
+.status,
+.status::before,
+.project-section h2::before,
+.skills-compact dt,
+.work-thumb-card em {
+    color: var(--text);
+}
+
+.mascot {
+    border-color: var(--text);
+}
+
+html .lang-switch button[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+html.dark .lang-switch button[aria-pressed='true'] {
+    color: #1c1a18;
+}
+
+.skills-compact .learning dt {
+    background: none;
+    padding-inline: 0;
+}
+
+.todo,
+.prose .todo {
+    border-left-color: var(--border);
+}
+
+/* lightbox sits on a dark overlay: plain light button */
+.lightbox-controls button:hover {
+    background: var(--beige);
+    border-color: var(--beige);
+    color: var(--ink);
+}
+
+.ccd-drawn .ccd-btn:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+}
+
+.pull-quote.pull-quote {
+    border-left-color: var(--text);
+}
+
+.annotated-label b {
+    background: var(--text);
+    color: var(--surface);
+}
+
+.spot:hover,
+.spot[aria-pressed='true'] {
+    background: var(--tint);
+    border-color: var(--text);
+}
+
+.spot-dot,
+.tone-rust.badge {
+    background: var(--text);
+    color: var(--surface);
+}
+
+.pill {
+    background: var(--text);
+    color: var(--surface);
+}
+
+/* ---------- calm mode hint under the switch ---------- */
+/* anchored to the whole tools row, so it never runs off a phone screen */
+.topbar-tools {
+    position: relative;
+}
+
+.calm-hint {
+    background: var(--surface);
+    border: 1px solid var(--text);
+    color: var(--text);
+    font: 400 14px / 1.45 var(--sans);
+    padding: 12px 14px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: min(300px, calc(100vw - 32px));
+    z-index: 50;
+}
+
+.calm-hint[hidden] {
+    display: none;
+}
+
+/* invisible bridge, so the mouse can move from the button into the hint */
+.calm-hint::before {
+    content: '';
+    height: 10px;
+    inset: -10px 0 auto;
+    position: absolute;
+}
+
+.calm-hint p {
+    margin: 0 0 8px;
+}
+
+.calm-hint a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- project opener: lead image right under the title ---------- */
+.ed-opener-lead {
+    margin-top: 28px;
+}
+
+.ed-opener-lead .ed-images {
+    margin-top: 0;
+}
+
+/* not taller than the screen, so title + image fit at 1280x900 */
+.ed-opener-lead .media-image img {
+    max-height: min(56vh, 540px);
+}
+
+/* dev only: where the lead image goes */
+.ed-lead-todo {
+    align-items: center;
+    aspect-ratio: 16 / 7;
+    border: 2px dashed var(--border);
+    color: var(--muted);
+    display: flex;
+    font: 500 14px / 1.4 var(--sans);
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+}
+
+/* pictures come first in a section now, so give the text below them some air */
+.ed-images + .ed-text {
+    margin-top: 40px;
+}

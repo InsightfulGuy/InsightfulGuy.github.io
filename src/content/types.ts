@@ -133,9 +133,9 @@ export type TestRound = {
     media?: Media[]
 }
 
-/** Order on the page: text, quote, points, explorer, media. */
+/** Order on the page: media (3+ images become a process strip), text, quote, points, explorer. */
 export type Section = {
-    /** Paragraphs. Wrap words in ==double equals== to highlight them. */
+    /** Paragraphs. Keep them short: the pictures above carry the section. (==words== is ignored, no highlighting.) */
     text?: Localized[]
     quote?: Quote
     points?: Points
@@ -177,11 +177,11 @@ export type Project = {
     timeSpan?: Localized
     /** Fact box: what it's for, in a few words. */
     purpose?: Localized
-    /** Fact box: where or for what, e.g. "Free time", "School project at TBZ". */
+    /** Fact box "Location": where or for what, e.g. "Free time", "School project at TBZ". */
     context?: Localized
     /** Fact box: "Solo" or "Team of 3", ... */
     team?: Localized
-    /** Big picture or video right after the opener. Without one, the thumbnail is used. */
+    /** Lead picture or video, right under the title so it's on the first screen. Without one, the thumbnail is used. */
     hero?: Media
     status?: Status
     tags?: Localized[]
@@ -196,6 +196,8 @@ export type Project = {
     /** Who you talked to or observed, and what you learned. Keep quotes anonymous. */
     research?: Section
     process?: Section
+    /** Something people can try: clickable mock-up, first build, paper prototype. */
+    prototype?: Section
     outcome?: Section
     /** What people did, what surprised you, what you changed. */
     testing?: Section

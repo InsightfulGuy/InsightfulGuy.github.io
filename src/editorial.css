@@ -2,7 +2,7 @@
  * Editorial portfolio: read page by page, like a printed booklet.
  * Loaded after scrapbook.css and before calm.css.
  *
- * Type (fonts A): Dela Gothic One for titles, Schibsted Grotesk for text,
+ * Type: Schibsted Grotesk for titles (800) and text,
  * Covered By Your Grace only for small handwritten accents.
  * Palette 1 "Warm paper": light paper, near-black ink, pink as the one accent.
  * Dark version: html.dark (see dark.ts).
@@ -17,7 +17,7 @@
     --font-body: var(--sans);
     --font-hand: var(--hand);
 
-    --size-bignum: clamp(88px, 16vw, 220px);
+    --size-bignum: clamp(44px, 8vw, 110px); /* half of what it was, so the lead image fits on the first screen */
     --size-title: clamp(40px, 7.2vw, 96px);
     --size-section: clamp(26px, 3.4vw, 40px);
     --size-lead: clamp(19px, 1.6vw, 22px);
@@ -179,7 +179,7 @@ html.dark .band-olive {
 
 .ed-bignum {
     color: var(--text);
-    font: 400 var(--size-bignum) / 0.82 var(--font-title);
+    font: 800 var(--size-bignum) / 0.82 var(--font-title);
     letter-spacing: -0.04em;
     margin: 0;
 }
@@ -199,7 +199,7 @@ html.dark .band-olive {
 
 .ed-title {
     color: var(--heading);
-    font: 400 var(--size-title) / 0.98 var(--font-title);
+    font: 800 var(--size-title) / 0.98 var(--font-title);
     letter-spacing: -0.03em;
     margin: 0;
     overflow-wrap: break-word;
@@ -283,38 +283,17 @@ html.dark .band-olive {
     font-variant-numeric: tabular-nums;
 }
 
-/* the old idea text, folded under the opener */
-.ed-more {
-    border-bottom: 1px solid var(--text);
+/* the idea, open under the fact box */
+.ed-idea {
     border-top: 1px solid var(--text);
     margin-top: 56px;
+    padding-top: 24px;
 }
 
-.ed-more > summary {
-    cursor: pointer;
-    font: 400 20px / 1.2 var(--font-title);
-    list-style: none;
-    padding: 18px 0;
-}
-
-.ed-more > summary::-webkit-details-marker {
-    display: none;
-}
-
-.ed-more > summary::before {
-    content: '+';
-    display: inline-block;
-    font-family: var(--font-body);
-    font-weight: 700;
-    width: 1.4em;
-}
-
-.ed-more[open] > summary::before {
-    content: '–';
-}
-
-.ed-more > :not(summary) {
-    margin-bottom: 32px;
+.ed-idea-title {
+    color: var(--heading);
+    font: 800 clamp(20px, 2vw, 26px) / 1.2 var(--font-title);
+    margin: 0 0 20px;
 }
 
 /* ---------- section pages ---------- */
@@ -324,7 +303,7 @@ html.dark .band-olive {
     border-top: var(--rule) solid var(--text);
     color: var(--heading);
     display: flex;
-    font: 400 var(--size-section) / 1.05 var(--font-title);
+    font: 800 var(--size-section) / 1.05 var(--font-title);
     gap: 0.6em;
     letter-spacing: -0.02em;
     margin: 0 0 40px;
@@ -394,14 +373,14 @@ html.dark .band-olive {
 }
 
 /* a square picture (like an app icon) stays a sensible size */
-.ed-page-hero .media-image img {
+.ed-opener-lead .media-image img {
     margin-inline: auto;
     max-height: 78vh;
     object-fit: contain;
     width: auto;
 }
 
-.ed-page-hero .media-image .zoom {
+.ed-opener-lead .media-image .zoom {
     display: flex;
     justify-content: center;
     width: 100%;
@@ -449,7 +428,7 @@ html.dark .band-olive {
 }
 
 .embed-name {
-    font: 400 clamp(28px, 5vw, 56px) / 1 var(--font-title);
+    font: 800 clamp(28px, 5vw, 56px) / 1 var(--font-title);
     margin: 0;
     position: relative;
 }
@@ -544,7 +523,7 @@ html.dark .band-olive {
 }
 
 .ed-round-num {
-    font: 400 48px / 0.9 var(--font-title);
+    font: 800 48px / 0.9 var(--font-title);
     grid-row: 1 / span 3;
     margin: 0;
 }
@@ -658,7 +637,7 @@ html.dark .band-olive {
 }
 
 .ed-footer strong {
-    font: 400 clamp(20px, 2.2vw, 28px) / 1.1 var(--font-title);
+    font: 800 clamp(20px, 2.2vw, 28px) / 1.1 var(--font-title);
 }
 
 .ed-footer a:hover strong,
@@ -682,7 +661,7 @@ html.dark .band-olive {
 
 .ed-cover-name {
     color: var(--heading);
-    font: 400 clamp(52px, 11vw, 150px) / 0.9 var(--font-title);
+    font: 800 clamp(52px, 11vw, 150px) / 0.9 var(--font-title);
     letter-spacing: -0.04em;
     margin: 0;
 }
@@ -702,7 +681,7 @@ html:not(.dark) .work-list > li {
 
 .work-num {
     color: var(--text);
-    font: 400 34px / 1 var(--font-title);
+    font: 800 34px / 1 var(--font-title);
     letter-spacing: -0.03em;
 }
 

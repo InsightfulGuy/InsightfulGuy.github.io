@@ -79,15 +79,17 @@ export function groupMedia(items: Media[] = []) {
 function FactBox({ project }: { project: Project }) {
     const { t, tx } = useLang()
     const tools = project.tools?.filter(isVisible).join(", ")
+    // the question has its own line under the title, so it's not repeated here
     const rows = [
-        ["factQuestion", project.question],
+        // TODO defaults only show in dev, so you see what's missing
         ["factPurpose", project.purpose ?? "TODO: what is it for, in a few words?"],
-        ["factDuration", project.timeSpan],
-        ["factDate", project.year],
-        ["factContext", project.context ?? "TODO: context, e.g. free time, school, work"],
+        ["factDuration", project.timeSpan ?? "TODO: how long, e.g. January to March 2026"],
+        ["factDate", project.year ?? "TODO: year"],
+        ["factContext", project.context ?? "TODO: where, e.g. free time, school (TBZ), work"],
         ["factTeam", project.team ?? "TODO: solo or team?"],
-        ["factRole", project.role],
-        ["factTools", tools],
+        ["factRole", project.role ?? "TODO: what did you do?"],
+        ["factTools", tools || "TODO: tools"],
+        ["factTested", project.testedWith ?? "TODO: who tested it? e.g. P1, P2, 3 classmates"],
     ] as const
     const visible = rows.flatMap(([key, value]) => {
         const text = value ? tx(value) : ""
@@ -108,19 +110,23 @@ function FactBox({ project }: { project: Project }) {
     )
 }
 
-/** Big number, thick rule, big title. Then facts on the left, one paragraph on the right. */
+/** Number, thick rule, big title, the question, the lead image. Then facts on the left, one paragraph on the right. */
 export function ProjectOpener({
     project,
     num,
     meta,
+    lead,
     children,
 }: {
     project: Project
     num: string
     meta?: ReactNode
+    /** The lead image, between the title and the fact box, so it's on the first screen. */
+    lead?: ReactNode
     children?: ReactNode
 }) {
     const { tx } = useLang()
+    const question = project.question ? tx(project.question) : "TODO: the one-line question this project asks"
     return (
         <header className="ed-opener" data-rh={tx(project.title)}>
             <p className="ed-bignum" aria-hidden="true">
@@ -129,7 +135,9 @@ export function ProjectOpener({
             <hr className="ed-rule" />
             <p className="ed-type">{tx(project.type)}</p>
             <h1 className="ed-title">{tx(project.title)}</h1>
+            {isVisible(question) && <p className={`ed-question${isTodo(question) ? " todo" : ""}`}>{question}</p>}
             {meta}
+            {lead && <div className="ed-opener-lead">{lead}</div>}
             <div className="ed-opener-cols">
                 <FactBox project={project} />
                 <div className="ed-opener-text">

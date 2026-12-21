@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import Home from "./Home"
 import About from "./About"
 import ProjectPage from "./ProjectPage"
@@ -26,15 +26,58 @@ function LangSwitch() {
     )
 }
 
-/** Plain look with less going on. Same content, same order. */
+/** Plain look with less going on. Same content, same order.
+ *  A short hint says what it does: on hover, keyboard focus, and after a tap (phones don't hover). */
 function CalmSwitch() {
     const { t } = useLang()
     const { calm, toggle } = useCalm()
+    const [open, setOpen] = useState(false)
+    const wrap = useRef<HTMLDivElement>(null)
+
+    // tap or click anywhere else closes it
+    useEffect(() => {
+        if (!open) return
+        const close = (e: PointerEvent) => {
+            if (!wrap.current?.contains(e.target as Node)) setOpen(false)
+        }
+        document.addEventListener("pointerdown", close)
+        return () => document.removeEventListener("pointerdown", close)
+    }, [open])
+
     return (
-        <button type="button" className="calm-switch" aria-pressed={calm} onClick={toggle}>
-            <span className="calm-box" aria-hidden="true" />
-            {t("calmMode")}
-        </button>
+        <div
+            ref={wrap}
+            className="calm-wrap"
+            onMouseEnter={() => setOpen(true)}
+            onMouseLeave={() => setOpen(false)}
+            onFocus={() => setOpen(true)}
+            onBlur={(e) => {
+                if (!wrap.current?.contains(e.relatedTarget as Node)) setOpen(false)
+            }}
+            onKeyDown={(e) => {
+                if (e.key === "Escape") setOpen(false)
+            }}
+        >
+            <button
+                type="button"
+                className="calm-switch"
+                aria-pressed={calm}
+                aria-describedby="calm-hint-text"
+                onClick={() => {
+                    toggle()
+                    setOpen(true)
+                }}
+            >
+                <span className="calm-box" aria-hidden="true" />
+                {t("calmMode")}
+            </button>
+            <div className="calm-hint" hidden={!open}>
+                <p id="calm-hint-text">{t("calmHint")}</p>
+                <a href="#/work/different-minds" onClick={() => setOpen(false)}>
+                    {t("calmWhy")}
+                </a>
+            </div>
+        </div>
     )
 }
 

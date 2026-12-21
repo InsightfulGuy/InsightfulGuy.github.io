@@ -9,8 +9,6 @@ import HowIWork from "./HowIWork"
 import Signals from "./Signals"
 import Contact from "./Contact"
 import { isVisible } from "./content/todo"
-import Scribble, { HandNumber } from "./Scribble"
-import { HAND } from "./hand"
 import "./visuals.css"
 
 /** The table of contents: every work is one row with the same layout. */
@@ -36,8 +34,12 @@ function WorkList() {
                                     decoding="async"
                                 />
                             ) : (
-                                // TODO add thumbnail: a placeholder until there is a picture
-                                <HandNumber n={i + 1} />
+                                // no picture yet: a paper card with number and type, never an empty box
+                                <span className="work-thumb-card">
+                                    <b>{String(i + 1).padStart(2, "0")}</b>
+                                    <span>{tx(p.type)}</span>
+                                    {import.meta.env.DEV && <em>TODO: add thumbnail</em>}
+                                </span>
                             )}
                         </div>
                         <div className="work-info">
@@ -100,7 +102,6 @@ export default function Home({ anchor }: { anchor?: string }) {
                     </div>
                     <div className="teaser-art">
                         <img className="about-book" src="/scrap/sketchbook.webp" alt="" width={949} height={697} loading="lazy" decoding="async" />
-                        <Scribble src={HAND.notes.src} size={HAND.notes.size} width={64} top="-8%" right="-2%" rotate={10} />
                     </div>
                 </div>
             </section>

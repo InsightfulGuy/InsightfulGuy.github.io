@@ -22,7 +22,7 @@ export function readingMinutes(project: Project, tx: (text: Localized) => string
         project.question,
         project.summary,
         ...(project.gallery?.map((image) => image.caption) ?? []),
-        ...[project.idea, project.research, project.process, project.outcome, project.testing, project.reflection].flatMap(fromSection),
+        ...[project.idea, project.research, project.process, project.prototype, project.outcome, project.testing, project.reflection].flatMap(fromSection),
     ]
     const words = texts
         .map((text) => (text ? tx(text) : ""))

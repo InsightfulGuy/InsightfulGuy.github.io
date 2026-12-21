@@ -1,6 +1,4 @@
 import { useLang } from "./i18n"
-import Scribble from "./Scribble"
-import { HAND } from "./hand"
 import { isTodo, isVisible } from "./content/todo"
 
 const STEPS = [1, 2, 3, 4, 5] as const
@@ -24,8 +22,6 @@ export default function HowIWork() {
             </div>
             <div className="how-art" aria-hidden="true">
                 <img src="/scrap/collage.webp" alt="" width={628} height={726} loading="lazy" decoding="async" />
-                <Scribble src={HAND.spark.src} size={HAND.spark.size} width={54} top="-7%" right="4%" rotate={-8} />
-                <Scribble src={HAND.strokes.src} size={HAND.strokes.size} width={110} bottom="2%" right="-6%" rotate={-12} />
             </div>
         </section>
     )

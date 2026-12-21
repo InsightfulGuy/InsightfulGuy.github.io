@@ -1,0 +1,128 @@
+/*
+ * Print / "Save as PDF" from the browser: a clean snapshot.
+ * Light paper colours, no navigation or switches, one project per page,
+ * fact box and captions kept, playable apps replaced by their screenshot plus the link.
+ * main.tsx opens folded text and loads all pictures right before printing.
+ */
+
+@media print {
+    @page {
+        margin: 16mm 14mm;
+    }
+
+    html,
+    html.dark,
+    html.calm,
+    .band,
+    .band-olive,
+    .band-ink {
+        --bg: #fff;
+        --page: #fff;
+        --surface: #fff;
+        --text: #111;
+        --heading: #111;
+        --muted: #444;
+        --border: #999;
+        --ink-line: #111;
+        --accent: #111;
+        color-scheme: light;
+    }
+
+    body,
+    .topbar,
+    .band {
+        background: #fff !important;
+        border-image: none !important;
+        color: #111 !important;
+    }
+
+    /* nothing to click on paper */
+    .topbar,
+    .skip-link,
+    .ed-running,
+    .back-link,
+    .ed-jump,
+    .section-jump,
+    .ed-footer,
+    .actions .btn-primary[href='#work'],
+    .scribble,
+    .footer,
+    .lightbox {
+        display: none !important;
+    }
+
+    * {
+        animation: none !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
+
+    /* every project starts on a new page; pictures and fact rows don't get split */
+    .ed-project {
+        break-before: page;
+    }
+
+    .ed-page {
+        margin-top: 12mm;
+    }
+
+    .ed-section-title,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    figure,
+    .media,
+    .ed-facts > div,
+    .ed-round,
+    .work-row,
+    .compare {
+        break-inside: avoid;
+    }
+
+    img,
+    video {
+        max-height: 150mm;
+        object-fit: contain;
+    }
+
+    /* playable app: the screenshot stays, the frame goes, the link is written out */
+    .embed .frame {
+        display: none !important;
+    }
+
+    .embed {
+        aspect-ratio: auto !important;
+        border: 1px solid #999;
+    }
+
+    .embed-fallback {
+        position: static;
+    }
+
+    .embed-fallback img {
+        height: auto;
+        position: static;
+    }
+
+    .embed-note {
+        display: none;
+    }
+
+    a.embed-open::after,
+    .ed-opener .actions a::after {
+        content: ' ' attr(href);
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    a.btn {
+        border: 0;
+        padding: 0;
+    }
+
+    iframe {
+        display: none !important;
+    }
+}

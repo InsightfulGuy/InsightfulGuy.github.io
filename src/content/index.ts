@@ -8,7 +8,8 @@ import differentMinds from "./projects/different-minds"
 import mapvent from "./projects/mapvent"
 
 // The order on the site: strongest Interaction Design work first. The numbers follow this list.
-const allProjects: Project[] = [deskCompanion, mapvent, differentMinds, mergersmisfits, album, mediaLibrary, drawings]
+// Different Minds moves up again once both test rounds are done.
+const allProjects: Project[] = [deskCompanion, mapvent, mergersmisfits, album, mediaLibrary, differentMinds, drawings]
 
 /** Drafts are only shown while running `npm run dev`. */
 export const projects = allProjects.filter((p) => import.meta.env.DEV || !p.draft)
@@ -26,6 +27,30 @@ if (import.meta.env.DEV) {
         if (ids.has(p.id)) console.warn(`[portfolio] Duplicate project id "${p.id}".`)
         ids.add(p.id)
     }
+
+    // long texts are only flagged, never cut: reviewers scan, so aim for ~120 words per section
+    const en = (v: unknown) => (typeof v === "string" ? v : ((v as { en?: string } | undefined)?.en ?? ""))
+    const words = (s: string) => s.split(/\s+/).filter(Boolean).length
+    for (const p of allProjects) {
+        for (const key of ["idea", "research", "process", "prototype", "outcome", "testing", "reflection"] as const) {
+            const texts = (p[key]?.text ?? []).map(en).filter((t) => !t.trimStart().startsWith("TODO"))
+            const n = words(texts.join(" "))
+            if (n > 120) console.warn(`[portfolio] ${p.id} / ${key}: ${n} words (aim for ~120)`)
+        }
+    }
+
+    // ==words== no longer highlights anything (shown as plain text), so list where it's still used
+    const marked: string[] = []
+    const walk = (v: unknown, path: string) => {
+        if (typeof v === "string") {
+            const hits = v.match(/==[^=]+==/g)
+            if (hits) marked.push(`${path}: ${hits.join(", ")}`)
+        } else if (v && typeof v === "object") {
+            for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`)
+        }
+    }
+    for (const p of allProjects) walk(p, p.id)
+    if (marked.length) console.warn(`[portfolio] ==highlight== markers left (they show as plain text now):\n${marked.join("\n")}`)
 }
 
 export type { Project } from "./types"

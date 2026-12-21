@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react"
 import { useLang } from "./i18n"
 import ComicPanels from "./ComicPanels"
-import Scribble from "./Scribble"
-import { HAND } from "./hand"
 
 export const ArrowIcon = () => (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="icon">
@@ -76,16 +74,6 @@ export default function Hero() {
                             .
                         </span>
                     </p>
-                    <Scribble
-                        src={HAND.star.src}
-                        size={HAND.star.size}
-                        width={46}
-                        top="-6px"
-                        left="calc(100% + 6px)"
-                        rotate={12}
-                        hideOnMobile
-                        eager
-                    />
                 </div>
                 {/* pictures instead of a paragraph; captions are heroPanel1..3 in i18n.tsx */}
                 <ComicPanels />
@@ -96,7 +84,6 @@ export default function Hero() {
                     <a className="btn btn-primary" href="#work">
                         {t("viewWork")} <ArrowIcon />
                     </a>
-                    <Scribble src={HAND.arrow2.src} size={HAND.arrow2.size} width={54} top="18px" left="calc(100% + 16px)" rotate={14} hideOnMobile />
                 </div>
             </div>
         </section>

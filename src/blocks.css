@@ -3,13 +3,6 @@
  * image (explorer) and the "jump to section" row. Colours from index.css tokens.
  */
 
-/* ==highlight== in text: a highlighter stroke behind the words, text stays ink */
-mark {
-    background: linear-gradient(transparent 52%, var(--rust-soft) 52%, var(--rust-soft) 92%, transparent 92%);
-    color: inherit;
-    padding: 0 2px;
-}
-
 /* ---------- jump to section ---------- */
 
 .section-jump {
@@ -76,7 +69,7 @@ mark {
 .pull-quote blockquote p {
     font-family: var(--display);
     font-size: clamp(24px, 3.4vw, 32px);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
 }
 
@@ -94,11 +87,6 @@ mark {
     max-width: 38rem;
 }
 
-.pull-quote mark {
-    background: none;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-}
 
 /* ---------- numbered cards ---------- */
 
@@ -110,7 +98,7 @@ mark {
     color: var(--heading);
     font-family: var(--display);
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 14px;
 }
 
@@ -137,13 +125,14 @@ mark {
     color: transparent;
     font-family: var(--display);
     font-size: 34px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
     -webkit-text-stroke: 1.2px var(--rust);
 }
 
 .point strong {
     font-family: var(--display);
+    font-weight: 800;
     font-size: 18px;
     line-height: 1.25;
 }
@@ -285,7 +274,7 @@ mark {
 .explore-panel h3 {
     font-family: var(--display);
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     margin: 8px 0 4px;
 }
