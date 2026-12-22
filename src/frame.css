@@ -289,34 +289,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
     width: 30px;
 }
 
-/* three clean pictures in a row, caption underneath */
-.hero-shots {
-    display: grid;
-    gap: 24px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 40px;
-}
-
-.hero-shot {
-    margin: 0;
-}
-
-.hero-shot img,
-.hero-shot-empty {
-    aspect-ratio: 4 / 3;
-    background: var(--surface);
-    display: block;
-    height: auto;
-    object-fit: cover;
-    width: 100%;
-}
-
-.hero-shot figcaption {
-    color: var(--muted);
-    font: 400 15px / 1.4 var(--sans);
-    margin-top: 10px;
-}
-
 .hero-actions {
     align-items: center;
     display: flex;
@@ -324,10 +296,166 @@ html.dark .lang-switch button[aria-pressed='true'] {
     margin-top: 40px;
 }
 
-/* the arrow points down-left at the button */
-.mark-to-button {
-    margin-top: -48px;
-    width: 64px;
+
+/* ---------- homepage: cover ----------
+ * Text on the left, a big picture on the right. The topic buttons switch the picture.
+ * Pink appears only as the block behind the picture and the spark. */
+
+.hero.cover {
+    align-items: end;
+    display: grid;
+    gap: 40px clamp(32px, 5vw, 72px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding-top: clamp(40px, 6vw, 88px);
+}
+
+.cover .ed-cover-name {
+    font-size: clamp(52px, 8.4vw, 116px);
+}
+
+.cover .ed-rule {
+    margin: 22px 0 28px;
+}
+
+.cover .hero-intro {
+    margin-top: 0;
+}
+
+.cover-kicker {
+    align-items: center;
+    color: var(--muted);
+    display: flex;
+    font: 500 14px / 1 var(--sans);
+    gap: 10px;
+    letter-spacing: 0.06em;
+    margin: 0 0 18px;
+    text-transform: uppercase;
+}
+
+.cover-kicker::before {
+    background: var(--mark-colour);
+    border-radius: 50%;
+    content: '';
+    height: 10px;
+    width: 10px;
+}
+
+.cover-topics {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+    position: relative;
+    width: fit-content;
+}
+
+.cover-topics-label {
+    color: var(--muted);
+    font: 500 15px / 1 var(--sans);
+    margin-right: 6px;
+}
+
+.cover-topics button {
+    background: none;
+    border: 1.5px solid var(--text);
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    font: 500 18px / 1 var(--sans);
+    min-height: 44px;
+    padding: 0 18px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cover-topics button:hover {
+    background: var(--tint);
+}
+
+.cover-topics button[aria-pressed='true'] {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.cover-topics .mark-intro {
+    left: calc(100% + 10px);
+    top: -14px;
+}
+
+.cover .hero-actions {
+    margin-top: 36px;
+}
+
+.cover-pic {
+    margin: 0;
+}
+
+/* pink block offset behind the picture, like a print slightly off register */
+.cover-pic-frame {
+    aspect-ratio: 4 / 5;
+    isolation: isolate;
+    position: relative;
+}
+
+.cover-pic-frame::before {
+    background: var(--mark-colour);
+    content: '';
+    inset: 0;
+    position: absolute;
+    translate: 14px 14px;
+    z-index: -1;
+}
+
+.cover-pic-frame img {
+    background: var(--surface);
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0.35s ease;
+    width: 100%;
+}
+
+.cover-pic-frame img.is-on {
+    opacity: 1;
+}
+
+.cover-pic-count {
+    background: var(--bg);
+    bottom: 0;
+    color: var(--text);
+    font: 500 13px / 1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    left: 0;
+    padding: 8px 10px;
+    position: absolute;
+}
+
+.cover-pic figcaption {
+    align-items: baseline;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    font: 400 15px / 1.4 var(--sans);
+    gap: 4px 16px;
+    justify-content: space-between;
+    margin-top: 26px;
+}
+
+.cover-pic figcaption a {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cover-pic figcaption a:hover {
+    color: var(--link-hover);
+}
+
+/* calm mode: no fade, no offset block */
+.calm .cover-pic-frame::before {
+    display: none;
 }
 
 /* ---------- homepage: table of contents ---------- */
@@ -738,21 +866,48 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 /* ---------- phones ---------- */
 
+@media (max-width: 900px) {
+    /* cover: one column, the picture sits between the buttons and the main button */
+    .hero.cover {
+        gap: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cover-text {
+        display: contents;
+    }
+
+    .cover-pic {
+        margin-top: 28px;
+        max-width: 520px;
+        order: 1;
+    }
+
+    .cover .hero-actions {
+        margin-top: 36px;
+        order: 2;
+    }
+
+    .cover-pic-frame {
+        aspect-ratio: 4 / 3;
+    }
+}
+
 @media (max-width: 760px) {
+    .cover-topics button {
+        font-size: 16px;
+        padding: 0 14px;
+    }
+
+    .cover-pic-frame::before {
+        translate: 8px 8px;
+    }
+
     /* fewer marks on small screens */
     .mark-intro,
     .mark-to-button,
     .mark-next {
         display: none;
-    }
-
-    .hero-shots {
-        gap: 16px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero-shot:first-child {
-        grid-column: 1 / -1;
     }
 
     /* phones: a plain list */

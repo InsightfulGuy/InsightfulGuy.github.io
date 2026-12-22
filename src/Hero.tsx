@@ -1,5 +1,6 @@
+import { useState } from "react"
 import { useLang } from "./i18n"
-import HeroImages from "./ComicPanels"
+import CoverPicture, { TOPICS, type Topic } from "./ComicPanels"
 import Mark from "./Mark"
 
 export const ArrowIcon = () => (
@@ -8,30 +9,51 @@ export const ArrowIcon = () => (
     </svg>
 )
 
-/** Name, what this is, a short intro, three pictures, one button. */
+/**
+ * The cover: name and intro on the left, a big picture on the right.
+ * The topic buttons switch the picture (hover, focus or tap), so the first thing
+ * on the page is already something you can try.
+ */
 export default function Hero() {
     const { t } = useLang()
+    const [topic, setTopic] = useState<Topic>("music")
 
     return (
-        <section className="hero container" id="top">
-            <div className="ed-cover">
+        <section className="hero cover container" id="top">
+            <div className="cover-text">
+                <p className="cover-kicker">{t("coverKicker")}</p>
                 <h1 className="ed-cover-name">Tristan Evans</h1>
                 <hr className="ed-rule" />
-                <p className="ed-cover-line">{t("coverLine")}</p>
+                <div className="hero-intro">
+                    {/* heroHello has no full stop of its own */}
+                    <p>{t("heroHello")}.</p>
+                </div>
+
+                <div className="cover-topics" role="group" aria-label={t("topicLabel")}>
+                    <span className="cover-topics-label">{t("topicLabel")}</span>
+                    {TOPICS.map((x) => (
+                        <button
+                            key={x.id}
+                            type="button"
+                            aria-pressed={topic === x.id}
+                            onClick={() => setTopic(x.id)}
+                            onFocus={() => setTopic(x.id)}
+                            onPointerEnter={(e) => e.pointerType === "mouse" && setTopic(x.id)}
+                        >
+                            {t(`topic_${x.id}`)}
+                        </button>
+                    ))}
+                    <Mark name="spark" className="mark-intro" />
+                </div>
+
+                <div className="actions hero-actions">
+                    <a className="btn btn-primary" href="#work">
+                        {t("viewWork")} <ArrowIcon />
+                    </a>
+                </div>
             </div>
-            <div className="hero-intro">
-                {/* heroHello has no full stop of its own. heroInterest + heroNote are on the About page now. */}
-                <p>{t("heroHello")}.</p>
-                {/* the one spark on the homepage */}
-                <Mark name="spark" className="mark-intro" />
-            </div>
-            <HeroImages />
-            <div className="actions hero-actions">
-                <a className="btn btn-primary" href="#work">
-                    {t("viewWork")} <ArrowIcon />
-                </a>
-                <Mark name="arrow" className="mark-to-button" />
-            </div>
+
+            <CoverPicture topic={topic} />
         </section>
     )
 }

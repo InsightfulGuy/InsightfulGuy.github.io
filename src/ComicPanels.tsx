@@ -1,51 +1,66 @@
 import { useState } from "react"
 import { useLang } from "./i18n"
+import { workHref } from "./router"
 
-type PanelKey = 1 | 2 | 3
+export type Topic = "music" | "games" | "apps" | "zines"
 
 /*
- * The three hero pictures: at the drums, one of my album sketches, my game.
- * Change the paths here to swap a picture. If a file is missing, its spot stays empty.
+ * The cover picture. The topic buttons on the left switch it: hover, focus or tap.
+ * Default: the photo of me at the drums. Change paths here to swap a picture.
+ * position = which part stays visible when it's cropped (CSS object-position).
  */
-// position = which part of the picture stays visible when it's cropped (CSS object-position)
-const SHOTS: { n: PanelKey; src: string; width: number; height: number; position?: string }[] = [
-    { n: 1, src: "/me/hero.webp", width: 1200, height: 856, position: "75% 35%" },
-    { n: 2, src: "/work/album-artwork/sketch-faces.webp", width: 967, height: 854 },
-    { n: 3, src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png", width: 3000, height: 1688 },
+export const TOPICS: {
+    id: Topic
+    src: string
+    width: number
+    height: number
+    position?: string
+    contain?: boolean
+    project: string
+}[] = [
+    { id: "music", src: "/me/hero.webp", width: 1200, height: 856, position: "72% 40%", project: "album" },
+    { id: "games", src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png", width: 3000, height: 1688, position: "70% 50%", project: "mergers-misfits" },
+    { id: "apps", src: "/work/mapvent/cover.png", width: 512, height: 512, project: "mapvent" },
+    { id: "zines", src: "/work/album-artwork/sketch-faces.webp", width: 967, height: 854, project: "drawings" },
 ]
 
-function Shot({ shot }: { shot: (typeof SHOTS)[number] }) {
+/** Big picture on the right of the cover, with a caption and a link to the matching project. */
+export default function CoverPicture({ topic }: { topic: Topic }) {
     const { t } = useLang()
-    const [missing, setMissing] = useState(false)
+    const [missing, setMissing] = useState<Record<string, boolean>>({})
+    const active = TOPICS.find((x) => x.id === topic) ?? TOPICS[0]
+    const n = TOPICS.indexOf(active) + 1
 
     return (
-        <figure className="hero-shot">
-            {missing ? (
-                <div className="hero-shot-empty" aria-hidden="true" />
-            ) : (
-                <img
-                    src={shot.src}
-                    alt={t(`heroPanel${shot.n}Alt` as const)}
-                    width={shot.width}
-                    height={shot.height}
-                    style={shot.position ? { objectPosition: shot.position } : undefined}
-                    loading="eager"
-                    decoding="async"
-                    onError={() => setMissing(true)}
-                />
-            )}
-            <figcaption>{t(`heroPanel${shot.n}` as const)}</figcaption>
+        <figure className="cover-pic">
+            <div className="cover-pic-frame">
+                {TOPICS.map((x, i) => {
+                    const on = x.id === active.id
+                    return missing[x.id] ? null : (
+                        <img
+                            key={x.id}
+                            className={on ? "is-on" : undefined}
+                            src={x.src}
+                            // only the picture you see is read out
+                            alt={on ? t(`topicAlt_${x.id}`) : ""}
+                            aria-hidden={on ? undefined : true}
+                            width={x.width}
+                            height={x.height}
+                            style={x.position ? { objectPosition: x.position } : undefined}
+                            loading={i === 0 ? "eager" : "lazy"}
+                            decoding="async"
+                            onError={() => setMissing((m) => ({ ...m, [x.id]: true }))}
+                        />
+                    )
+                })}
+                <span className="cover-pic-count" aria-hidden="true">
+                    {String(n).padStart(2, "0")} / {String(TOPICS.length).padStart(2, "0")}
+                </span>
+            </div>
+            <figcaption aria-live="polite">
+                <span>{t(`topicCaption_${active.id}`)}</span>
+                <a href={workHref(active.project)}>{t("topicProject")} →</a>
+            </figcaption>
         </figure>
-    )
-}
-
-/** Three clean pictures in a row, a short caption under each. */
-export default function HeroImages() {
-    return (
-        <div className="hero-shots">
-            {SHOTS.map((s) => (
-                <Shot key={s.n} shot={s} />
-            ))}
-        </div>
     )
 }
