@@ -1,6 +1,6 @@
 /*
- * The frame: one calm grotesk, one neutral background, flat cards, one accent (pink).
- * Pink only for: main buttons, links on hover, the active nav item and my hand-drawn marks.
+ * The frame: one calm grotesk, one neutral background, flat cards, accents from my collage palette (orange, yellow, blue).
+ * Accents only for: main buttons, links on hover, the active nav item, my hand-drawn marks and the cover.
  * Loaded after editorial.css, before calm.css.
  */
 
@@ -45,25 +45,45 @@ main > .hero + .section {
     max-width: var(--measure);
 }
 
-/* ---------- accent: pink ----------
- * Button: ink on pink 4.7:1. Link hover text: #b3205a on paper 5.5:1, #ff7baa on dark 7.2:1.
- * Pink itself (3.1:1 on paper) is only used for marks and lines, never for text. */
+/* ---------- accents: the colours of my collages ----------
+ * Same palette as the Kimberly character sheet:
+ *   orange #ea4b1d  marks, lines, the active nav item (3.3:1 on paper: never for text)
+ *   yellow #f5bd2b  main buttons, tape (ink on yellow 9.6:1)
+ *   blue   #658ab7  paper shapes behind pictures
+ *   red #dc3725, olive #ad9132, peach #f7bb98  for small collage pieces
+ * Link hover text: #a8300f on paper 5.8:1, yellow on dark 10:1. */
 html {
-    --mark-colour: #f04483;
-    --accent-fill: #f04483;
-    --accent-hover: #ff8fb7;
-    --accent-on: #1e1c1a;
-    --link-hover: #b3205a;
+    --c-orange: #ea4b1d;
+    --c-red: #dc3725;
+    --c-yellow: #f5bd2b;
+    --c-blue: #658ab7;
+    --c-olive: #ad9132;
+    --c-peach: #f7bb98;
+    --c-ink: #251c24;
+
+    --mark-colour: var(--c-orange);
+    --accent-fill: var(--c-yellow);
+    --accent-hover: var(--c-ink);
+    --accent-on: var(--c-ink);
+    --accent-on-hover: var(--c-yellow);
+    --link-hover: #a8300f;
     --tint: rgb(30 28 26 / 0.08);
 }
 
 html.dark,
 html:is(.dark, :not(.dark)) .band-ink {
-    --link-hover: #ff7baa;
+    --link-hover: var(--c-yellow);
     --tint: rgb(241 237 228 / 0.1);
 }
 
-/* the old colour names are all neutral now; only the rules below use pink */
+/* on the dark page the button flips to paper on hover, so it never disappears */
+html.dark,
+html:is(.dark, :not(.dark)) .band-ink {
+    --accent-hover: #f1ede4;
+    --accent-on-hover: var(--c-ink);
+}
+
+/* the old colour names are all neutral now; only the rules below use the accents */
 html:is(.dark, :not(.dark)),
 html:is(.dark, :not(.dark)) :is(.band-olive, .band-ink, .pull-quote, .explore-panel) {
     --pink: var(--text);
@@ -92,10 +112,10 @@ html:not(.calm) .explore-panel {
 .btn.btn-primary:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
-    color: var(--accent-on);
+    color: var(--accent-on-hover);
 }
 
-/* links: ink with an underline, pink on hover */
+/* links: ink with an underline, deep orange on hover */
 :is(.rich-link, .ed-text a, .more-link, .social a, .back-link, .topbar nav a, .calm-hint a, .full-res, .ed-footer a strong, .ed-jump button):hover,
 .ed-footer a:hover strong {
     color: var(--link-hover);
@@ -390,7 +410,7 @@ html.dark .lang-switch button[aria-pressed='true'] {
     margin: 0;
 }
 
-/* pink block offset behind the picture, like a print slightly off register */
+/* a blue paper shape offset behind the picture and a strip of yellow tape, like on my collages */
 .cover-pic-frame {
     --lx: 72%;
     --ly: 28%;
@@ -400,12 +420,26 @@ html.dark .lang-switch button[aria-pressed='true'] {
 }
 
 .cover-pic-frame::before {
-    background: var(--mark-colour);
+    background: var(--c-blue);
     content: '';
     inset: 0;
     position: absolute;
-    translate: 14px 14px;
+    rotate: 1.5deg;
+    translate: 16px 14px;
     z-index: -1;
+}
+
+.cover-pic-frame::after {
+    background: var(--c-yellow);
+    content: '';
+    height: 30px;
+    left: -22px;
+    opacity: 0.9;
+    position: absolute;
+    rotate: -32deg;
+    top: 6px;
+    width: 120px;
+    z-index: 3;
 }
 
 .cover-pic-frame img {
@@ -428,7 +462,7 @@ html.dark .lang-switch button[aria-pressed='true'] {
     filter: brightness(1.45) contrast(1.12) saturate(1.2) sepia(0.12);
 }
 
-/* pink stage light (starts near my face, follows the mouse) and a soft vignette */
+/* warm stage light (starts near my face, follows the mouse) and a soft vignette */
 .cover-light,
 .cover-grain {
     inset: 0;
@@ -440,7 +474,7 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 .cover-light {
     background:
-        radial-gradient(circle at var(--lx) var(--ly), rgb(240 68 131 / 0.42), rgb(240 68 131 / 0.12) 28%, transparent 52%),
+        radial-gradient(circle at var(--lx) var(--ly), rgb(247 187 152 / 0.34), rgb(234 75 29 / 0.14) 30%, transparent 54%),
         radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(20 10 14 / 0.45));
     mix-blend-mode: screen;
 }
@@ -491,8 +525,9 @@ html.dark .lang-switch button[aria-pressed='true'] {
     color: var(--link-hover);
 }
 
-/* calm mode: no fade, no offset block, no light or grain */
+/* calm mode: no fade, no paper shape or tape, no light or grain */
 .calm .cover-pic-frame::before,
+.calm .cover-pic-frame::after,
 .calm .cover-light,
 .calm .cover-grain {
     display: none;
@@ -737,6 +772,7 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 .snippet-btn:hover {
     background: var(--accent-hover);
+    color: var(--accent-on-hover);
 }
 
 .snippet-btn svg {

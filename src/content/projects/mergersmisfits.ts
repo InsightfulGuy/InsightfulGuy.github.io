@@ -35,10 +35,10 @@ const mergersmisfits: Project = {
     tags: [{ en: "Game design", de: "Game Design" }, { en: "2D action roguelite", de: "2D-Action-Roguelite" }, { en: "Hand-drawn", de: "Handgezeichnet" }],
     // the new cover replaces cover-art.jpg everywhere
     thumbnail: {
-        src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png",
-        alt: { en: "Mergers & Misfits cover", de: "Cover von Mergers & Misfits" },
-        width: 3000,
-        height: 1688,
+        src: "/work/mergers-misfits/cover-kimberly.webp",
+        alt: { en: "Mergers & Misfits cover with Kimberly", de: "Cover von Mergers & Misfits mit Kimberly" },
+        width: 2400,
+        height: 1350,
     },
     links: [],
     // DRAFT – Tristan to confirm
@@ -116,14 +116,13 @@ const mergersmisfits: Project = {
         media: [
             {
                 type: "image",
-                src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png",
-                // DRAFT – Tristan to confirm (new cover; the old alt and caption described cover-art.jpg)
+                src: "/work/mergers-misfits/cover-kimberly.webp",
                 alt: {
-                    en: "Cover collage: MERGERS & MISFITS in ransom-note letters on grey halftone paper. On the left, the corporate cast in black-and-white halftone with a RESTRUCTURED stamp. On the right, the hero, drawn by hand in coloured pencil, cheers in front of a torn rainbow, with stickers saying “I quit!” and “Team player?” and a name tag “Hello, my name is misfit”.",
-                    de: "Cover-Collage: MERGERS & MISFITS in Erpresserbrief-Buchstaben auf grauem Rasterpapier. Links die Konzern-Figuren in schwarz-weissem Raster mit einem RESTRUCTURED-Stempel. Rechts jubelt der Held, von Hand mit Farbstift gezeichnet, vor einem gerissenen Regenbogen, dazu Sticker mit «I quit!» und «Team player?» und ein Namensschild «Hello, my name is misfit».",
+                    en: "Cover collage: MERGERS & MISFITS in ransom-note letters on grey halftone paper. Below, the corporate cast in black-and-white halftone with a RESTRUCTURED stamp. On the right, Kimberly's head, drawn by hand and coloured, bursts out of a torn rainbow, with yellow stars and purple tape.",
+                    de: "Cover-Collage: MERGERS & MISFITS in Erpresserbrief-Buchstaben auf grauem Rasterpapier. Darunter die Konzern-Figuren in schwarz-weissem Raster mit einem RESTRUCTURED-Stempel. Rechts bricht Kimberlys Kopf, von Hand gezeichnet und ausgemalt, aus einem gerissenen Regenbogen, mit gelben Sternen und violettem Klebeband.",
                 },
-                width: 3000,
-                height: 1688,
+                width: 2400,
+                height: 1350,
                 // Hand-drawn notes on top of this image. top/left/width in % of the image.
                 // notes: [
                 //     { src: "/hand/note-title.webp", width: 22, top: 6, left: 70, rotate: -6 },
@@ -133,8 +132,8 @@ const mergersmisfits: Project = {
                 // was: en "Cover art: hand-drawn, zine-style title over the grey corporate skyline, with the cast as silhouettes."
                 //      de "Cover-Art: handgezeichneter Titel im Zine-Stil über der grauen Konzern-Skyline, davor die Figuren als Silhouetten."
                 caption: {
-                    en: "The cover, a collage made in Photopea: the grey corporate cast on the left, the hand-drawn hero breaking out on the right.",
-                    de: "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht der handgezeichnete Held aus.",
+                    en: "The cover, a collage made in Photopea: the grey corporate cast on the left, my hand-drawn Kimberly breaking out on the right.",
+                    de: "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht meine handgezeichnete Kimberly aus.",
                 },
             },
         ],

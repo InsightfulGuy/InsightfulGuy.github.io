@@ -15,12 +15,12 @@ export const TOPICS: {
     width: number
     height: number
     position?: string
-    /** the photo of me: brightened, with grain and a pink stage light that follows the mouse */
+    /** the photo of me: brightened, with grain and a warm stage light that follows the mouse */
     stage?: boolean
     project: string
 }[] = [
     { id: "music", src: "/me/hero.webp", width: 1200, height: 856, position: "50% 30%", stage: true, project: "album" },
-    { id: "games", src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png", width: 3000, height: 1688, position: "70% 50%", project: "mergers-misfits" },
+    { id: "games", src: "/work/mergers-misfits/cover-kimberly.webp", width: 2400, height: 1350, position: "50% 50%", project: "mergers-misfits" },
     { id: "apps", src: "/work/mapvent/cover.png", width: 512, height: 512, project: "mapvent" },
     { id: "zines", src: "/work/album-artwork/sketch-faces.webp", width: 967, height: 854, project: "drawings" },
 ]
