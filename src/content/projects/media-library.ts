@@ -23,7 +23,11 @@ const mediaLibrary: Project = {
     tools: ["Python", "FastAPI", "SQLite", "librosa", "JavaScript"],
     timeSpan: "TODO: when did you make it?",
     tags: ["Audio"],
-    thread: true,
+    // DRAFT – Tristan to confirm
+    thread: {
+        en: "Finding the tempo a song feels like, not just the one a computer measures.",
+        de: "Das Tempo finden, das ein Song hat, nicht nur das, was ein Computer misst.",
+    },
     links: [
         { label: "GitHub", url: "https://github.com/InsightfulGuy/Media_library" },
         {

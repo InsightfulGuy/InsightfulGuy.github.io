@@ -31,12 +31,11 @@ const album: Project = {
         height: 1000,
     },
     links: [],
-    thread: true,
+    // DRAFT – Tristan to confirm
+    thread: { en: "The cover should look the way the album sounds.", de: "Das Cover soll so aussehen, wie das Album klingt." },
 
     idea: {
         text: [
-            // DRAFT – Tristan to confirm
-            { en: "The cover should look like the album sounds.", de: "Das Cover soll so aussehen, wie das Album klingt." },
             {
                 en: "An album about the worries and struggles of people my age, based on what they told me.",
                 de: "Ein Album über die Sorgen und Probleme von Leuten in meinem Alter, basierend auf dem, was sie mir erzählt haben.",
@@ -220,6 +219,8 @@ const album: Project = {
                 type: "compare",
                 before: {
                     src: "/work/album-artwork/press-play-cover.webp",
+                    // TODO: a short part of MY OWN track (10–20 s, mp3), then uncomment. Adds a play button on the cover.
+                    // snippet: "/work/album/snippet.mp3",
                     alt: {
                         en: "Cover concept: Press Play in brush letters on torn paper, with notes saying too much info and no future, and a play button circled in pink",
                         de: "Cover-Konzept: Press Play in Pinselschrift auf gerissenem Papier, dazu die Zettel «too much info» und «no future?» und ein pink eingekreistes Play-Zeichen",

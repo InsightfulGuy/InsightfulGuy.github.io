@@ -5,7 +5,7 @@ import { useLang, type Localized } from "./i18n"
 import RichText from "./RichText"
 import Signals from "./Signals"
 import { readingMinutes } from "./readingTime"
-import { isVisible } from "./content/todo"
+import { isTodo, isVisible } from "./content/todo"
 import { Explorer, Points, Quote } from "./Blocks"
 import {
     EdPage,
@@ -168,15 +168,12 @@ export default function ProjectPage({ id }: { id: string }) {
             title: t(`section_${key}`),
             render: (hid, n) => (
                 <>
-                    {key === "idea" && wave && <Mark name="wave" className="mark-divider" />}
                     <SectionTitle id={hid} num={n} title={t(`section_${key}`)} />
                     <SectionBody section={section} texts={texts} />
                 </>
             ),
         })
     }
-    // red-thread projects with sound get the hand-drawn wave above the idea
-    const wave = !!project.thread && !project.series
     if (ideaPage) sectionPage("idea")
     sectionPage("research")
     sectionPage("process")
@@ -186,16 +183,17 @@ export default function ProjectPage({ id }: { id: string }) {
             // online, a series only shows up once it has at least one real piece
             if (!import.meta.env.DEV && s.pieces.every((p) => "slot" in p)) return
             const title = tx(s.title)
-            const intro = s.intro ? tx(s.intro) : ""
+            const intro = (Array.isArray(s.intro) ? s.intro : s.intro ? [s.intro] : []).map(tx).filter(isVisible)
+            const credit = s.credit ? tx(s.credit) : ""
             defs.push({
                 key: `series-${i + 1}`,
                 title,
                 render: (hid, n) => (
                     <>
-                        {s.sound && <Mark name="wave" className="mark-divider" />}
                         <SectionTitle id={hid} num={n} title={title} />
-                        {isVisible(intro) && <TextPage texts={[intro]} />}
+                        {intro.length > 0 && <TextPage texts={intro} />}
                         <SeriesGrid pieces={s.pieces} />
+                        {isVisible(credit) && <p className={`ed-credit${isTodo(credit) ? " todo" : ""}`}>{credit}</p>}
                     </>
                 ),
             })
@@ -281,7 +279,6 @@ export default function ProjectPage({ id }: { id: string }) {
 
                 {ideaInline && project.idea && (
                     <div className="ed-idea">
-                        {wave && <Mark name="wave" className="mark-divider" />}
                         <h2 className="ed-idea-title">{t("section_idea")}</h2>
                         <SectionBody section={project.idea} texts={ideaTexts} />
                     </div>

@@ -26,6 +26,17 @@ const apply = (calm: boolean) => document.documentElement.classList.toggle("calm
 // right away, so the page never shows the other look first
 apply(savedChoice() ?? reducedMotion.matches)
 
+/** Just reads calm mode, and updates when it's switched. For components that don't own the switch. */
+export function useIsCalm() {
+    const [calm, setCalm] = useState(isCalm)
+    useEffect(() => {
+        const watch = new MutationObserver(() => setCalm(isCalm()))
+        watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+        return () => watch.disconnect()
+    }, [])
+    return calm
+}
+
 export function useCalm() {
     const [calm, setCalm] = useState(isCalm)
 

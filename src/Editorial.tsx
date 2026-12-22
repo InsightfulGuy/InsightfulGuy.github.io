@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react"
-import type { Media, Project, Section, Series, TestRound } from "./content/types"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import type { GalleryImage, Media, PieceSlot, Project, Section, Series, TestRound } from "./content/types"
 import { useLang, type Localized } from "./i18n"
 import RichText from "./RichText"
 import { MediaItem, SlotBox } from "./Media"
@@ -131,6 +131,7 @@ export function ProjectOpener({
 }) {
     const { tx } = useLang()
     const question = project.question ? tx(project.question) : "TODO: the one-line question this project asks"
+    const thread = project.thread ? tx(project.thread) : ""
     return (
         <header className="ed-opener" data-rh={tx(project.title)}>
             <p className="ed-bignum" aria-hidden="true">
@@ -144,6 +145,13 @@ export function ProjectOpener({
                 <Mark name="star" className="mark-title" />
             </h1>
             {isVisible(question) && <p className={`ed-question${isTodo(question) ? " todo" : ""}`}>{question}</p>}
+            {/* how image, sound and interaction meet here: one quiet line, only if filled */}
+            {isVisible(thread) && (
+                <p className={`ed-thread${isTodo(thread) ? " todo" : ""}`}>
+                    <Mark name="wave" className="mark-thread" />
+                    {thread}
+                </p>
+            )}
             {meta}
             {lead && <div className="ed-opener-lead">{lead}</div>}
             <div className="ed-opener-cols">
@@ -257,18 +265,79 @@ export function Sketchbook({ images }: { images: NonNullable<Project["gallery"]>
 }
 
 /** One series on the Drawings page: 2 columns (1 on phones), a caption under each piece, click to enlarge. */
+/**
+ * "Sounds like" text on a piece. Mouse: shows on hover. Keyboard: on focus, Enter opens the image.
+ * Touch: the first tap shows it, the second opens the image. Calm mode: always shown (CSS).
+ */
+function SoundsLike({ text, children }: { text: string; children: ReactNode }) {
+    const { t } = useLang()
+    const [shown, setShown] = useState(false)
+    const touch = useRef(false)
+    return (
+        <div
+            className={`sounds${shown ? " is-shown" : ""}`}
+            onPointerDown={(e) => (touch.current = e.pointerType !== "mouse")}
+            onKeyDown={() => (touch.current = false)}
+            onClickCapture={(e) => {
+                if (touch.current && !shown && !isCalm()) {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    setShown(true)
+                }
+            }}
+        >
+            {children}
+            <p className={`sounds-like${isTodo(text) ? " todo" : ""}`}>
+                <span className="sr-only">{t("soundsLike")}: </span>
+                {text}
+            </p>
+        </div>
+    )
+}
+
+/** A collage with its own title and text blocks: image on one side, text on the other. */
+function FeaturePiece({ piece }: { piece: GalleryImage }) {
+    const { tx } = useLang()
+    const details = (piece.details ?? []).map((d) => ({ label: tx(d.label), text: tx(d.text) })).filter((d) => isVisible(d.text))
+    return (
+        <li className="ed-piece">
+            <figure>
+                <Zoom image={piece} />
+            </figure>
+            <div className="ed-piece-text">
+                {piece.title && <h3 className="ed-piece-title">{tx(piece.title)}</h3>}
+                <dl>
+                    {details.map((d) => (
+                        <div key={d.label} className={isTodo(d.text) ? "todo" : undefined}>
+                            <dt>{d.label}</dt>
+                            <dd>
+                                <RichText text={d.text} />
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </li>
+    )
+}
+
 export function SeriesGrid({ pieces }: { pieces: Series["pieces"] }) {
     const { tx } = useLang()
     const shown = pieces.filter((p) => !("slot" in p) || import.meta.env.DEV)
     if (!shown.length) return null
+    // pieces with text blocks get the big layout, one per row
+    const big = shown.some((p) => !("slot" in p) && (p.details?.length || p.title))
     return (
-        <ul className="ed-series">
-            {shown.map((p, i) => {
+        <ul className={`ed-series${big ? " ed-series-big" : ""}`}>
+            {shown.map((p: GalleryImage | PieceSlot, i) => {
+                if (big && !("slot" in p)) return <FeaturePiece key={i} piece={p} />
                 const caption = p.caption ? tx(p.caption) : "slot" in p ? "" : "TODO: add a caption"
+                const sound = p.soundsLike ? tx(p.soundsLike) : ""
+                const picture = "slot" in p ? <SlotBox label={tx(p.slot)} /> : <Zoom image={p} />
                 return (
                     <li key={i}>
                         <figure>
-                            {"slot" in p ? <SlotBox label={tx(p.slot)} /> : <Zoom image={p} />}
+                            {isVisible(sound) ? <SoundsLike text={sound}>{picture}</SoundsLike> : picture}
                             {isVisible(caption) && (
                                 <figcaption className={isTodo(caption) ? "todo" : undefined}>
                                     <RichText text={caption} />

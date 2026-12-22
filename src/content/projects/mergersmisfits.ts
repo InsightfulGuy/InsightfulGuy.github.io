@@ -31,15 +31,14 @@ const mergersmisfits: Project = {
         height: 1082,
     },
     links: [],
-    thread: true,
+    // DRAFT – Tristan to confirm
+    thread: {
+        en: "The same action, once grey and corporate, once handmade and loud, always on the beat.",
+        de: "Dieselbe Handlung, einmal grau und korporativ, einmal handgemacht und laut, immer im Takt.",
+    },
 
     idea: {
         text: [
-            // DRAFT – Tristan to confirm
-            {
-                en: "What does the same action feel like when it's grey and corporate, or handmade and loud, in time with the music?",
-                de: "Wie fühlt sich dieselbe Aktion an, wenn sie grau und nach Konzern aussieht, oder handgemacht und laut, im Takt der Musik?",
-            },
             {
                 en: "The player is a desk worker who does music and art in his free time. The game is about taking your life and creativity back.",
                 de: "Der Spieler ist ein Bürojob-Typ, der in seiner Freizeit Musik und Kunst macht. Im Game geht es darum, sich sein Leben und seine Kreativität zurückzuholen.",

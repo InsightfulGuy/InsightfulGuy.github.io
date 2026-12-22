@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 
 export type Lang = "en" | "de"
-export const LANGS: Lang[] = ["en", "de"]
+// DE first: the reviewers read German. Order of the switch too.
+export const LANGS: Lang[] = ["de", "en"]
 
 /**
  * Text that can be translated. Either a plain string (same in every language)
@@ -31,17 +32,11 @@ const en = {
 
     kicker: "Apprentice application developer",
     heroHi: "Hi, I'm Tristan",
-    // DRAFT – Tristan to confirm
-    coverLine: "Interaction Design portfolio · image, sound and interaction", // was: "Portfolio · games, music, apps and zines"
+    coverLine: "Portfolio · games, music, apps and zines",
     // drafts from your own texts on the site; change anything that doesn't sound like you
-    // DRAFT – Tristan to confirm (the hero intro; heroHello, heroInterest and heroNote below are kept but not shown anymore)
-    heroIntro:
-        "Hey, I'm Tristan, an application developer in training. When I read comics, I hear music. I want to learn how image, sound and interaction fit together, and whether other people feel the same connection.",
-    // DRAFT – Tristan to confirm
-    threadTag: "image + sound",
-    // DRAFT – Tristan to confirm
+    // DRAFT – Tristan to confirm (About page, under aboutText. Leave it "" to hide it.)
     aboutThread:
-        "My red thread: I connect image, sound and interaction. When I read comics I hear music, and Interaction Design is how I want to turn that into something other people can try, and test whether they feel it too.",
+        "I play drums, read comics and write code, and I keep noticing how things look, sound and feel together. That's what I want to learn to design for other people.",
     heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
     heroInterest: "What interests me most is the moment where code, image and sound meet the person using them.",
     heroNote: "What I want to learn next: how code, pictures and sound can work together for the people who use them.",
@@ -127,6 +122,11 @@ const en = {
     section_reflection: "What I learned", // was: "Reflection"
     fullRes: "Full resolution ↗",
     openImage: "Open image",
+    // DRAFT – Tristan to confirm (sounds-like label, read out by screen readers)
+    soundsLike: "Sounds like",
+    // DRAFT – Tristan to confirm (play button on the album cover)
+    playSnippet: "Play a short part of the album",
+    pauseSnippet: "Pause",
     prevImage: "Previous image",
     nextImage: "Next image",
 
@@ -204,17 +204,11 @@ const de: Dict = {
 
     kicker: "Applikationsentwickler in Ausbildung",
     heroHi: "Hallo, ich bin Tristan",
-    // DRAFT – Tristan to confirm
-    coverLine: "Interaction-Design-Portfolio · Bild, Ton und Interaktion", // war: "Portfolio · Games, Musik, Apps und Zines"
-    // DRAFT – Tristan to confirm
-    heroIntro:
-        "Hey, ich bin Tristan, angehender Applikationsentwickler. Wenn ich Comics lese, höre ich Musik. Ich will lernen, wie Bild, Ton und Interaktion zusammenpassen und ob andere Menschen die gleiche Verbindung spüren.",
-    // DRAFT – Tristan to confirm
-    threadTag: "Bild + Ton",
+    coverLine: "Portfolio · Games, Musik, Apps und Zines",
     // DRAFT – Tristan to confirm
     aboutThread:
-        "Mein roter Faden: Ich verbinde Bild, Ton und Interaktion. Wenn ich Comics lese, höre ich Musik, und mit Interaction Design will ich daraus etwas machen, das andere ausprobieren können, und testen, ob sie es auch so erleben.",
-    heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil",
+        "Ich spiele Schlagzeug, lese Comics und schreibe Code, und mir fällt immer wieder auf, wie Dinge zusammen aussehen, klingen und sich anfühlen. Genau das will ich lernen, für andere Menschen zu gestalten.",
+    heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf, zeichne, collagiere und gestalte im chaotischen Zine-Stil",
     heroInterest: "Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     heroNote: "Was ich als Nächstes lernen will: wie Code, Bilder und Ton zusammen für die Menschen funktionieren, die sie benutzen.",
     heroPanel1: "Ich spiele Schlagzeug und nehme Musik auf",
@@ -294,6 +288,11 @@ const de: Dict = {
     section_reflection: "Was ich gelernt habe", // war: "Reflexion"
     fullRes: "Volle Auflösung ↗",
     openImage: "Bild öffnen",
+    // DRAFT – Tristan to confirm
+    soundsLike: "Klingt wie",
+    // DRAFT – Tristan to confirm
+    playSnippet: "Einen kurzen Teil des Albums abspielen",
+    pauseSnippet: "Pause",
     prevImage: "Vorheriges Bild",
     nextImage: "Nächstes Bild",
 
@@ -363,7 +362,8 @@ function initialLang(): Lang {
     } catch {
         // storage unavailable
     }
-    return navigator.language?.toLowerCase().startsWith("de") ? "de" : "en"
+    // no choice yet: German, whatever the browser says
+    return "de"
 }
 
 type LangContextValue = {

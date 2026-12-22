@@ -24,7 +24,8 @@ const drawings: Project = {
         width: 910,
         height: 808,
     },
-    thread: true,
+    // DRAFT – Tristan to confirm
+    thread: { en: "When I read comics, I hear music.", de: "Wenn ich Comics lese, höre ich Musik." },
 
     idea: {
         text: [
@@ -38,31 +39,168 @@ const drawings: Project = {
 
     // Small series instead of one loose gallery. 8 to 10 pieces in total (dev warns under 6 or over 12).
     // Replace each { slot: ... } with a real piece: { src, alt, width, height, caption }.
-    // Captions name the song or genre as text only, never official comic art, logos or audio.
+    // The song or genre goes in soundsLike, as text only. Never official comic art, logos or audio.
     series: [
         {
             // DRAFT – Tristan to confirm
             title: { en: "What comics sound like", de: "Wie Comics klingen" },
-            // DRAFT – Tristan to confirm
+            // DRAFT – Tristan to confirm (the first sentence moved into `thread` above)
+            // was: "When I read comics, I hear music. Each piece is my own drawing or collage, with the song or genre I hear."
             intro: {
-                en: "When I read comics, I hear music. Each piece is my own drawing or collage, with the song or genre I hear.",
-                de: "Wenn ich Comics lese, höre ich Musik. Jedes Stück ist meine eigene Zeichnung oder Collage, dazu der Song oder das Genre, das ich höre.",
+                en: "Each piece is my own drawing or collage. Point at it, or tap it once, to see the song or genre I hear when I read that comic.",
+                de: "Jedes Stück ist meine eigene Zeichnung oder Collage. Zeig darauf oder tipp einmal darauf, dann siehst du den Song oder das Genre, das ich beim Lesen höre.",
             },
-            sound: true,
+            // soundsLike: text only, e.g. "→ Starman". Shows on hover / first tap, always in Calm mode.
             pieces: [
-                { slot: "My drawing or collage", caption: { en: "Absolute Wonder Woman → metal", de: "Absolute Wonder Woman → Metal" } },
-                { slot: "My drawing or collage", caption: { en: "Superman → “Starman”", de: "Superman → «Starman»" } },
-                { slot: "My drawing or collage", caption: "TODO: comic → song or genre" },
+                { slot: "My drawing or collage", caption: "Absolute Wonder Woman", soundsLike: { en: "→ metal", de: "→ Metal" } },
+                { slot: "My drawing or collage", caption: "Superman", soundsLike: { en: "→ “Starman”", de: "→ «Starman»" } },
+                { slot: "My drawing or collage", caption: "TODO: comic", soundsLike: "TODO: → song or genre" },
             ],
         },
+        // Replaces the "Reacting to the world" slots. Text: Tristan's own (EN), DE is a draft.
+        // All source photos are SRF's, none are mine. Removed from the intro: "I took part myself and photographed the march."
+        // TODO: the PNGs are 12–13 MB each. A WebP copy (about 2000 px high) would load much faster.
         {
-            // DRAFT – Tristan to confirm
-            title: { en: "Reacting to the world", de: "Auf die Welt reagieren" },
-            intro: "TODO: one sentence: which topics, and why you react with collage.",
-            pieces: [
-                { slot: "Protest / social topic", caption: "TODO: caption" },
-                { slot: "Protest / social topic", caption: "TODO: caption" },
+            title: "Jugendstreik, 20.11.2026",
+            intro: [
+                {
+                    en: "On 20 November 2026, young people in about ten Swiss cities went on strike against rising military spending and cuts to education, health and climate protection. It was part of an international youth strike under the slogan “Fight for our future, not their wars!”. In this series I turn the day into three collages. Each one uses a different visual language and asks a different question about security, education and who gets to talk about the future.",
+                    // DRAFT – Tristan to confirm
+                    de: "Am 20. November 2026 streikten Jugendliche in rund zehn Schweizer Städten gegen steigende Militärausgaben und Kürzungen bei Bildung, Gesundheit und Klimaschutz. Es war Teil eines internationalen Jugendstreiks unter dem Motto «Fight for our future, not their wars!». In dieser Serie mache ich aus dem Tag drei Collagen. Jede hat eine eigene Bildsprache und stellt eine andere Frage zu Sicherheit, Bildung und dazu, wer über die Zukunft reden darf.",
+                },
             ],
+            pieces: [
+                {
+                    src: "/collages/Jugendstreik_1_Bildung_statt_Bomben.png",
+                    alt: {
+                        en: "Collage like a page from a school notebook: BILDUNG in ransom-note letters over a halftone photo of buildings, then “statt” and a school timetable with crossed-out subjects and STREIK on every Friday. Below it, a red cardboard tank with the sign “Krieg dem Krieg”, circled in red pen and marked “Thema verfehlt!”. At the bottom, BOMBEN crossed out with purple tape.",
+                        de: "Collage wie eine Seite aus einem Schulheft: BILDUNG in Erpresserbrief-Buchstaben über einem Rasterfoto von Häusern, dann «statt» und ein Stundenplan mit durchgestrichenen Fächern und STREIK an jedem Freitag. Darunter ein roter Kartonpanzer mit dem Schild «Krieg dem Krieg», rot eingekreist und mit «Thema verfehlt!» markiert. Unten BOMBEN, mit violettem Klebeband durchgestrichen.",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "1. Bildung statt Bomben",
+                    details: [
+                        {
+                            label: { en: "Background", de: "Hintergrund" },
+                            text: {
+                                en: "One of the main demands was to stop the planned increase of the army budget while schools and universities face cuts. Several signs at the march read “Bildung statt Bomben” (Education instead of bombs). Protesters also built a cardboard tank with the sign “Krieg dem Krieg” (War on war).",
+                                // DRAFT – Tristan to confirm
+                                de: "Eine der wichtigsten Forderungen war, die geplante Erhöhung des Armeebudgets zu stoppen, während bei Schulen und Hochschulen gespart wird. Auf mehreren Schildern stand «Bildung statt Bomben». Demonstrierende bauten auch einen Kartonpanzer mit dem Schild «Krieg dem Krieg».",
+                            },
+                        },
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "The collage looks like a page from a school notebook. The cardboard tank breaks into a school timetable where subjects like music, art and theatre are crossed out, and every Friday lesson is replaced by “STREIK”. A red teacher's pen circles the tank and marks it “Thema verfehlt!” (Missed the point), as if the government handed in a bad essay. The word “Bomben” is crossed out with purple.",
+                                // DRAFT – Tristan to confirm
+                                de: "Die Collage sieht aus wie eine Seite aus einem Schulheft. Der Kartonpanzer bricht in einen Stundenplan, in dem Fächer wie Musik, Bildnerisches Gestalten und Theater durchgestrichen sind und jede Freitagslektion durch «STREIK» ersetzt ist. Ein roter Lehrerstift kreist den Panzer ein und schreibt «Thema verfehlt!» daneben, als hätte die Regierung einen schlechten Aufsatz abgegeben. Das Wort «Bomben» ist violett durchgestrichen.",
+                            },
+                        },
+                        {
+                            label: { en: "Visual language", de: "Bildsprache" },
+                            text: {
+                                en: "Grid paper, ransom-note letters, halftone print, red correction pen, purple tape.",
+                                // DRAFT – Tristan to confirm
+                                de: "Karopapier, Erpresserbrief-Buchstaben, Rasterdruck, roter Korrekturstift, violettes Klebeband.",
+                            },
+                        },
+                        {
+                            label: { en: "Process", de: "Prozess" },
+                            text: "TODO: describe your steps, e.g. I started from a layered draft and reworked it in Photopea. I replaced the timetable with my real school subjects, wrote “Thema verfehlt!” by hand and scanned it, and adjusted the position and size of the cutouts.",
+                        },
+                    ],
+                },
+                {
+                    src: "/collages/Jugendstreik_2_Gen_Z.png",
+                    alt: {
+                        en: "Black punk-zine collage: torn black-and-white photocopies of the march seen from behind, a purple and yellow graffiti banner reading GEN Z, and a cardboard sign “Eat the rich, not animals”. Typewriter strips read “Ihr nennt uns die Zukunft. Wir sind aber jetzt da.”, with JETZT DA on purple.",
+                        de: "Schwarze Punk-Zine-Collage: gerissene Schwarz-Weiss-Kopien des Umzugs von hinten, ein violett-gelbes Graffiti-Banner mit GEN Z und ein Kartonschild «Eat the rich, not animals». Schreibmaschinenstreifen: «Ihr nennt uns die Zukunft. Wir sind aber jetzt da.», JETZT DA auf Violett.",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "2. Gen Z",
+                    details: [
+                        {
+                            label: { en: "Background", de: "Hintergrund" },
+                            text: {
+                                en: "Many of the protesters were pupils, apprentices and students. Banners and signs used the language of their generation: graffiti lettering, “Gen Z” and slogans like “Eat the rich, not animals”. Young people are often called “the future”, but during the strike they demanded to be heard now.",
+                                // DRAFT – Tristan to confirm
+                                de: "Viele der Demonstrierenden waren Schülerinnen und Schüler, Lernende und Studierende. Banner und Schilder sprachen die Sprache ihrer Generation: Graffiti-Schrift, «Gen Z» und Sprüche wie «Eat the rich, not animals». Junge Menschen werden oft «die Zukunft» genannt, aber am Streik verlangten sie, jetzt gehört zu werden.",
+                            },
+                        },
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "The colourful Gen Z banner bursts out of a black-and-white night scene of the march. Around it, text strips read: “Ihr nennt uns die Zukunft. Wir sind aber jetzt da.” (You call us the future. But we're here now.) The contrast between loud colour and grey photocopies shows a generation that refuses to wait.",
+                                // DRAFT – Tristan to confirm
+                                de: "Das farbige Gen-Z-Banner bricht aus einer schwarz-weissen Nachtszene des Umzugs heraus. Rundherum stehen Textstreifen: «Ihr nennt uns die Zukunft. Wir sind aber jetzt da.» Der Kontrast zwischen lauter Farbe und grauen Fotokopien zeigt eine Generation, die nicht warten will.",
+                            },
+                        },
+                        {
+                            label: { en: "Visual language", de: "Bildsprache" },
+                            text: {
+                                en: "Punk zine, black background, torn photocopies, one colour accent (purple and yellow), typewriter text strips.",
+                                // DRAFT – Tristan to confirm
+                                de: "Punk-Zine, schwarzer Hintergrund, gerissene Fotokopien, ein Farbakzent (Violett und Gelb), Schreibmaschinen-Textstreifen.",
+                            },
+                        },
+                        {
+                            label: { en: "Process", de: "Prozess" },
+                            text: "TODO: describe your steps, e.g. In Photopea I swapped the background scraps for other SRF photos of the march, converted them to black and white with high contrast, and rearranged the text strips.",
+                        },
+                        {
+                            label: { en: "Note on faces", de: "Zu den Gesichtern" },
+                            text: {
+                                en: "Nobody is recognizable. I used views from behind, hoods and coarse print dots to protect the people who took part.",
+                                // DRAFT – Tristan to confirm
+                                de: "Niemand ist erkennbar. Ich habe Ansichten von hinten, Kapuzen und grobe Druckpunkte verwendet, um die Menschen zu schützen, die dabei waren.",
+                            },
+                        },
+                    ],
+                },
+                {
+                    src: "/collages/Jugendstreik_3_Wer_schuetzt_unsere_Zukunft.png",
+                    alt: {
+                        en: "Red and black collage torn in two: protesters with flags above, a line of police seen from behind below. In the white gap between them lies a banner with roses and a fence reading “Echte Sicherheit statt Aufrüstung”. Ransom-note letters ask “Wer schützt unsere Zukunft?”",
+                        de: "Rot-schwarze Collage, in zwei Teile gerissen: oben Demonstrierende mit Fahnen, unten eine Polizeikette von hinten. In der weissen Lücke dazwischen ein Banner mit Rosen und einem Zaun: «Echte Sicherheit statt Aufrüstung». Erpresserbrief-Buchstaben fragen «Wer schützt unsere Zukunft?»",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "3. Wer schützt unsere Zukunft?",
+                    details: [
+                        {
+                            label: { en: "Background", de: "Hintergrund" },
+                            text: {
+                                en: "Most marches were peaceful, but in some cities, such as Basel and Lausanne, there were clashes with the police after the official demonstrations. One banner at the march read “Echte Sicherheit statt Aufrüstung” (Real security instead of rearmament).",
+                                // DRAFT – Tristan to confirm
+                                de: "Die meisten Umzüge waren friedlich, aber in einigen Städten wie Basel und Lausanne kam es nach den offiziellen Demonstrationen zu Zusammenstössen mit der Polizei. Auf einem Banner stand «Echte Sicherheit statt Aufrüstung».",
+                            },
+                        },
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "The image is torn in two: the protesters above, a line of police below, both printed in red and black. In the white gap between them lies the rose banner. The question “Wer schützt unsere Zukunft?” (Who protects our future?) asks what “security” really means, and for whom.",
+                                // DRAFT – Tristan to confirm
+                                de: "Das Bild ist in zwei Teile gerissen: oben die Demonstrierenden, unten eine Polizeikette, beide in Rot und Schwarz gedruckt. In der weissen Lücke dazwischen liegt das Rosen-Banner. Die Frage «Wer schützt unsere Zukunft?» fragt, was «Sicherheit» eigentlich bedeutet, und für wen.",
+                            },
+                        },
+                        {
+                            label: { en: "Visual language", de: "Bildsprache" },
+                            text: {
+                                en: "Two-colour risograph look, torn paper edge as a border between two sides, ransom-note lettering.",
+                                // DRAFT – Tristan to confirm
+                                de: "Zweifarbiger Risografie-Look, gerissene Papierkante als Grenze zwischen zwei Seiten, Erpresserbrief-Buchstaben.",
+                            },
+                        },
+                        {
+                            label: { en: "Process", de: "Prozess" },
+                            text: "TODO: describe your steps, e.g. In Photopea I adjusted the red tone, moved the banner and replaced the headline letters with ones I cut from magazines and scanned.",
+                        },
+                    ],
+                },
+            ],
+            // DRAFT – Tristan to confirm (all source photos are from SRF)
+            credit: { en: "Collages: Tristan Evans. Source photos: SRF.", de: "Collagen: Tristan Evans. Ausgangsfotos: SRF." },
         },
         {
             // DRAFT – Tristan to confirm

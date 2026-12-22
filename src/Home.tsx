@@ -58,7 +58,6 @@ function WorkList() {
                                 <p className="work-type">{tx(p.type)}</p>
                                 {p.year && <p className="work-year">{p.year}</p>}
                                 <Signals signals={p.signals} />
-                                {p.thread && <span className="thread-tag">{t("threadTag")}</span>}
                                 <StatusLabel status={p.status} />
                                 {p.draft && <span className="status draft">{t("draft")}</span>}
                             </div>

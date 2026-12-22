@@ -10,6 +10,11 @@ export type Image = {
     height?: number
     /** Optional bigger/original version, offered as "Full resolution" link. */
     full?: string
+    /**
+     * Album only: a short audio file of MY OWN music, e.g. "/work/album/snippet.mp3".
+     * Adds a small play button on the image. Never autoplays.
+     */
+    snippet?: string
 }
 
 /**
@@ -165,19 +170,26 @@ export type Signal = "people" | "physical" | "screen" | "sound"
 
 export type ProjectLink = { label: Localized; url: string }
 
-export type GalleryImage = Image & { caption?: Localized }
+export type GalleryImage = Image & {
+    caption?: Localized
+    /** Song or genre as text only, e.g. "→ Starman". Shows on hover / first tap. No audio. */
+    soundsLike?: Localized
+    /** A piece with its own title and text blocks is shown big, image beside the text. */
+    title?: Localized
+    details?: { label: Localized; text: Localized }[]
+}
 
 /** A drawing or collage I still have to add: dashed box in dev, nothing on the live site. */
-export type PieceSlot = { slot: Localized; caption?: Localized }
+export type PieceSlot = { slot: Localized; caption?: Localized; soundsLike?: Localized }
 
-/** A small series on the Drawings page: title, one sentence, then a grid of pieces. */
+/** A small series on the Drawings page: title, intro, then the pieces. */
 export type Series = {
     title: Localized
-    /** One sentence. */
-    intro?: Localized
-    /** Sound-related series get the hand-drawn wave as divider. */
-    sound?: boolean
+    /** Paragraphs under the title. Keep it short. */
+    intro?: Localized | Localized[]
     pieces: (GalleryImage | PieceSlot)[]
+    /** Small line under the pieces, e.g. where the source photos come from. */
+    credit?: Localized
 }
 
 export type Project = {
@@ -234,8 +246,8 @@ export type Project = {
     /** Drawings page: small series instead of one loose gallery. Used instead of `gallery` when set. */
     series?: Series[]
 
-    /** Part of my red thread (image + sound). Shows a small tag in the table of contents. */
-    thread?: boolean
+    /** One sentence: how image, sound and interaction connect here. Quiet line under the question. Hidden if empty. */
+    thread?: Localized
 
     /** true = only visible while running `npm run dev`, hidden on the live site. */
     draft?: boolean
