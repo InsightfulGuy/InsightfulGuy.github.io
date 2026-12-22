@@ -139,7 +139,7 @@ export function ProjectOpener({
             </p>
             <hr className="ed-rule" />
             <p className="ed-type">{tx(project.type)}</p>
-            {/* the one star on a project page sits next to its title */}
+            {/* the star is the only hand-drawn mark on a project page */}
             <h1 className="ed-title">
                 {tx(project.title)}
                 <Mark name="star" className="mark-title" />
@@ -148,7 +148,6 @@ export function ProjectOpener({
             {/* how image, sound and interaction meet here: one quiet line, only if filled */}
             {isVisible(thread) && (
                 <p className={`ed-thread${isTodo(thread) ? " todo" : ""}`}>
-                    <Mark name="wave" className="mark-thread" />
                     {thread}
                 </p>
             )}
@@ -410,7 +409,6 @@ export function ProjectFooter({ prev, next, prevNum, nextNum }: { prev: Project;
                 {t("backToIndex")}
             </a>
             <a href={workHref(next.id)} rel="next">
-                <Mark name="arrow2" className="mark-next" />
                 <span>{t("next")} →</span>
                 <strong>
                     {nextNum} {tx(next.title)}

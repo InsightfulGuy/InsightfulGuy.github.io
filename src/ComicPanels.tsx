@@ -11,7 +11,7 @@ type PanelKey = 1 | 2 | 3
 const SHOTS: { n: PanelKey; src: string; width: number; height: number; position?: string }[] = [
     { n: 1, src: "/me/hero.webp", width: 1200, height: 856, position: "75% 35%" },
     { n: 2, src: "/work/album-artwork/sketch-faces.webp", width: 967, height: 854 },
-    { n: 3, src: "/work/mergers-misfits/cover-art.jpg", width: 1916, height: 1082 },
+    { n: 3, src: "/work/mergers-misfits/Mergers_and_Misfits_Cover.png", width: 3000, height: 1688 },
 ]
 
 function Shot({ shot }: { shot: (typeof SHOTS)[number] }) {

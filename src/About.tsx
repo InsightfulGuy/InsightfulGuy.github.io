@@ -41,7 +41,7 @@ export default function About() {
                     (The cut-out portrait and the CCD camera are no longer shown here.) */}
                 <div className="about-layout">
                     <div className="about-main">
-                        {[t("heroLead"), t("aboutText"), t("aboutThread"), t("aboutWhy")].filter(isVisible).map((text) => (
+                        {[t("heroLead"), t("aboutText"), `${t("heroInterest")} ${t("heroNote")}`, t("aboutThread"), t("aboutWhy")].filter(isVisible).map((text) => (
                             <p key={text} className={`about-text${isTodo(text) ? " todo" : ""}`}>
                                 <RichText text={text} />
                             </p>

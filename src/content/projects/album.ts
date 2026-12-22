@@ -17,7 +17,8 @@ const album: Project = {
     signals: ["people", "physical", "sound"],
     forWhom: "TODO: who should hear it?",
     testedWith: "TODO: who did you show the songs or the cover to?",
-    tools: ["TODO: what do you record, mix and design with?"],
+    // DRAFT – Tristan to confirm: the cover collage is made in Photopea
+    tools: ["Photopea", "TODO: what do you record and mix with?"],
     timeSpan: "TODO: from when to when?",
     status: "wip",
     tags: [{ en: "Music production", de: "Musikproduktion" }, "Rock", "Collage", "Zine", "CD"],

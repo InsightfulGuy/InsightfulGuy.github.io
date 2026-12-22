@@ -2,11 +2,9 @@ import { useEffect } from "react"
 import { projects } from "./content"
 import type { Image, Project } from "./content/types"
 import { useLang } from "./i18n"
-import { StatusLabel } from "./ProjectPage"
 import { workHref } from "./router"
 import Hero from "./Hero"
 import HowIWork from "./HowIWork"
-import Signals from "./Signals"
 import Contact from "./Contact"
 import { isVisible } from "./content/todo"
 
@@ -55,10 +53,8 @@ function WorkList() {
                                 {p.question && isVisible(tx(p.question)) && <p className="work-question">{tx(p.question)}</p>}
                             </div>
                             <div className="work-facts">
+                                {/* only the type: year, icons and status live on the project page */}
                                 <p className="work-type">{tx(p.type)}</p>
-                                {p.year && <p className="work-year">{p.year}</p>}
-                                <Signals signals={p.signals} />
-                                <StatusLabel status={p.status} />
                                 {p.draft && <span className="status draft">{t("draft")}</span>}
                             </div>
                         </a>

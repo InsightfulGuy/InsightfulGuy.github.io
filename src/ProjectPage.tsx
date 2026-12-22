@@ -3,8 +3,6 @@ import type { Media, Project, Section } from "./content/types"
 import { projects } from "./content"
 import { useLang, type Localized } from "./i18n"
 import RichText from "./RichText"
-import Signals from "./Signals"
-import { readingMinutes } from "./readingTime"
 import { isTodo, isVisible } from "./content/todo"
 import { Explorer, Points, Quote } from "./Blocks"
 import {
@@ -12,7 +10,6 @@ import {
     groupMedia,
     ImagePage,
     pad,
-    PageJump,
     ProjectFooter,
     ProjectOpener,
     RunningHeader,
@@ -60,6 +57,19 @@ function visibleTexts(section: Section | undefined, tx: (v: Localized) => string
 }
 
 // slots (pictures still to add) only count in dev
+/** Several sections as one: pictures first, then the texts, in the given order. */
+function mergeSections(...parts: (Section | undefined)[]): Section | undefined {
+    const list = parts.filter((s): s is Section => !!s)
+    if (list.length < 2) return list[0]
+    return {
+        media: list.flatMap((s) => s.media ?? []),
+        text: list.flatMap((s) => s.text ?? []),
+        quote: list.find((s) => s.quote)?.quote,
+        points: list.find((s) => s.points)?.points,
+        explore: list.find((s) => s.explore)?.explore,
+    }
+}
+
 const shownMedia = (section?: Section) => (section?.media ?? []).filter((m) => m.type !== "slot" || import.meta.env.DEV)
 const hasVisuals = (section?: Section) => shownMedia(section).length > 0 || !!section?.explore
 const hasContent = (section: Section | undefined, texts: string[]) =>
@@ -149,18 +159,16 @@ export default function ProjectPage({ id }: { id: string }) {
     const num = pad(index + 1)
     const prev = projects[(index - 1 + projects.length) % projects.length]
     const next = projects[(index + 1) % projects.length]
-    const minutes = readingMinutes(project, tx)
 
     // The idea sits open under the opener, unless it has pictures: then it gets its own page.
     const ideaTexts = visibleTexts(project.idea, tx)
     const ideaPage = hasVisuals(project.idea)
     const ideaInline = !ideaPage && project.idea && hasContent(project.idea, ideaTexts)
 
-    // Fixed order, the same on every project: research → sketches & process → prototype → testing → outcome → reflection.
-    // Empty pages are left out.
+    // Fixed order, the same on every project, max ~4 pages: idea → process (with research and prototype) →
+    // testing → outcome → what I learned. Empty pages are left out.
     const defs: PageDef[] = []
-    const sectionPage = (key: "idea" | "research" | "process" | "prototype" | "outcome" | "reflection") => {
-        const section = project[key]
+    const sectionPage = (key: "idea" | "process" | "outcome" | "reflection", section = project[key]) => {
         const texts = visibleTexts(section, tx)
         if (!section || !hasContent(section, texts)) return
         defs.push({
@@ -175,8 +183,8 @@ export default function ProjectPage({ id }: { id: string }) {
         })
     }
     if (ideaPage) sectionPage("idea")
-    sectionPage("research")
-    sectionPage("process")
+    // research and prototype fold into the process page, so there are fewer pages
+    sectionPage("process", mergeSections(project.research, project.process, project.prototype))
     // Drawings: one page per series (title, one sentence, grid); replaces the loose gallery
     if (project.series?.length) {
         project.series.forEach((s, i) => {
@@ -212,7 +220,6 @@ export default function ProjectPage({ id }: { id: string }) {
             ),
         })
     }
-    sectionPage("prototype")
     {
         const section = project.testing
         const texts = visibleTexts(section, tx)
@@ -254,14 +261,8 @@ export default function ProjectPage({ id }: { id: string }) {
 
     const meta = (
         <div className="ed-meta">
+            {/* kept short: tags, reading time and icons are left out */}
             <StatusLabel status={project.status} />
-            {project.tags?.map((tag, i) => (
-                <span className="tag" key={i}>
-                    {tx(tag)}
-                </span>
-            ))}
-            {!project.draft && <span className="ed-reading">{t("readingTime")}: {t("readingMinutes").replace("{n}", String(minutes))}</span>}
-            <Signals signals={project.signals} />
         </div>
     )
 
@@ -273,9 +274,7 @@ export default function ProjectPage({ id }: { id: string }) {
             </a>
 
             <EdPage label={`${num}.1 ${tx(project.title)}`} className="ed-page-opener">
-                <ProjectOpener project={project} num={num} meta={meta} lead={hero ? <ImagePage items={[hero]} /> : <LeadTodo />}>
-                    <PageJump pages={pages.map(({ id, num, title }) => ({ id, num, title }))} />
-                </ProjectOpener>
+                <ProjectOpener project={project} num={num} meta={meta} lead={hero ? <ImagePage items={[hero]} /> : <LeadTodo />} />
 
                 {ideaInline && project.idea && (
                     <div className="ed-idea">

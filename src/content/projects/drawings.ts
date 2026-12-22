@@ -14,6 +14,8 @@ const drawings: Project = {
         de: "Was passiert auf dem Papier, bevor ich weiss, was ich mache?",
     },
     signals: ["physical"],
+    // DRAFT – Tristan to confirm: all collages are made in Photopea (layered PSD files)
+    tools: ["Photopea", "TODO: what do you draw with? pencil, fineliner, scanner?"],
     timeSpan: "TODO: from when are these?",
     thumbnail: {
         src: "/work/album-artwork/sketch-portrait.webp",

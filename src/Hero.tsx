@@ -20,11 +20,8 @@ export default function Hero() {
                 <p className="ed-cover-line">{t("coverLine")}</p>
             </div>
             <div className="hero-intro">
-                {/* heroHello has no full stop of its own */}
+                {/* heroHello has no full stop of its own. heroInterest + heroNote are on the About page now. */}
                 <p>{t("heroHello")}.</p>
-                <p className="hero-note">
-                    {t("heroInterest")} {t("heroNote")}
-                </p>
                 {/* the one spark on the homepage */}
                 <Mark name="spark" className="mark-intro" />
             </div>
