@@ -139,7 +139,7 @@ function App() {
                     <a className="brand" href="#/" aria-label={t("homeLink")}>
                         <img
                             className="mascot"
-                            src="/head-icon.png"
+                            src="/head-icon.webp"
                             alt=""
                             width="102"
                             height="102"

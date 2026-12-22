@@ -32,7 +32,7 @@ const en = {
 
     kicker: "IT apprentice",
     heroHi: "Hi, I'm Tristan",
-    coverLine: "Portfolio · games, music, apps and zines",
+    coverLine: "Interaction Design Portfolio · games, music, apps and zines",
     // drafts from your own texts on the site; change anything that doesn't sound like you
     // DRAFT – Tristan to confirm (About page, under aboutText. Leave it "" to hide it.)
     aboutThread:
@@ -204,7 +204,7 @@ const de: Dict = {
 
     kicker: "Informatiker in Ausbildung",
     heroHi: "Hallo, ich bin Tristan",
-    coverLine: "Portfolio · Games, Musik, Apps und Zines",
+    coverLine: "Interaction Design Portfolio · Games, Musik, Apps und Zines",
     // DRAFT – Tristan to confirm
     aboutThread:
         "Ich spiele Schlagzeug, lese Comics und schreibe Code, und mir fällt immer wieder auf, wie Dinge zusammen aussehen, klingen und sich anfühlen. Genau das will ich lernen, für andere Menschen zu gestalten.",
