@@ -302,15 +302,15 @@ html.dark .lang-switch button[aria-pressed='true'] {
  * Pink appears only as the block behind the picture and the spark. */
 
 .hero.cover {
-    align-items: end;
+    align-items: center;
     display: grid;
-    gap: 40px clamp(32px, 5vw, 72px);
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px clamp(32px, 4.5vw, 64px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6.4fr);
     padding-top: clamp(40px, 6vw, 88px);
 }
 
 .cover .ed-cover-name {
-    font-size: clamp(52px, 8.4vw, 116px);
+    font-size: clamp(52px, 7.6vw, 108px);
 }
 
 .cover .ed-rule {
@@ -392,7 +392,9 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 /* pink block offset behind the picture, like a print slightly off register */
 .cover-pic-frame {
-    aspect-ratio: 4 / 5;
+    --lx: 72%;
+    --ly: 28%;
+    aspect-ratio: 3 / 2; /* the drum photo is 7:5, so only a thin strip is cut */
     isolation: isolate;
     position: relative;
 }
@@ -419,6 +421,42 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 .cover-pic-frame img.is-on {
     opacity: 1;
+}
+
+/* the photo is very dark: lift it, a bit more contrast and warmth */
+.cover-pic-frame img.stage-photo {
+    filter: brightness(1.45) contrast(1.12) saturate(1.2) sepia(0.12);
+}
+
+/* pink stage light (starts near my face, follows the mouse) and a soft vignette */
+.cover-light,
+.cover-grain {
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.35s ease;
+}
+
+.cover-light {
+    background:
+        radial-gradient(circle at var(--lx) var(--ly), rgb(240 68 131 / 0.42), rgb(240 68 131 / 0.12) 28%, transparent 52%),
+        radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(20 10 14 / 0.45));
+    mix-blend-mode: screen;
+}
+
+/* film grain */
+.cover-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+.is-stage .cover-light {
+    opacity: 1;
+}
+
+.is-stage .cover-grain {
+    opacity: 0.32;
 }
 
 .cover-pic-count {
@@ -453,8 +491,10 @@ html.dark .lang-switch button[aria-pressed='true'] {
     color: var(--link-hover);
 }
 
-/* calm mode: no fade, no offset block */
-.calm .cover-pic-frame::before {
+/* calm mode: no fade, no offset block, no light or grain */
+.calm .cover-pic-frame::before,
+.calm .cover-light,
+.calm .cover-grain {
     display: none;
 }
 
@@ -879,7 +919,7 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
     .cover-pic {
         margin-top: 28px;
-        max-width: 520px;
+        max-width: 640px;
         order: 1;
     }
 
@@ -888,9 +928,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
         order: 2;
     }
 
-    .cover-pic-frame {
-        aspect-ratio: 4 / 3;
-    }
 }
 
 @media (max-width: 760px) {
@@ -951,5 +988,12 @@ html.dark .lang-switch button[aria-pressed='true'] {
     .sounds-like {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* the spark only fits next to the buttons when they stay on one line */
+@media (max-width: 1240px) {
+    .cover-topics .mark-intro {
+        display: none;
     }
 }
