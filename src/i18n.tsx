@@ -30,14 +30,14 @@ const en = {
     navAbout: "About me",
     navContact: "Say hi",
 
-    kicker: "Apprentice application developer",
+    kicker: "IT apprentice",
     heroHi: "Hi, I'm Tristan",
     coverLine: "Portfolio · games, music, apps and zines",
     // drafts from your own texts on the site; change anything that doesn't sound like you
     // DRAFT – Tristan to confirm (About page, under aboutText. Leave it "" to hide it.)
     aboutThread:
         "I play drums, read comics and write code, and I keep noticing how things look, sound and feel together. That's what I want to learn to design for other people.",
-    heroHello: "Hey, I'm Tristan, an application developer in training. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
+    heroHello: "Hey, I'm Tristan. I'm doing an IT apprenticeship. Outside of work I make games, record music, and draw, collage and design in a messy zine style",
     heroInterest: "What interests me most is the moment where code, image and sound meet the person using them.",
     heroNote: "What I want to learn next: how code, pictures and sound can work together for the people who use them.",
     // hero comic panels: drafts from heroDesignIntro, rewrite them in your own words
@@ -47,7 +47,7 @@ const en = {
     heroLead:
         "I do programming tasks/study during the week and games + music in my free time. Currently doing my apprenticeship at [Worldline Schweiz AG](https://worldline.com/en-ch/home) and my Berufsschule at [TBZ](https://tbz.ch/).",
     heroDesignIntro:
-        "I’m Tristan, an application developer in training. Outside of work I make pixel-art games, record music, and draw, collage and design in a messy zine style. What interests me most is the moment where code, image and sound meet the person using them.",
+        "I’m Tristan. I'm doing an IT apprenticeship. Outside of work I make pixel-art games, record music, and draw, collage and design in a messy zine style. What interests me most is the moment where code, image and sound meet the person using them.",
     viewWork: "See what I've made",
     heroPanel1Alt: "Tristan playing his electronic drum kit in a dark room, a laptop open next to the cymbals",
     // describe the drawing / screenshot here once you add them
@@ -202,13 +202,13 @@ const de: Dict = {
     navAbout: "Über mich",
     navContact: "Hallo sagen",
 
-    kicker: "Applikationsentwickler in Ausbildung",
+    kicker: "Informatiker in Ausbildung",
     heroHi: "Hallo, ich bin Tristan",
     coverLine: "Portfolio · Games, Musik, Apps und Zines",
     // DRAFT – Tristan to confirm
     aboutThread:
         "Ich spiele Schlagzeug, lese Comics und schreibe Code, und mir fällt immer wieder auf, wie Dinge zusammen aussehen, klingen und sich anfühlen. Genau das will ich lernen, für andere Menschen zu gestalten.",
-    heroHello: "Hey, ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Games, nehme Musik auf, zeichne, collagiere und gestalte im chaotischen Zine-Stil",
+    heroHello: "Hey, ich bin Tristan und mache eine Informatiklehre. Neben der Arbeit mache ich Games, nehme Musik auf, zeichne, collagiere und gestalte im chaotischen Zine-Stil",
     heroInterest: "Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     heroNote: "Was ich als Nächstes lernen will: wie Code, Bilder und Ton zusammen für die Menschen funktionieren, die sie benutzen.",
     heroPanel1: "Ich spiele Schlagzeug und nehme Musik auf",
@@ -217,7 +217,7 @@ const de: Dict = {
     heroLead:
         "Unter der Woche entwickle ich Webanwendungen, in meiner Freizeit Games und Musik. Zurzeit mache ich meine Lehre bei der [Worldline Schweiz AG](https://worldline.com/en-ch/home) und die Berufsschule an der [TBZ Zürich](https://tbz.ch/).",
     heroDesignIntro:
-        "Ich bin Tristan, angehender Applikationsentwickler. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
+        "Ich bin Tristan und mache eine Informatiklehre. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
     viewWork: "Schau, was ich gemacht habe",
     heroPanel1Alt: "Tristan spielt in einem dunklen Zimmer auf seinem E-Drum-Set, neben den Becken ein aufgeklappter Laptop",
     heroPanel2Alt: "Bleistiftskizze für ein Albumcover: zwei Gesichter schauen sich an",
