@@ -7,8 +7,8 @@ const mergersmisfits: Project = {
     type: { en: "Game · Interaction study", de: "Game · Interaktionsstudie" },
     // DRAFT – Tristan to confirm (short version, the old text is in the comment below)
     summary: {
-        en: "An office worker who makes music at night quits and fights his way up a corporate tower with his guitar, freeing his co-workers floor by floor.",
-        de: "Ein Büroangestellter, der nachts Musik macht, kündigt und kämpft sich mit seiner Gitarre durch einen Konzernturm nach oben. Stockwerk für Stockwerk befreit er seine Kolleginnen und Kollegen.",
+        en: "Kimberly, an office worker who makes music at night, quits and fights her way up a corporate tower with her guitar, freeing her co-workers floor by floor.",
+        de: "Kimberly, eine Büroangestellte, die nachts Musik macht, kündigt und kämpft sich mit ihrer Gitarre durch einen Konzernturm nach oben. Stockwerk für Stockwerk befreit sie ihre Kolleginnen und Kollegen.",
     },
     /* was:
     summary: {
@@ -29,7 +29,8 @@ const mergersmisfits: Project = {
     testedWith: "TODO: who did you test it with?",
     // DRAFT – Tristan to confirm: Photopea for the cover collage
     tools: ["Unity", "C#", "Photopea"],
-    timeSpan: "TODO: since when have you been working on it?",
+    timeSpan: { en: "Since September 2025", de: "Seit September 2025" },
+    year: "2025",
     status: "wip",
     tags: [{ en: "Game design", de: "Game Design" }, { en: "2D action roguelite", de: "2D-Action-Roguelite" }, { en: "Hand-drawn", de: "Handgezeichnet" }],
     // the new cover replaces cover-art.jpg everywhere
@@ -145,7 +146,74 @@ const mergersmisfits: Project = {
 
     process: {
         media: [
-            { type: "slot", label: "Notebook doodles (the first characters)" },
+            {
+                type: "image",
+                src: "/work/mergers-misfits/kimberly-head.webp",
+                alt: {
+                    en: "Coloured drawing of Kimberly's head: spiky orange hair in two big bunches, brown hair clips, green eyes, a wide grin and black headphones around her neck",
+                    de: "Farbige Zeichnung von Kimberlys Kopf: stachelige orange Haare in zwei grossen Büscheln, braune Haarspangen, grüne Augen, ein breites Grinsen und schwarze Kopfhörer um den Hals",
+                },
+                width: 1400,
+                height: 1455,
+                caption: {
+                    en: "Kimberly, the main character. Her head is the only sketch I've taken all the way so far, with colour and everything.",
+                    de: "Kimberly, die Hauptfigur. Ihr Kopf ist bisher die einzige Skizze, die ich ganz durchgezogen habe, mit Farbe und allem.",
+                },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/mergers-misfits/sketch-heads-photo.webp",
+                    alt: {
+                        en: "Photo of a pencil sketch page: Kimberly standing in a huge jacket and baggy trousers with stars, her head with headphones, and Kimberly sitting",
+                        de: "Foto einer Bleistiftskizze: Kimberly stehend in einer riesigen Jacke und weiten Hosen mit Sternen, ihr Kopf mit Kopfhörern und Kimberly sitzend",
+                    },
+                    width: 1400,
+                    height: 1973,
+                },
+                after: {
+                    src: "/work/mergers-misfits/sketch-heads-scan.webp",
+                    alt: {
+                        en: "The same page scanned in, with the lines gone over in black",
+                        de: "Dieselbe Seite eingescannt, die Linien schwarz nachgezogen",
+                    },
+                    width: 1400,
+                    height: 1874,
+                },
+                beforeLabel: { en: "On paper", de: "Auf Papier" },
+                afterLabel: { en: "Scanned, lines in black", de: "Eingescannt, Linien schwarz" },
+                caption: {
+                    en: "More sketches of her: the page as I drew it, and the scan from the printer with black lines over it.",
+                    de: "Weitere Skizzen von ihr: die Seite, wie ich sie gezeichnet habe, und der Scan vom Drucker mit schwarzen Linien darüber.",
+                },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/mergers-misfits/sprites-skeleton-photo.webp",
+                    alt: {
+                        en: "Photo of a pencil page with three poses labelled Idle, Run and Jump, each as a stick-figure skeleton next to Kimberly",
+                        de: "Foto einer Bleistiftseite mit drei Posen, beschriftet mit Idle, Run und Jump, jeweils als Strichmännchen-Skelett neben Kimberly",
+                    },
+                    width: 2000,
+                    height: 1350,
+                },
+                after: {
+                    src: "/work/mergers-misfits/sprites-skeleton-scan.webp",
+                    alt: {
+                        en: "The same idle, run and jump poses scanned in, with the lines gone over in black",
+                        de: "Dieselben Posen Idle, Run und Jump eingescannt, die Linien schwarz nachgezogen",
+                    },
+                    width: 2000,
+                    height: 978,
+                },
+                beforeLabel: { en: "On paper", de: "Auf Papier" },
+                afterLabel: { en: "Scanned, lines in black", de: "Eingescannt, Linien schwarz" },
+                caption: {
+                    en: "Sprites for idle, run and jump. I draw a skeleton next to each pose first, so the proportions stay right when she gets small.",
+                    de: "Sprites für Idle, Run und Jump. Ich zeichne zuerst ein Skelett neben jede Pose, damit die Proportionen stimmen, wenn sie klein wird.",
+                },
+            },
             { type: "slot", kind: "compare", label: "Corporate vs hand-drawn, side by side (use type: \"compare\")" },
             { type: "slot", kind: "annotated", label: "Unity screenshot with labels (use type: \"annotated\")" },
         ],
@@ -156,8 +224,16 @@ const mergersmisfits: Project = {
                 de: "Es fing mit Kritzeleien in meinem Notizbuch an, irgendwo zwischen albern und ernst. Ich habe beides behalten: eine alberne Oberfläche mit einem ehrlichen Kern. Die erste Version war ein Top-down-Arena-Fighter, jetzt sind Duelle Musik-Battles im Takt.",
             },
             {
-                en: "Two art styles tell the story: the company is flat, faceless vector art, the hero and everyone he frees are drawn by hand. When you free a worker, their look switches to hand-drawn.",
-                de: "Zwei Zeichenstile erzählen die Geschichte: Der Konzern ist flache, gesichtslose Vektorgrafik, der Held und alle, die er befreit, sind von Hand gezeichnet. Befreit man jemanden, wechselt sein Look zu handgezeichnet.",
+                en: "My process for a character: I sketch on paper, scan the page with the printer and go over the lines in black. Kimberly's head is the first one I coloured in completely.",
+                de: "So entsteht bei mir eine Figur: Ich skizziere auf Papier, scanne die Seite mit dem Drucker ein und ziehe die Linien schwarz nach. Kimberlys Kopf ist der erste, den ich ganz ausgemalt habe.",
+            },
+            {
+                en: "For the sprites I draw a skeleton next to each pose first. That makes it easier to draw her in smaller proportions. Faces at small sizes are still hard for me, so I'm practising that.",
+                de: "Für die Sprites zeichne ich zuerst ein Skelett neben jede Pose. So fällt es mir leichter, sie in kleineren Proportionen zu zeichnen. Gesichter in kleinen Grössen sind für mich noch schwierig, darum übe ich das gerade.",
+            },
+            {
+                en: "Two art styles tell the story: the company is flat, faceless vector art, Kimberly and everyone she frees are drawn by hand. When you free a worker, their look switches to hand-drawn.",
+                de: "Zwei Zeichenstile erzählen die Geschichte: Der Konzern ist flache, gesichtslose Vektorgrafik, Kimberly und alle, die sie befreit, sind von Hand gezeichnet. Befreit man jemanden, wechselt sein Look zu handgezeichnet.",
             },
             {
                 en: "Right now it's a grey-box prototype. My rule for moving on: jamming on the beat has to feel good even with rectangles. The beat runs on the audio hardware clock instead of the frame rate, so the timing never drifts.",
@@ -321,8 +397,8 @@ const mergersmisfits: Project = {
                     hook: { en: "The corporation's newest way of “acquiring”.", de: "Die neuste Art des Konzerns, sich Dinge «einzuverleiben»." },
                     // DRAFT – Tristan to confirm (short version, the old text is in the comment below)
                     text: {
-                        en: "It scans the hero and attacks with copies of his own riffs, so you beat it by playing something it can't predict.",
-                        de: "Er scannt den Helden und greift mit Kopien seiner eigenen Riffs an. Besiegen kann man ihn nur mit etwas, das er nicht vorhersehen kann.",
+                        en: "It scans Kimberly and attacks with copies of her own riffs, so you beat it by playing something it can't predict.",
+                        de: "Er scannt Kimberly und greift mit Kopien ihrer eigenen Riffs an. Besiegen kann man ihn nur mit etwas, das er nicht vorhersehen kann.",
                     },
                     /* was:
                     text: {
@@ -340,8 +416,8 @@ const mergersmisfits: Project = {
                     hook: { en: "What happens when someone gets out.", de: "Das passiert, wenn jemand rauskommt." },
                     // DRAFT – Tristan to confirm (short version, the old text is in the comment below)
                     text: {
-                        en: "Same person, same pose, redrawn by hand, with a real face for the first time. Freed workers can join the hero's band.",
-                        de: "Dieselbe Person, dieselbe Pose, aber von Hand neu gezeichnet und zum ersten Mal mit einem echten Gesicht. Befreite können der Band des Helden beitreten.",
+                        en: "Same person, same pose, redrawn by hand, with a real face for the first time. Freed workers can join Kimberly's band.",
+                        de: "Dieselbe Person, dieselbe Pose, aber von Hand neu gezeichnet und zum ersten Mal mit einem echten Gesicht. Befreite können Kimberlys Band beitreten.",
                     },
                     /* was:
                     text: {
