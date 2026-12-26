@@ -41,7 +41,7 @@ main > .hero + .section {
     padding-block: var(--rhythm);
 }
 
-:is(.ed-text, .about-text, .about-block > p, .hero-intro p, .contact > p, .steps-note) {
+:is(.ed-text, .about-text, .about-block > p, .hero-intro p, .contact > p) {
     max-width: var(--measure);
 }
 
@@ -544,62 +544,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
     font-style: normal;
 }
 
-/* ---------- homepage: how I work, right on the page ---------- */
-
-.how-title {
-    display: inline-block;
-    position: relative;
-}
-
-/* the one underline on the homepage */
-.mark-underline {
-    left: 0.1em;
-    position: absolute;
-    top: calc(100% + 0.08em);
-    width: 1.1em;
-}
-
-.how .how-title {
-    margin-bottom: 48px;
-}
-
-/* five steps in one row */
-.steps {
-    border-top: 2px solid var(--text);
-    display: grid;
-    gap: 0 24px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.steps li {
-    display: grid;
-    gap: 6px;
-    grid-template-rows: auto auto 1fr;
-    padding: 16px 0 0;
-}
-
-.step-num {
-    color: var(--muted);
-    font: 800 15px / 1 var(--display);
-}
-
-.steps strong {
-    font: 700 18px / 1.3 var(--sans);
-}
-
-.steps li > span:last-child {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-.steps-note {
-    margin-top: 22px;
-}
-
 /* ---------- project page ---------- */
 
 .ed-question {
@@ -965,23 +909,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
     .mark-to-button,
     .mark-next {
         display: none;
-    }
-
-    /* phones: a plain list */
-    .steps {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .steps li {
-        border-bottom: 1px solid var(--border);
-        gap: 2px 16px;
-        grid-template-columns: 32px minmax(0, 1fr);
-        grid-template-rows: none;
-        padding: 14px 0;
-    }
-
-    .steps li > span:last-child {
-        grid-column: 2;
     }
 
     .ed-series {

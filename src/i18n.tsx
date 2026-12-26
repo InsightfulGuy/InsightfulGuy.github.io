@@ -76,21 +76,15 @@ const en = {
     statusWip: "Work in progress",
     draft: "Draft · not on live site",
 
-    // "How I work": drafts. TODO: confirm or rewrite them in your own words.
+    /* "How I work" was taken off the homepage (2026-12-26). The texts, kept for later:
     howTitle: "How I work",
-    step1: "Ask",
-    step1Text: "I start with a question about people, not with a feature.",
-    step2: "Talk to people",
-    step2Text: "I listen to what they worry about and what annoys them.",
-    step3: "Sketch & prototype",
-    step3Text: "First on paper, then something rough you can try.",
-    step4: "Test",
-    // was: "I try it with something real, like a song that breaks my tool."
-    step4Text: "I test my work with people who read and think differently than I do.", // TODO: confirm
-    step5: "Change",
-    step5Text: "What breaks gets changed, even if I liked it.",
-    // only true after the test sessions: confirm it, then delete the word TODO
-    stepsNote: "", // moved into step 4
+    step1: "Ask", step1Text: "I start with a question about people, not with a feature.",
+    step2: "Talk to people", step2Text: "I listen to what they worry about and what annoys them.",
+    step3: "Sketch & prototype", step3Text: "First on paper, then something rough you can try.",
+    step4: "Test", step4Text: "I test my work with people who read and think differently than I do.", (TODO: confirm)
+        earlier step 4: "I try it with something real, like a song that breaks my tool."
+    step5: "Change", step5Text: "What breaks gets changed, even if I liked it."
+    */
 
     signalsLabel: "What this project is made of",
     signal_people: "People",
@@ -260,19 +254,15 @@ const de: Dict = {
     statusWip: "In Arbeit",
     draft: "Entwurf · nicht live",
 
+    /* "So arbeite ich" ist nicht mehr auf der Startseite (26.12.2026). Die Texte, für später:
     howTitle: "So arbeite ich",
-    step1: "Fragen",
-    step1Text: "Ich fange mit einer Frage über Menschen an, nicht mit einem Feature.",
-    step2: "Mit Leuten reden",
-    step2Text: "Ich höre zu, was sie beschäftigt und was sie nervt.",
-    step3: "Skizze & Prototyp",
-    step3Text: "Zuerst auf Papier, dann etwas Grobes zum Ausprobieren.",
-    step4: "Testen",
-    // vorher: "Ich probiere es mit etwas Echtem aus, zum Beispiel mit einem Song, an dem mein Tool scheitert."
-    step4Text: "Ich teste meine Arbeiten mit Menschen, die anders lesen und denken als ich.", // TODO: bestätigen
-    step5: "Ändern",
-    step5Text: "Was nicht funktioniert, wird geändert, auch wenn es mir gefallen hat.",
-    stepsNote: "", // jetzt in Schritt 4
+    step1: "Fragen", step1Text: "Ich fange mit einer Frage über Menschen an, nicht mit einem Feature.",
+    step2: "Mit Leuten reden", step2Text: "Ich höre zu, was sie beschäftigt und was sie nervt.",
+    step3: "Skizze & Prototyp", step3Text: "Zuerst auf Papier, dann etwas Grobes zum Ausprobieren.",
+    step4: "Testen", step4Text: "Ich teste meine Arbeiten mit Menschen, die anders lesen und denken als ich.", (TODO: bestätigen)
+        früherer Schritt 4: "Ich probiere es mit etwas Echtem aus, zum Beispiel mit einem Song, an dem mein Tool scheitert."
+    step5: "Ändern", step5Text: "Was nicht funktioniert, wird geändert, auch wenn es mir gefallen hat."
+    */
 
     signalsLabel: "Woraus dieses Projekt besteht",
     signal_people: "Menschen",

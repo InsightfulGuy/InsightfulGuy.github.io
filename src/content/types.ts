@@ -33,7 +33,7 @@ export type HandNote = {
     size?: [number, number]
 }
 
-export type Media =
+type MediaKind =
     | ({ type: "image"; caption?: Localized; notes?: HandNote[] } & Image)
     | {
     type: "video"
@@ -94,6 +94,9 @@ export type Media =
     labels: { x: number; y: number; text: Localized }[]
     caption?: Localized
 } & Image)
+
+/** Any media item can carry a note for me. It shows under the caption in `npm run dev` only. */
+export type Media = MediaKind & { todo?: string }
 
 /** Colour of a card or badge. All from the site palette. */
 export type Tone = "sand" | "soft" | "rust" | "olive" | "ink"
@@ -202,6 +205,8 @@ export type Project = {
     summary: Localized
     /** One-line human question the project explores. Shown on the card and in "At a glance". */
     question?: Localized
+    /** Note for me, shown under the question in `npm run dev` only. */
+    todo?: string
     signals?: Signal[]
     year?: string
     /** What you did, e.g. "Concept, code, art and music". */

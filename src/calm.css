@@ -69,11 +69,6 @@ html.calm {
     clip-path: none;
 }
 
-.calm .steps li {
-    border-top: 1px solid var(--border);
-    padding-block: 18px;
-}
-
 /* ---------- text: bigger, more space, at most about 65 characters per line ---------- */
 
 .calm :is(.prose, .about-text, .about-block > p, .hero-note, .pull-quote-note, .contact > p:not(.email)) {
@@ -90,7 +85,7 @@ html.calm {
     margin-top: 26px;
 }
 
-.calm :is(.work-question, .steps span, .glance dd, .point .point-text.point-text, .explore-panel p, .explore-intro, .media figcaption, .gallery-caption) {
+.calm :is(.work-question, .glance dd, .point .point-text.point-text, .explore-panel p, .explore-intro, .media figcaption, .gallery-caption) {
     font-size: 18px;
     line-height: 1.7;
     max-width: 30rem;

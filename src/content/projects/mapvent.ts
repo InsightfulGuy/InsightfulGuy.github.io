@@ -15,6 +15,7 @@ const mapvent: Project = {
         en: "How do I get to an event without leaving the map?",
         de: "Wie komme ich zu einem Event, ohne die Karte zu verlassen?",
     },
+    todo: "TODO: process moment for the opener question: \"Wie finde ich heute Abend etwas, das zu mir passt?\"",
     signals: ["screen"],
     forWhom: "TODO: who is it for, besides you?",
     testedWith: "TODO: who did you test it with?",

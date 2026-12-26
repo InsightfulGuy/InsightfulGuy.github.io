@@ -234,6 +234,7 @@ const differentMinds: Project = {
     },
     testing: {
         text: [
+            "TODO: process moment: testing with three friends → what happened in the calm view.",
             {
                 en: "Still in the works. Next I'm testing this site with three friends, with calm mode off and on. I'll write down what they do, and change what doesn't work.",
                 de: "Noch in Arbeit. Als Nächstes teste ich diese Seite mit drei Leuten aus meinem Freundeskreis, mit und ohne ruhigen Modus. Ich schreibe auf, was sie machen, und ändere, was nicht funktioniert.",

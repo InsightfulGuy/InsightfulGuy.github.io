@@ -4,7 +4,6 @@ import type { Image, Project } from "./content/types"
 import { useLang } from "./i18n"
 import { workHref } from "./router"
 import Hero from "./Hero"
-import HowIWork from "./HowIWork"
 import Contact from "./Contact"
 import { isVisible } from "./content/todo"
 
@@ -90,7 +89,6 @@ export default function Home({ anchor }: { anchor?: string }) {
                 <WorkList />
             </section>
 
-            <HowIWork />
             {/* "A bit about me" lives on its own page now (nav: About), the homepage stays short */}
 
             <Contact />

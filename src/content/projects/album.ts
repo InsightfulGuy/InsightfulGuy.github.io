@@ -113,6 +113,7 @@ const album: Project = {
 
     process: {
         text: [
+            "TODO: process moment: a caption here about the anonymous survey.",
             "TODO: the songs: how an answer becomes lyrics, then a recording. Add a demo as audio if you can.",
             {
                 en: "==The cover is the front door of the music.== Before a single note plays, it tells you who this is and what it feels like. It should have the same mood as the songs: raw, direct and honest, in the spirit of the 2000s. Recognisable at a glance, but still worth a closer look.",

@@ -160,6 +160,7 @@ const mergersmisfits: Project = {
             },
             {
                 type: "compare",
+                todo: "TODO: process moment: a caption here on the first pencil sketch of Kimberly.",
                 before: {
                     src: "/work/mergers-misfits/sketch-heads-photo.webp",
                     alt: {

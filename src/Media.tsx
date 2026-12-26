@@ -197,7 +197,7 @@ export function MediaItem({ item }: { item: Media }) {
     return (
         <figure className={`media media-${item.type}`}>
             {content}
-            {(caption || extra) && (
+            {(caption || extra || (import.meta.env.DEV && item.todo)) && (
                 <figcaption>
                     {caption && (
                         <span className={isTodo(caption) ? "todo" : undefined}>
@@ -205,6 +205,7 @@ export function MediaItem({ item }: { item: Media }) {
                         </span>
                     )}
                     {extra}
+                    {import.meta.env.DEV && item.todo && <span className="todo"> {item.todo}</span>}
                 </figcaption>
             )}
         </figure>

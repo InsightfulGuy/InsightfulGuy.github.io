@@ -145,6 +145,7 @@ export function ProjectOpener({
                 <Mark name="star" className="mark-title" />
             </h1>
             {isVisible(question) && <p className={`ed-question${isTodo(question) ? " todo" : ""}`}>{question}</p>}
+            {import.meta.env.DEV && project.todo && <p className="todo">{project.todo}</p>}
             {/* how image, sound and interaction meet here: one quiet line, only if filled */}
             {isVisible(thread) && (
                 <p className={`ed-thread${isTodo(thread) ? " todo" : ""}`}>

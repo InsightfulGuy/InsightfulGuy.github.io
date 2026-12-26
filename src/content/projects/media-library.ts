@@ -123,6 +123,7 @@ const mediaLibrary: Project = {
             },
         ],
         text: [
+            "TODO: process moment: a caption here, \"117 statt 106 BPM bei Nirvana\".",
             {
                 en: "It started as a Python tool (FastAPI and SQLite) for my music library. For the BPM I used the librosa library: find the hits in the song, check at which gap they repeat, and place the beats.",
                 de: "Angefangen hat es als Python-Tool (FastAPI und SQLite) für meine Musiksammlung. Für das BPM habe ich die Library librosa benutzt: die Schläge im Song finden, schauen, in welchem Abstand sie sich wiederholen, und die Beats setzen.",
