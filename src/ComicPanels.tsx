@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from "react"
+import { useState } from "react"
 import { useLang } from "./i18n"
 import { workHref } from "./router"
 
@@ -15,7 +15,7 @@ export const TOPICS: {
     width: number
     height: number
     position?: string
-    /** the photo of me: brightened, with grain and a warm stage light that follows the mouse */
+    /** the photo of me: brightened, with a bit of film grain */
     stage?: boolean
     project: string
 }[] = [
@@ -31,20 +31,10 @@ export default function CoverPicture({ topic }: { topic: Topic }) {
     const [missing, setMissing] = useState<Record<string, boolean>>({})
     const active = TOPICS.find((x) => x.id === topic) ?? TOPICS[0]
     const n = TOPICS.indexOf(active) + 1
-    const frame = useRef<HTMLDivElement>(null)
-
-    // the light follows the mouse; written straight to CSS variables, no re-render
-    const follow = (e: PointerEvent<HTMLDivElement>) => {
-        const el = frame.current
-        if (!el || e.pointerType !== "mouse") return
-        const r = el.getBoundingClientRect()
-        el.style.setProperty("--lx", `${((e.clientX - r.left) / r.width) * 100}%`)
-        el.style.setProperty("--ly", `${((e.clientY - r.top) / r.height) * 100}%`)
-    }
 
     return (
         <figure className="cover-pic">
-            <div ref={frame} className={`cover-pic-frame${active.stage ? " is-stage" : ""}`} onPointerMove={follow}>
+            <div className={`cover-pic-frame${active.stage ? " is-stage" : ""}`}>
                 {TOPICS.map((x, i) => {
                     const on = x.id === active.id
                     return missing[x.id] ? null : (
@@ -64,7 +54,6 @@ export default function CoverPicture({ topic }: { topic: Topic }) {
                         />
                     )
                 })}
-                <span className="cover-light" aria-hidden="true" />
                 <span className="cover-grain" aria-hidden="true" />
                 <span className="cover-pic-count" aria-hidden="true">
                     {String(n).padStart(2, "0")} / {String(TOPICS.length).padStart(2, "0")}

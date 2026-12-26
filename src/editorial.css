@@ -479,6 +479,7 @@ html.dark .band-olive {
 .annotated-label b {
     background: var(--pink);
     border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--surface); /* so the dot also shows on dark pictures */
     color: #1e1c1a;
     display: grid;
     font: 700 14px / 1 var(--font-body);
@@ -497,6 +498,7 @@ html.dark .band-olive {
 .annotated-legend {
     display: none;
     font-size: 15px;
+    list-style: decimal;
     margin: 12px 0 0;
     padding-left: 1.6em;
 }

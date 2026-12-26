@@ -412,8 +412,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
 
 /* a blue paper shape offset behind the picture and a strip of yellow tape, like on my collages */
 .cover-pic-frame {
-    --lx: 72%;
-    --ly: 28%;
     aspect-ratio: 3 / 2; /* the drum photo is 7:5, so only a thin strip is cut */
     isolation: isolate;
     position: relative;
@@ -457,13 +455,12 @@ html.dark .lang-switch button[aria-pressed='true'] {
     opacity: 1;
 }
 
-/* the photo is very dark: lift it, a bit more contrast and warmth */
+/* the photo is very dark: lift it and give it a bit more contrast, colours stay as they are */
 .cover-pic-frame img.stage-photo {
-    filter: brightness(1.45) contrast(1.12) saturate(1.2) sepia(0.12);
+    filter: brightness(1.45) contrast(1.12);
 }
 
-/* warm stage light (starts near my face, follows the mouse) and a soft vignette */
-.cover-light,
+/* film grain */
 .cover-grain {
     inset: 0;
     opacity: 0;
@@ -472,21 +469,9 @@ html.dark .lang-switch button[aria-pressed='true'] {
     transition: opacity 0.35s ease;
 }
 
-.cover-light {
-    background:
-        radial-gradient(circle at var(--lx) var(--ly), rgb(247 187 152 / 0.34), rgb(234 75 29 / 0.14) 30%, transparent 54%),
-        radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(20 10 14 / 0.45));
-    mix-blend-mode: screen;
-}
-
-/* film grain */
 .cover-grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode: overlay;
-}
-
-.is-stage .cover-light {
-    opacity: 1;
 }
 
 .is-stage .cover-grain {
@@ -528,7 +513,6 @@ html.dark .lang-switch button[aria-pressed='true'] {
 /* calm mode: no fade, no paper shape or tape, no light or grain */
 .calm .cover-pic-frame::before,
 .calm .cover-pic-frame::after,
-.calm .cover-light,
 .calm .cover-grain {
     display: none;
 }

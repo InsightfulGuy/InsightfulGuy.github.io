@@ -41,6 +41,29 @@ const mergersmisfits: Project = {
         height: 1350,
     },
     links: [],
+    // the lead image right after the opener
+    hero: {
+        type: "image",
+        src: "/work/mergers-misfits/cover-kimberly.webp",
+        alt: {
+            en: "Cover collage: MERGERS & MISFITS in ransom-note letters on grey halftone paper. Below, the corporate cast in black-and-white halftone with a RESTRUCTURED stamp. On the right, Kimberly's head, drawn by hand and coloured, bursts out of a torn rainbow, with yellow stars and purple tape.",
+            de: "Cover-Collage: MERGERS & MISFITS in Erpresserbrief-Buchstaben auf grauem Rasterpapier. Darunter die Konzern-Figuren in schwarz-weissem Raster mit einem RESTRUCTURED-Stempel. Rechts bricht Kimberlys Kopf, von Hand gezeichnet und ausgemalt, aus einem gerissenen Regenbogen, mit gelben Sternen und violettem Klebeband.",
+        },
+        width: 2400,
+        height: 1350,
+        // Hand-drawn notes on top of this image. top/left/width in % of the image.
+        // notes: [
+        //     { src: "/hand/note-title.webp", width: 22, top: 6, left: 70, rotate: -6 },
+        //     { src: "/hand/note-arrow.webp", width: 12, top: 60, left: 8, rotate: 10 },
+        // ],
+        // DRAFT – Tristan to confirm
+        // was: en "Cover art: hand-drawn, zine-style title over the grey corporate skyline, with the cast as silhouettes."
+        //      de "Cover-Art: handgezeichneter Titel im Zine-Stil über der grauen Konzern-Skyline, davor die Figuren als Silhouetten."
+        caption: {
+            en: "The cover, a collage made in Photopea: the grey corporate cast on the left, my hand-drawn Kimberly breaking out on the right.",
+            de: "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht meine handgezeichnete Kimberly aus.",
+        },
+    },
     // DRAFT – Tristan to confirm
     thread: {
         en: "The same action, once grey and corporate, once handmade and loud, always on the beat.",
@@ -113,30 +136,6 @@ const mergersmisfits: Project = {
             ],
         },
         */
-        media: [
-            {
-                type: "image",
-                src: "/work/mergers-misfits/cover-kimberly.webp",
-                alt: {
-                    en: "Cover collage: MERGERS & MISFITS in ransom-note letters on grey halftone paper. Below, the corporate cast in black-and-white halftone with a RESTRUCTURED stamp. On the right, Kimberly's head, drawn by hand and coloured, bursts out of a torn rainbow, with yellow stars and purple tape.",
-                    de: "Cover-Collage: MERGERS & MISFITS in Erpresserbrief-Buchstaben auf grauem Rasterpapier. Darunter die Konzern-Figuren in schwarz-weissem Raster mit einem RESTRUCTURED-Stempel. Rechts bricht Kimberlys Kopf, von Hand gezeichnet und ausgemalt, aus einem gerissenen Regenbogen, mit gelben Sternen und violettem Klebeband.",
-                },
-                width: 2400,
-                height: 1350,
-                // Hand-drawn notes on top of this image. top/left/width in % of the image.
-                // notes: [
-                //     { src: "/hand/note-title.webp", width: 22, top: 6, left: 70, rotate: -6 },
-                //     { src: "/hand/note-arrow.webp", width: 12, top: 60, left: 8, rotate: 10 },
-                // ],
-                // DRAFT – Tristan to confirm
-                // was: en "Cover art: hand-drawn, zine-style title over the grey corporate skyline, with the cast as silhouettes."
-                //      de "Cover-Art: handgezeichneter Titel im Zine-Stil über der grauen Konzern-Skyline, davor die Figuren als Silhouetten."
-                caption: {
-                    en: "The cover, a collage made in Photopea: the grey corporate cast on the left, my hand-drawn Kimberly breaking out on the right.",
-                    de: "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht meine handgezeichnete Kimberly aus.",
-                },
-            },
-        ],
     },
 
     research: {
