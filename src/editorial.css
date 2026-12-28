@@ -29,65 +29,19 @@
     --page-gap: clamp(88px, 12vw, 168px);
     --measure: 34rem;
 
-    --pink: #f04483;
-    --pink-text: #b3205a;
 }
 
 /* ---------- palette 1, light (default) ---------- */
 
 html:not(.dark) {
-    --page: #f1ede4;
-    --deep: #1e1c1a;
-    --warm: #1e1c1a; /* "text on the page" in the older files */
-    --white: #faf8f2;
-    --rust-soft: rgb(240 68 131 / 0.24);
     --lift: none;
 
-    --bg: var(--page);
-    --surface: #faf8f2;
-    --text: #1e1c1a;
-    --muted: #625c55;
-    --border: #cdc4b4;
-    --ink-line: #1e1c1a;
-    --heading: #1e1c1a;
-    --accent: var(--pink-text);
-    --focus: #1e1c1a;
-    --paper: #e6e0d3;
-    --fill: var(--pink);
-    --fill-hover: #ff8fb7;
-    --on-fill: #1e1c1a;
 
     color-scheme: light;
 }
 
-html:not(.dark) .band-olive {
-    --bg: transparent;
-    --surface: #faf8f2;
-    --text: #1e1c1a;
-    --muted: #625c55;
-    --border: #cdc4b4;
-    --ink-line: #1e1c1a;
-    --heading: #1e1c1a;
-    --accent: var(--pink-text);
-    --focus: #1e1c1a;
-    --paper: #e6e0d3;
-    --fill: var(--pink);
-    --fill-hover: #ff8fb7;
-    --on-fill: #1e1c1a;
-}
 
 /* contact and footer stay a dark band: the back cover */
-html:not(.dark) .band-ink {
-    --bg: #1e1c1a;
-    --text: #f1ede4;
-    --muted: #c9c2b5;
-    --border: #55514d;
-    --ink-line: #f1ede4;
-    --heading: #f1ede4;
-    --accent: #ff7baa;
-    --focus: #f1ede4;
-    --surface: #2b2927;
-}
 
 html:not(.dark) body,
 html:not(.dark) .topbar {
@@ -105,27 +59,10 @@ html:not(.dark) .ed-text a {
 }
 
 /* quotes were light text on a dark page; on paper they are ink with a pink bar */
-html:not(.dark) .pull-quote {
-    --text: #1e1c1a;
-    --muted: #625c55;
-    --fill: var(--pink);
-    --focus: #1e1c1a;
-}
 
 /* ---------- palette 1, dark ---------- */
 
-html.dark {
-    --page: #1c1a18;
-    --bg: var(--page);
-    --text: #f1ede4;
-    --muted: #b3ab9e;
-    --accent: #ff7baa;
-    --pink-text: #ff7baa;
-}
 
-html.dark .band-olive {
-    --muted: #b3ab9e;
-}
 
 .dark-switch .switch-icon {
     display: none;
@@ -477,10 +414,10 @@ html.dark .band-olive {
 }
 
 .annotated-label b {
-    background: var(--pink);
+    background: var(--yellow);
     border-radius: 50%;
     box-shadow: 0 0 0 2px var(--surface); /* so the dot also shows on dark pictures */
-    color: #1e1c1a;
+    color: var(--ink);
     display: grid;
     font: 700 14px / 1 var(--font-body);
     height: 28px;
@@ -490,7 +427,7 @@ html.dark .band-olive {
 
 .annotated-label span {
     background: var(--white);
-    color: #1e1c1a;
+    color: var(--ink);
     font: 400 20px / 1.1 var(--font-hand);
     padding: 2px 8px;
 }

@@ -16,24 +16,24 @@
     .band,
     .band-olive,
     .band-ink {
-        --bg: #fff;
-        --page: #fff;
-        --surface: #fff;
-        --text: #111;
-        --heading: #111;
-        --muted: #444;
-        --border: #999;
-        --ink-line: #111;
-        --accent: #111;
+        --bg: var(--paper);
+        --page: var(--paper);
+        --surface: var(--paper);
+        --text: var(--ink);
+        --heading: var(--ink);
+        --muted: color-mix(in srgb, var(--ink) 75%, var(--paper));
+        --border: color-mix(in srgb, var(--ink) 40%, var(--paper));
+        --ink-line: var(--ink);
+        --accent: var(--ink);
         color-scheme: light;
     }
 
     body,
     .topbar,
     .band {
-        background: #fff !important;
+        background: var(--paper) !important;
         border-image: none !important;
-        color: #111 !important;
+        color: var(--ink) !important;
     }
 
     /* nothing to click on paper */
@@ -94,7 +94,7 @@
 
     .embed {
         aspect-ratio: auto !important;
-        border: 1px solid #999;
+        border: 1px solid color-mix(in srgb, var(--ink) 40%, var(--paper));
     }
 
     .embed-fallback {

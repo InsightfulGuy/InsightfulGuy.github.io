@@ -1,4 +1,5 @@
 import type { Project } from "./types"
+import { isTodo } from "./todo"
 import mergersmisfits from "./projects/mergersmisfits"
 import album from "./projects/album"
 import deskCompanion from "./projects/desk-companion"
@@ -25,19 +26,37 @@ if (import.meta.env.DEV) {
     const ids = new Set<string>()
     for (const p of allProjects) {
         if (ids.has(p.id)) console.warn(`[portfolio] Duplicate project id "${p.id}".`)
+        // context is needed for the tag line (type · context · year)
+        const ctx = typeof p.context === "string" ? p.context : p.context?.en ?? ""
+        if (!ctx.trim() || isTodo(ctx)) console.warn(`[portfolio] ${p.id}: context missing (e.g. "Freizeit", "Schule (VA)")`)
         ids.add(p.id)
     }
 
-    // long texts are only flagged, never cut: reviewers scan, so aim for ~120 words per section
+    // body text that's actually on the page (opener, quote, tested, learned, series texts; captions don't count).
+    // Only flagged, never cut: aim for 100–200 words per project.
     const en = (v: unknown) => (typeof v === "string" ? v : ((v as { en?: string } | undefined)?.en ?? ""))
-    const words = (s: string) => s.split(/\s+/).filter(Boolean).length
+    const words = (s: string) => (s.trimStart().startsWith("TODO") ? 0 : s.split(/\s+/).filter(Boolean).length)
+    const quoteOf = (p: Project) => [p.idea, p.process, p.prototype, p.outcome].find((s) => s?.quote)?.quote
+    const counts: Record<string, number> = {}
     for (const p of allProjects) {
-        for (const key of ["idea", "research", "process", "prototype", "outcome", "testing", "reflection"] as const) {
-            const texts = (p[key]?.text ?? []).map(en).filter((t) => !t.trimStart().startsWith("TODO"))
-            const n = words(texts.join(" "))
-            if (n > 120) console.warn(`[portfolio] ${p.id} / ${key}: ${n} words (aim for ~120)`)
-        }
+        const q = quoteOf(p)
+        const parts = [
+            en(p.intro ?? p.summary),
+            en(p.thread),
+            en(q?.text),
+            en(q?.note),
+            ...(p.testing?.text ?? []).map(en),
+            ...(p.testing?.rounds ?? []).flatMap((r) => [r.who, r.did, r.changed].map(en)),
+            ...(p.reflection?.text ?? []).map(en),
+            ...(p.series ?? []).flatMap((s) => [
+                ...(Array.isArray(s.intro) ? s.intro : s.intro ? [s.intro] : []).map(en),
+                ...s.pieces.flatMap((x) => ("details" in x ? (x.details ?? []).map((d) => en(d.text)) : [])),
+            ]),
+        ]
+        counts[p.id] = parts.reduce((n, s) => n + words(s), 0)
+        if (counts[p.id] > 200) console.warn(`[portfolio] ${p.id}: ${counts[p.id]} words of body text (aim for 100–200)`)
     }
+    console.info("[portfolio] words of body text per project:", counts)
 
     // Drawings & Collage counts as one work: 8 to 10 pieces, warn under 6 or over 12 (slots don't count)
     for (const p of allProjects) {

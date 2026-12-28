@@ -63,7 +63,7 @@ const en = {
         "I do programming tasks/study during the week and games + music in my free time. Currently doing my apprenticeship at [Worldline Schweiz AG](https://worldline.com/en-ch/home) and my Berufsschule at [TBZ](https://tbz.ch/).",
     heroDesignIntro:
         "I’m Tristan. I'm doing an IT apprenticeship. Outside of work I make pixel-art games, record music, and draw, collage and design in a messy zine style. What interests me most is the moment where code, image and sound meet the person using them.",
-    viewWork: "See what I've made",
+    viewWork: "My Projects",
     heroPanel1Alt: "Tristan playing his electronic drum kit in a dark room, a laptop open next to the cymbals",
     // describe the drawing / screenshot here once you add them
     heroPanel2Alt: "Pencil sketch for an album cover: two faces looking at each other",
@@ -123,6 +123,13 @@ const en = {
     galleryTitle: "Pictures",
     section_idea: "Idea",
     section_testing: "Testing",
+    // DRAFT – Tristan to confirm (project page labels)
+    pjProcess: "Process",
+    pjTested: "Tested",
+    pjTime: "Time",
+    pjRole: "My role",
+    pjTools: "Tools",
+    pjTeam: "Team",
     section_process: "Sketches & process",
     section_prototype: "Prototype",
     section_outcome: "Outcome",
@@ -242,7 +249,7 @@ const de: Dict = {
         "Unter der Woche entwickle ich Webanwendungen, in meiner Freizeit Games und Musik. Zurzeit mache ich meine Lehre bei der [Worldline Schweiz AG](https://worldline.com/en-ch/home) und die Berufsschule an der [TBZ Zürich](https://tbz.ch/).",
     heroDesignIntro:
         "Ich bin Tristan und mache eine Informatiklehre. Neben der Arbeit mache ich Pixel-Art-Games, nehme Musik auf und zeichne, collagiere und gestalte im chaotischen Zine-Stil. Am meisten interessiert mich der Moment, in dem Code, Bild und Ton auf die Person treffen, die sie benutzt.",
-    viewWork: "Schau, was ich gemacht habe",
+    viewWork: "Meine Projekte",
     heroPanel1Alt: "Tristan spielt in einem dunklen Zimmer auf seinem E-Drum-Set, neben den Becken ein aufgeklappter Laptop",
     heroPanel2Alt: "Bleistiftskizze für ein Albumcover: zwei Gesichter schauen sich an",
     heroPanel3Alt: "Cover-Art von meinem Game Mergers & Misfits",
@@ -300,6 +307,13 @@ const de: Dict = {
     galleryTitle: "Bilder",
     section_idea: "Idee",
     section_testing: "Testen",
+    // DRAFT – Tristan to confirm
+    pjProcess: "Prozess",
+    pjTested: "Getestet",
+    pjTime: "Zeitraum",
+    pjRole: "Meine Rolle",
+    pjTools: "Tools",
+    pjTeam: "Team",
     section_process: "Skizzen & Prozess",
     section_prototype: "Prototyp",
     section_outcome: "Ergebnis",

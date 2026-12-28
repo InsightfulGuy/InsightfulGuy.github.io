@@ -49,14 +49,6 @@ html.calm {
 
 /* the light paper turns into quiet boxes, so nothing is very bright */
 .calm :is(.bubble, .panel, .notepad, .glance, .explore-panel, [aria-labelledby='sec-idea'] .pull-quote) {
-    --surface: #3a3633;
-    --text: var(--warm);
-    --muted: #d3ccc0;
-    --border: #6b655e;
-    --ink-line: var(--warm);
-    --heading: var(--warm);
-    --accent: var(--warm);
-    --focus: var(--warm);
     color: var(--warm);
 }
 
@@ -189,15 +181,7 @@ html.calm {
 
 /* on the light page the paper pieces just become plain light boxes */
 html:not(.dark).calm :is(.bubble, .panel, .notepad, .glance, .explore-panel, [aria-labelledby='sec-idea'] .pull-quote) {
-    --surface: #faf8f2;
-    --text: #1e1c1a;
-    --muted: #625c55;
-    --border: #cdc4b4;
-    --ink-line: #1e1c1a;
-    --heading: #1e1c1a;
-    --accent: #1e1c1a;
-    --focus: #1e1c1a;
-    color: #1e1c1a;
+    color: var(--text);
 }
 
 /* calm: no tilts and no tape in the sketchbook, text stays in one column */

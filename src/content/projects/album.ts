@@ -5,7 +5,10 @@ import type { Project } from "../types"
 const album: Project = {
     id: "album",
     title: { en: "Album + visual identity", de: "Album + visuelle Identität" },
-    type: { en: "Music · Visual identity", de: "Musik · Visuelle Identität" },
+    // was: { en: "Music · Visual identity", de: "Musik · Visuelle Identität" }, now starts with "Album" for the tag line
+    type: { en: "Album · Visual identity", de: "Album · Visuelle Identität" },
+    context: { en: "School (VA)", de: "Schule (VA)" },
+    year: "2026",
     summary: {
         en: "A rock album about the struggles and worries of Gen Z, with its own cover, booklet and disc. It's my Vertiefungsarbeit, part of the final grade of my apprenticeship.",
         de: "Ein Rockalbum über die Sorgen und Kämpfe der Gen Z, mit eigenem Cover, Booklet und eigener Disc. Es entsteht als meine Vertiefungsarbeit, die Teil meines Lehrabschlusses ist.",

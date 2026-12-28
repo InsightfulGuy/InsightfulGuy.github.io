@@ -7,6 +7,7 @@ const differentMinds: Project = {
     // TODO: I may rename it. Idea, so it's about the principles and not only this site: "Designing for different minds" / "Gestalten für verschiedene Köpfe"
     title: { en: "Designing my portfolio for different minds", de: "Mein Portfolio für verschiedene Köpfe gestalten" },
     type: { en: "Web · Inclusive design", de: "Web · Inklusives Design" },
+    context: "TODO: context: free time, school or apprenticeship?",
     summary: {
         en: "This website, with a calm mode you can switch on at the top of every page.",
         de: "Diese Website, mit einem ruhigen Modus, den man oben auf jeder Seite einschalten kann.",

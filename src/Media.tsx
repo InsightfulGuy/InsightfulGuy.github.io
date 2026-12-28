@@ -105,11 +105,9 @@ export function SlotBox({ label, kind = "image" }: { label: string; kind?: strin
     )
 }
 
-/** Every picture needs a caption. A missing one shows up as a TODO in `npm run dev`. */
-const NEEDS_CAPTION = new Set<Media["type"]>(["image", "video", "compare", "annotated", "embed", "youtube"])
-
-/** One image, video, audio clip, YouTube video, playable embed or before/after pair. */
-export function MediaItem({ item }: { item: Media }) {
+/** One image, video, audio clip, YouTube video, playable embed or before/after pair.
+ *  No caption = nothing under it. hideCaption: the caption is shown somewhere else (a note next to it). */
+export function MediaItem({ item, hideCaption = false }: { item: Media; hideCaption?: boolean }) {
     const { t, tx } = useLang()
     if (item.type === "slot") {
         if (!import.meta.env.DEV) return null
@@ -120,7 +118,7 @@ export function MediaItem({ item }: { item: Media }) {
             </figure>
         )
     }
-    const raw = item.caption ? tx(item.caption) : NEEDS_CAPTION.has(item.type) ? "TODO: add a caption" : ""
+    const raw = item.caption && !hideCaption ? tx(item.caption) : ""
     const caption = isVisible(raw) ? raw : undefined
     let content
     let extra = null

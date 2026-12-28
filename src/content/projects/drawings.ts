@@ -5,6 +5,12 @@ const drawings: Project = {
     id: "drawings",
     title: { en: "Drawings & Collage", de: "Zeichnungen & Collagen" },
     type: { en: "Drawing · Collage", de: "Zeichnung · Collage" },
+    context: "TODO: context: free time, school or apprenticeship?",
+    // DRAFT – Tristan to confirm (opener; EN is your sentence, the summary below stays as it is)
+    intro: {
+        en: "I mostly work with collage and edits, starting from quick sketches.",
+        de: "Ich arbeite meistens mit Collagen und Bearbeitungen, ausgehend von schnellen Skizzen.",
+    },
     summary: {
         en: "Doodles, collages and zine pages: the things I make without a plan. This is where my visual style comes from.",
         de: "Doodles, Collagen und Zine-Seiten: die Dinge, die ich ohne Plan mache. Hier entsteht mein visueller Stil.",
@@ -59,11 +65,182 @@ const drawings: Project = {
                 { slot: "My drawing or collage", caption: "TODO: comic", soundsLike: "TODO: → song or genre" },
             ],
         },
+        // Jugendstreik: new collages from my own photos (Dec 2026). Text: Tristan's own (EN), DE is a draft.
+        // The old series (SRF photos, old collages) is kept in a comment at the end of this file.
+        // TODO: the PNGs are 12–13 MB each. A WebP copy (about 2000 px high) would load much faster.
+        {
+            title: { en: "Reacting to the world", de: "Auf die Welt reagieren" },
+            subtitle: { en: "Jugendstreik Zürich, 20.11.2026", de: "Jugendstreik Zürich, 20.11.2026" },
+            intro: [
+                {
+                    en: "All photos were taken by me on 20 November 2026 during the Jugendstreik (youth strike) in Zürich. Young people across Switzerland went on strike that day against rising military spending and cuts to education, health and climate protection. The march in Zürich took place in the evening. I walked with it and photographed it with my phone.",
+                    de: "Alle Fotos habe ich am 20. November 2026 am Jugendstreik in Zürich gemacht. Jugendliche in der ganzen Schweiz streikten an diesem Tag gegen steigende Militärausgaben und Kürzungen bei Bildung, Gesundheit und Klimaschutz. Der Umzug in Zürich fand am Abend statt. Ich bin mitgelaufen und habe ihn mit meinem Handy fotografiert.",
+                },
+                {
+                    en: "The people in my photos didn't agree to be shown online, and taking part in a demonstration is personal information. In Switzerland, everyone has the right to decide whether pictures of them are published. My portfolio is a public website, so I made every recognizable face unrecognizable. In the source photos, faces are covered with a neutral mosaic. This shows the original scene as honestly as possible, with only the faces hidden.",
+                    de: "Die Menschen auf meinen Fotos haben natürlich nicht zugestimmt, online gezeigt zu werden, und die Teilnahme an einer Demonstration ist eine persönliche Information. In der Schweiz darf jede Person selbst entscheiden, ob Bilder von ihr veröffentlicht werden. Mein Portfolio ist eine öffentliche Website, darum habe ich jedes erkennbare Gesicht unkenntlich gemacht. In den Ausgangsfotos sind die Gesichter mit einem neutralen Mosaik verdeckt. So zeige ich die Szene so ehrlich wie möglich, nur die Gesichter sind versteckt.",
+                },
+                {
+                    en: "In the collages, faces are covered with paper faces: small torn paper cut-outs with drawn expressions. They protect people's identity but also give them a voice back. Instead of erasing them, I show what the evening felt like: determined, tired, loud, unsure, hopeful.",
+                    de: "In den Collagen sind die Gesichter mit Papiergesichtern verdeckt: kleine gerissene Papierschnipsel mit gezeichneten Gesichtsausdrücken. Sie schützen die Identität der Menschen, geben ihnen aber auch eine Stimme zurück. Statt sie auszulöschen, zeige ich, wie sich der Abend angefühlt hat: entschlossen, müde, laut, unsicher, hoffnungsvoll.",
+                },
+            ],
+            pieces: [
+                {
+                    src: "/collages/Jugendstreik_1_Bildung_statt_Bomben.png",
+                    alt: {
+                        en: "Collage on grid paper: BILDUNG in ransom-note letters, then “statt” and a school timetable with crossed-out subjects, every Friday marked STREIK and circled in red. Below, a photo of the evening march with the banner “Jugend gegen Krieg und Krise!”, paper faces over the people, “UNENTSCHULDIGT!” in red and a scrap with the pirate flag. At the bottom, BOMBEN crossed out in purple.",
+                        de: "Collage auf Karopapier: BILDUNG in Erpresserbrief-Buchstaben, dann «statt» und ein Stundenplan mit durchgestrichenen Fächern, jeder Freitag mit STREIK markiert und rot eingekreist. Darunter ein Foto des Abendumzugs mit dem Banner «Jugend gegen Krieg und Krise!», Papiergesichter über den Menschen, «UNENTSCHULDIGT!» in Rot und ein Schnipsel mit der Piratenflagge. Unten BOMBEN, violett durchgestrichen.",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "1. Bildung statt Bomben",
+                    details: [
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "A school timetable where music, art and theatre are crossed out and every Friday says “STREIK”. Below it are my photo of the march and a scrap of the pirate flag. A teacher's red pen marks the strike as “unentschuldigt” (unexcused), the school's view of a day when students were learning something else. The word “Bomben” is crossed out in purple.",
+                                // DRAFT – Tristan to confirm
+                                de: "Ein Stundenplan, in dem Musik, Bildnerisches Gestalten und Theater durchgestrichen sind und an jedem Freitag «STREIK» steht. Darunter mein Foto vom Umzug und ein Schnipsel der Piratenflagge. Ein roter Lehrerstift markiert den Streik als «unentschuldigt», so sieht die Schule einen Tag, an dem die Schülerinnen und Schüler etwas anderes gelernt haben. Das Wort «Bomben» ist violett durchgestrichen.",
+                            },
+                        },
+                    ],
+                },
+                {
+                    src: "/collages/Jugendstreik_2_Gen_Z.png",
+                    alt: {
+                        en: "Black collage: the pirate flag in colour, with red flags around it, above a black-and-white crowd whose faces are covered with drawn paper faces. Typewriter strips read “Ihr nennt uns die Zukunft.” and “Wir sind aber”, then JETZT DA. on purple.",
+                        de: "Schwarze Collage: die Piratenflagge in Farbe, rundherum rote Fahnen, über einer schwarz-weissen Menge, deren Gesichter mit gezeichneten Papiergesichtern verdeckt sind. Schreibmaschinenstreifen: «Ihr nennt uns die Zukunft.» und «Wir sind aber», dann JETZT DA. auf Violett.",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "2. Gen Z",
+                    details: [
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "The pirate flag, the symbol of Gen Z protests worldwide, in colour above a black-and-white crowd. The text strips say: “Ihr nennt uns die Zukunft. Wir sind aber jetzt da.” (You call us the future. But we're here now.)",
+                                // DRAFT – Tristan to confirm
+                                de: "Die Piratenflagge, das Symbol der Gen-Z-Proteste weltweit, in Farbe über einer schwarz-weissen Menge. Auf den Textstreifen steht: «Ihr nennt uns die Zukunft. Wir sind aber jetzt da.»",
+                            },
+                        },
+                    ],
+                },
+                {
+                    src: "/collages/Jugendstreik_3_Wer_schuetzt_unsere_Zukunft.png",
+                    alt: {
+                        en: "Collage torn in two: the pirate flag above, the crowd in red smoke with flags below, people covered with paper faces. In the light gap between them: “Echte Sicherheit statt Aufrüstung” on black and red strips. Ransom-note letters ask “Wer schützt unsere Zukunft?”",
+                        de: "Collage, in zwei Teile gerissen: oben die Piratenflagge, unten die Menge in rotem Rauch mit Fahnen, die Menschen mit Papiergesichtern verdeckt. In der hellen Lücke dazwischen: «Echte Sicherheit statt Aufrüstung» auf schwarzen und roten Streifen. Erpresserbrief-Buchstaben fragen «Wer schützt unsere Zukunft?»",
+                    },
+                    width: 2100,
+                    height: 2970,
+                    title: "3. Wer schützt unsere Zukunft?",
+                    details: [
+                        {
+                            label: { en: "Idea", de: "Idee" },
+                            text: {
+                                en: "Two of my photos torn apart: the pirate flag above, the crowd in smoke below. In the gap is a demand from the march: “Echte Sicherheit statt Aufrüstung” (real security instead of rearmament). The headline asks who actually protects our future.",
+                                // DRAFT – Tristan to confirm
+                                de: "Zwei meiner Fotos, auseinandergerissen: oben die Piratenflagge, unten die Menge im Rauch. In der Lücke steht eine Forderung vom Umzug: «Echte Sicherheit statt Aufrüstung». Die Überschrift fragt, wer unsere Zukunft eigentlich schützt.",
+                            },
+                        },
+                    ],
+                },
+            ],
+            // DRAFT – Tristan to confirm (Tristan's process note, shortened to the credit line)
+            credit: {
+                en: "Photos: my own, Jugendstreik Zürich, 20.11.2026. Faces made unrecognizable to protect the people shown. Collages, paper faces and comic banner made in Photopea.",
+                de: "Fotos: meine eigenen, Jugendstreik Zürich, 20.11.2026. Gesichter unkenntlich gemacht, um die gezeigten Menschen zu schützen. Collagen, Papiergesichter und Comic-Banner in Photopea gemacht.",
+            },
+        },
+        {
+            // DRAFT – Tristan to confirm
+            // DRAFT – Tristan to confirm; was: title: { en: "History collages", de: "Geschichts-Collagen" },
+            title: { en: "History", de: "Geschichte" },
+            intro: "TODO: one sentence: which moments in history, and what you used.",
+            pieces: [
+                { slot: "History collage", caption: "TODO: caption" },
+                { slot: "History collage", caption: "TODO: caption" },
+            ],
+        },
+        {
+            // DRAFT – Tristan to confirm
+            title: { en: "Process", de: "Prozess" },
+            intro: "TODO: one sentence about how a piece starts on paper.",
+            // the four pencil sketches from the album (they're also on the album page). TODO: keep 1–2 here.
+            pieces: [
+                {
+                    src: "/work/album-artwork/sketch-faces.webp",
+                    alt: {
+                        en: "Pencil sketch: two faces in profile look at each other in front of grid walls, with the word Maske above them",
+                        de: "Bleistiftskizze: zwei Gesichter im Profil schauen sich vor Gitterwänden an, darüber das Wort Maske",
+                    },
+                    width: 967,
+                    height: 854,
+                    caption: { en: "Face to face, pencil", de: "Gegenüber, Bleistift" },
+                },
+                {
+                    src: "/work/album-artwork/sketch-street.webp",
+                    alt: {
+                        en: "Pencil sketch: a road with street lamps, two masked faces in profile and the word Maske in the middle",
+                        de: "Bleistiftskizze: eine Strasse mit Lampen, zwei maskierte Gesichter im Profil und in der Mitte das Wort Maske",
+                    },
+                    width: 774,
+                    height: 756,
+                    caption: { en: "Street, pencil", de: "Strasse, Bleistift" },
+                },
+                {
+                    src: "/work/album-artwork/sketch-portrait.webp",
+                    alt: {
+                        en: "Pencil sketch: a face seen from the front, split by a vertical line, inside two circles",
+                        de: "Bleistiftskizze: ein Gesicht von vorne, durch eine senkrechte Linie geteilt, in zwei Kreisen",
+                    },
+                    width: 910,
+                    height: 808,
+                    caption: { en: "Split face, pencil", de: "Geteiltes Gesicht, Bleistift" },
+                },
+                {
+                    src: "/work/album-artwork/sketch-rings.webp",
+                    alt: {
+                        en: "Pencil sketch: rings like on a disc, with the letters of Maske running from top to bottom",
+                        de: "Bleistiftskizze: Ringe wie auf einer Disc, die Buchstaben von Maske laufen von oben nach unten",
+                    },
+                    width: 728,
+                    height: 723,
+                    caption: { en: "Rings, pencil", de: "Ringe, Bleistift" },
+                },
+                { slot: "Photo: cutouts on the table, or a sketchbook spread" },
+                // The zine spread's file was removed from public/, so it's left out for now:
+                // {
+                //     src: "/work/album-artwork/zine-spread.webp",
+                //     alt: {
+                //         en: "Black-and-white zine spread with torn typewriter text, handwritten lyrics, film strips, crowd photos and strips of blue tape over the eyes",
+                //         de: "Schwarz-weisse Zine-Doppelseite mit gerissenem Schreibmaschinentext, handgeschriebenen Songzeilen, Filmstreifen, Konzertfotos und blauem Klebeband über den Augen",
+                //     },
+                //     width: 1812,
+                //     height: 1290,
+                //     caption: { en: "Zine spread with lyrics by Negative Approach and Descendents", de: "Zine-Doppelseite mit Songtexten von Negative Approach und Descendents" },
+                // },
+            ],
+        },
+    ],
+
+    reflection: {
+        text: ["TODO: what does drawing first change about the things you make?"],
+    },
+}
+
+export default drawings
+
+// Old Jugendstreik series (old collages, SRF source photos), replaced in Dec 2026. Kept for reference:
+/*
         // Replaces the "Reacting to the world" slots. Text: Tristan's own (EN), DE is a draft.
         // All source photos are SRF's, none are mine. Removed from the intro: "I took part myself and photographed the march."
         // TODO: the PNGs are 12–13 MB each. A WebP copy (about 2000 px high) would load much faster.
         {
-            title: "Jugendstreik, 20.11.2026",
+            // DRAFT – Tristan to confirm: series name from the brief; was: title: "Jugendstreik, 20.11.2026" (now the small line under it)
+            title: { en: "Reacting to the world", de: "Auf die Welt reagieren" },
+            subtitle: "Jugendstreik, 20.11.2026",
             intro: [
                 {
                     en: "On 20 November 2026, young people in about ten Swiss cities went on strike against rising military spending and cuts to education, health and climate protection. It was part of an international youth strike under the slogan “Fight for our future, not their wars!”. In this series I turn the day into three collages. Each one uses a different visual language and asks a different question about security, education and who gets to talk about the future.",
@@ -204,80 +381,4 @@ const drawings: Project = {
             // DRAFT – Tristan to confirm (all source photos are from SRF)
             credit: { en: "Collages: Tristan Evans. Source photos: SRF.", de: "Collagen: Tristan Evans. Ausgangsfotos: SRF." },
         },
-        {
-            // DRAFT – Tristan to confirm
-            title: { en: "History collages", de: "Geschichts-Collagen" },
-            intro: "TODO: one sentence: which moments in history, and what you used.",
-            pieces: [
-                { slot: "History collage", caption: "TODO: caption" },
-                { slot: "History collage", caption: "TODO: caption" },
-            ],
-        },
-        {
-            // DRAFT – Tristan to confirm
-            title: { en: "Process", de: "Prozess" },
-            intro: "TODO: one sentence about how a piece starts on paper.",
-            // the four pencil sketches from the album (they're also on the album page). TODO: keep 1–2 here.
-            pieces: [
-                {
-                    src: "/work/album-artwork/sketch-faces.webp",
-                    alt: {
-                        en: "Pencil sketch: two faces in profile look at each other in front of grid walls, with the word Maske above them",
-                        de: "Bleistiftskizze: zwei Gesichter im Profil schauen sich vor Gitterwänden an, darüber das Wort Maske",
-                    },
-                    width: 967,
-                    height: 854,
-                    caption: { en: "Face to face, pencil", de: "Gegenüber, Bleistift" },
-                },
-                {
-                    src: "/work/album-artwork/sketch-street.webp",
-                    alt: {
-                        en: "Pencil sketch: a road with street lamps, two masked faces in profile and the word Maske in the middle",
-                        de: "Bleistiftskizze: eine Strasse mit Lampen, zwei maskierte Gesichter im Profil und in der Mitte das Wort Maske",
-                    },
-                    width: 774,
-                    height: 756,
-                    caption: { en: "Street, pencil", de: "Strasse, Bleistift" },
-                },
-                {
-                    src: "/work/album-artwork/sketch-portrait.webp",
-                    alt: {
-                        en: "Pencil sketch: a face seen from the front, split by a vertical line, inside two circles",
-                        de: "Bleistiftskizze: ein Gesicht von vorne, durch eine senkrechte Linie geteilt, in zwei Kreisen",
-                    },
-                    width: 910,
-                    height: 808,
-                    caption: { en: "Split face, pencil", de: "Geteiltes Gesicht, Bleistift" },
-                },
-                {
-                    src: "/work/album-artwork/sketch-rings.webp",
-                    alt: {
-                        en: "Pencil sketch: rings like on a disc, with the letters of Maske running from top to bottom",
-                        de: "Bleistiftskizze: Ringe wie auf einer Disc, die Buchstaben von Maske laufen von oben nach unten",
-                    },
-                    width: 728,
-                    height: 723,
-                    caption: { en: "Rings, pencil", de: "Ringe, Bleistift" },
-                },
-                { slot: "Photo: cutouts on the table, or a sketchbook spread" },
-                // The zine spread's file was removed from public/, so it's left out for now:
-                // {
-                //     src: "/work/album-artwork/zine-spread.webp",
-                //     alt: {
-                //         en: "Black-and-white zine spread with torn typewriter text, handwritten lyrics, film strips, crowd photos and strips of blue tape over the eyes",
-                //         de: "Schwarz-weisse Zine-Doppelseite mit gerissenem Schreibmaschinentext, handgeschriebenen Songzeilen, Filmstreifen, Konzertfotos und blauem Klebeband über den Augen",
-                //     },
-                //     width: 1812,
-                //     height: 1290,
-                //     caption: { en: "Zine spread with lyrics by Negative Approach and Descendents", de: "Zine-Doppelseite mit Songtexten von Negative Approach und Descendents" },
-                // },
-            ],
-        },
-    ],
-
-    reflection: {
-        text: ["TODO: what does drawing first change about the things you make?"],
-    },
-}
-
-export default drawings
+*/

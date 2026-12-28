@@ -49,10 +49,6 @@
 
 .pull-quote {
     /* rust block: everything on it is beige */
-    --text: var(--beige);
-    --muted: var(--beige);
-    --fill: var(--beige);
-    --focus: var(--beige);
     background: var(--rust);
     border-radius: var(--radius);
     color: var(--text);
@@ -151,7 +147,7 @@
 }
 
 .point:nth-child(3n) {
-    background: var(--olive);
+    background: var(--ink);
     border-color: transparent;
     color: var(--beige);
 }
@@ -161,7 +157,7 @@
 }
 
 .point:nth-child(3n) .point-text {
-    color: #b9b4a8;
+    color: var(--muted);
 }
 
 /* ---------- explorer (image with clickable spots) ---------- */
@@ -215,12 +211,12 @@
 
 .spot:hover,
 .spot[aria-pressed='true'] {
-    background: rgb(200 26 102 / 0.08);
+    background: var(--tint);
     border-color: var(--rust);
 }
 
 .spot:focus-visible {
-    outline: 3px solid var(--olive);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
 }
 
@@ -324,7 +320,7 @@
 }
 
 .tone-olive.badge {
-    background: var(--olive);
+    background: var(--ink);
     color: var(--beige);
 }
 
@@ -385,7 +381,7 @@
 
 /* full width, even though the page itself is a narrow column */
 .project-page .project-banner {
-    background: var(--paper);
+    background: var(--surface);
     height: clamp(200px, 30vw, 400px);
     margin: 22px calc(50% - 50vw) 0;
     overflow: hidden;

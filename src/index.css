@@ -10,29 +10,8 @@
  * tokens below, so every component inside it picks up the right colours.
  */
 :root {
-    --olive: #3b4a30;
-    --olive-deep: #2e3a26;
-    --beige: #f4eee2;
-    --sand: #e7dcc7;
-    --ink: #17170f;
-    --rust: #b4472c;
-    --rust-dark: #9a3a23;
-    --rust-soft: #f0d2c4; /* light shapes, e.g. the circle behind the portrait */
 
     /* default band = beige */
-    --bg: var(--beige);
-    --surface: #fbf8f1;
-    --text: var(--ink);
-    --muted: #5a5749;
-    --border: #d6ccb6;
-    --ink-line: var(--ink);
-    --heading: var(--olive);
-    --accent: var(--olive); /* text accents that must stay readable */
-    --focus: var(--olive);
-    --paper: var(--sand);
-    --fill: var(--rust); /* buttons, badges, markers, underlines */
-    --fill-hover: var(--rust-dark);
-    --on-fill: var(--beige);
 
     --display: 'Fraunces', Georgia, 'Times New Roman', serif;
     --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -42,37 +21,7 @@
     color-scheme: light;
 }
 
-.band-olive {
-    --bg: var(--olive);
-    --surface: #45553a;
-    --text: var(--beige);
-    --muted: #cfc8b0;
-    --border: #5b6b4e;
-    --ink-line: var(--beige);
-    --heading: var(--beige);
-    --accent: var(--beige);
-    --focus: var(--beige);
-    --paper: var(--olive-deep);
-    --fill: var(--beige);
-    --fill-hover: var(--sand);
-    --on-fill: var(--ink);
-}
 
-.band-ink {
-    --bg: var(--ink);
-    --surface: #22221a;
-    --text: var(--beige);
-    --muted: #b4ae98;
-    --border: #3a392e;
-    --ink-line: var(--beige);
-    --heading: var(--rust); /* only used for big headings (24px+) */
-    --accent: var(--beige);
-    --focus: var(--beige);
-    --paper: #22221a;
-    --fill: var(--beige);
-    --fill-hover: var(--sand);
-    --on-fill: var(--ink);
-}
 
 /* full-width background behind a centered .container, no extra markup needed */
 .band {
@@ -361,11 +310,11 @@
 }
 
 .rich-link:hover {
-    color: var(--accent);
+    color: var(--text);
 }
 
 .more-link {
-    color: var(--accent);
+    color: var(--text);
     display: inline-block;
     font-size: 14px;
     font-weight: 600;
@@ -410,7 +359,7 @@
 }
 
 .status {
-    color: var(--accent);
+    color: var(--text);
     font-size: 11px;
     white-space: nowrap;
     width: fit-content;
@@ -479,7 +428,7 @@
 }
 
 .skills-compact dt {
-    color: var(--accent);
+    color: var(--text);
     font-size: 11px;
 }
 
@@ -508,7 +457,7 @@
 }
 
 .back-link:hover {
-    color: var(--accent);
+    color: var(--text);
 }
 
 .project-header {
@@ -619,7 +568,7 @@
 }
 
 .project-nav a:hover {
-    border-color: var(--olive);
+    border-color: var(--ink);
 }
 
 .project-nav a[rel='next'] {
@@ -654,7 +603,7 @@
 .media img,
 .media video,
 .media .frame {
-    background: var(--paper);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     display: block;
@@ -710,7 +659,7 @@
 }
 
 .full-res {
-    color: var(--accent);
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -738,7 +687,7 @@
 
 .gallery-thumb {
     aspect-ratio: 1;
-    background: var(--paper);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     cursor: zoom-in;
@@ -750,7 +699,7 @@
 }
 
 .gallery-thumb:hover {
-    border-color: var(--olive);
+    border-color: var(--ink);
 }
 
 .gallery-thumb img {
@@ -780,7 +729,7 @@ body:has(.lightbox[open]) {
 }
 
 .lightbox::backdrop {
-    background: rgb(23 23 15 / 0.94);
+    background: color-mix(in srgb, var(--ink) 94%, transparent);
 }
 
 .lightbox-inner {

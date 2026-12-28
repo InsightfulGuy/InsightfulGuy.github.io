@@ -8,6 +8,7 @@ import "./dark" // sets the dark class before the first paint
 import "./editorial.css" // page-by-page layout, light paper + dark version
 import "./frame.css" // calm frame: one grotesk, handwriting only for accents
 import "./calm.css" // only does something in calm mode
+import "./theme.css" // every colour of the site
 import "./print.css" // clean PDF when you print a page
 
 // printing: open folded text and load every picture first

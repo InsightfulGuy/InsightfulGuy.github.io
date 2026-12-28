@@ -1,11 +1,13 @@
 import type { Project } from "../types"
 
 // Media for this project goes in public/work/media-library/
-// The browser version of the BPM extractor lives in public/work/media-library/app/index.html
+// The web version of the whole app lives in public/media-library/ (Media_library repo: npm run build:web, then copy dist-web/)
+// The old one-file BPM extractor (public/work/media-library/app/index.html) is still the embed further down
 const mediaLibrary: Project = {
     id: "media-library",
     title: { en: "My personal Media Library", de: "Meine persönliche Mediathek" },
     type: { en: "Software · Sound", de: "Software · Sound" },
+    context: { en: "Apprenticeship/free time", de: "Lehre/Freizeit" },
     summary: {
         en: "A media library that displays, plays and reads the metadata of my songs, with a built-in BPM extractor (beats per minute).",
         de: "Eine Mediathek, die meine Songs anzeigt, abspielt und ihre Metadaten ausliest, mit eingebautem BPM-Extractor (Beats pro Minute).",
@@ -58,8 +60,9 @@ const mediaLibrary: Project = {
     links: [
         { label: "GitHub", url: "https://github.com/InsightfulGuy/Media_library" },
         {
-            label: { en: "Open BPM Webpage-Version Extractor", de: "BPM-Extractor Web-Version öffnen" },
-            url: "/work/media-library/app/index.html",
+            // DRAFT – Tristan to confirm; was: { en: "Open BPM Webpage-Version Extractor", de: "BPM-Extractor Web-Version öffnen" }, url: "/work/media-library/app/index.html"
+            label: { en: "Try the app in the browser", de: "App im Browser ausprobieren" },
+            url: "/media-library/",
         },
     ],
 

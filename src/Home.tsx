@@ -6,6 +6,7 @@ import { workHref } from "./router"
 import Hero from "./Hero"
 import Contact from "./Contact"
 import { isVisible } from "./content/todo"
+import TagLine from "./TagLine"
 
 /** The card picture: the thumbnail, or else the first real piece of the first series (Drawings). */
 function cardImage(p: Project): Image | undefined {
@@ -52,8 +53,10 @@ function WorkList() {
                                 {p.question && isVisible(tx(p.question)) && <p className="work-question">{tx(p.question)}</p>}
                             </div>
                             <div className="work-facts">
-                                {/* only the type: year, icons and status live on the project page */}
-                                <p className="work-type">{tx(p.type)}</p>
+                                {/* type · context · year, so the context is clear at a glance */}
+                                <p className="work-type">
+                                    <TagLine project={p} />
+                                </p>
                                 {p.draft && <span className="status draft">{t("draft")}</span>}
                             </div>
                         </a>

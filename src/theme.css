@@ -1,0 +1,144 @@
+/*
+ * Every colour of the site, in one place. Nothing else defines a colour.
+ * Palette from my character sheet. Tints are only mixed from these colours.
+ *
+ * Contrast (WCAG):
+ *   ink on paper 14.2:1 (body text, both modes)
+ *   muted text: 5.7:1 on paper, 7.5:1 on ink
+ *   main button: ink on the orange tint 4.7:1 (on the pure orange it's 4.35:1, just under AA)
+ *   orange as text (link hover): darker tint 4.7:1 on paper, lighter tint 5.7:1 on ink
+ *   focus ring: orange 3.3:1 on paper, 4.3:1 on ink (3:1 is needed)
+ *   secondary colours are never used for text
+ */
+:root {
+    --ink: #251c24; /* text, dark-mode background */
+    --paper: #f1ede4; /* background, dark-mode text */
+    --accent: #ea4b1d; /* orange: the only UI accent */
+
+    /* secondary: only small things (hand-drawn marks, tape, a tag, a thin line) */
+    --red: #dc3725;
+    --yellow: #f5bd2b;
+    --blue: #658ab7;
+    --olive: #ad9132;
+    --peach: #f7bb98;
+
+    /* tints */
+    --accent-fill: color-mix(in srgb, var(--accent) 92%, var(--paper));
+    --accent-text-on-paper: color-mix(in srgb, var(--accent) 75%, var(--ink));
+    --accent-text-on-ink: color-mix(in srgb, var(--accent) 75%, var(--paper));
+
+    /* default hand-mark colour; a project can pick another (tint) */
+    --mark-colour: var(--accent);
+}
+
+/* ---------- light (default) ---------- */
+
+html:not(.dark) {
+    --page: var(--paper);
+    --text: var(--ink);
+    --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
+    --border: color-mix(in srgb, var(--ink) 22%, var(--paper));
+    --surface: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    --tint: color-mix(in srgb, var(--ink) 8%, transparent);
+    --link-hover: var(--accent-text-on-paper);
+    --accent-hover: var(--ink);
+    --accent-on-hover: var(--paper);
+
+    color-scheme: light;
+}
+
+/* ---------- dark ---------- */
+
+html.dark {
+    --page: var(--ink);
+    --text: var(--paper);
+    --muted: color-mix(in srgb, var(--paper) 70%, var(--ink));
+    --border: color-mix(in srgb, var(--paper) 25%, var(--ink));
+    --surface: color-mix(in srgb, var(--paper) 7%, var(--ink));
+    --tint: color-mix(in srgb, var(--paper) 10%, transparent);
+    --link-hover: var(--accent-text-on-ink);
+    --accent-hover: var(--paper);
+    --accent-on-hover: var(--ink);
+
+    color-scheme: dark;
+}
+
+/* contact and footer: a dark band in both modes */
+html .band-ink {
+    --page: var(--ink);
+    --text: var(--paper);
+    --muted: color-mix(in srgb, var(--paper) 70%, var(--ink));
+    --border: color-mix(in srgb, var(--paper) 25%, var(--ink));
+    --surface: color-mix(in srgb, var(--paper) 7%, var(--ink));
+    --tint: color-mix(in srgb, var(--paper) 10%, transparent);
+    --link-hover: var(--accent-text-on-ink);
+    --accent-hover: var(--paper);
+    --accent-on-hover: var(--ink);
+}
+
+/* ---------- names the components use ---------- */
+
+:root,
+html .band-ink {
+    --bg: var(--page);
+    --heading: var(--text);
+    --focus: var(--accent);
+    --ink-line: var(--text);
+    --accent-on: var(--ink);
+
+    /* older names from earlier versions of the site, all mapped onto the palette */
+    --warm: var(--text);
+    --beige: var(--paper);
+    --white: var(--paper);
+    --sand: var(--surface);
+    --deep: var(--ink);
+    --olive-deep: var(--ink);
+    --charcoal: var(--border);
+    --dust: var(--muted);
+    --pink: var(--text);
+    --pink-text: var(--text);
+    --fill: var(--text);
+    --fill-hover: var(--text);
+    --on-fill: var(--page);
+    --rust: var(--text);
+    --rust-dark: var(--text);
+    --rust-soft: var(--tint);
+}
+
+html.dark,
+html.dark .band-ink {
+    --bg: var(--page);
+}
+
+/* the band and the page always get their colour from here */
+html body,
+html .topbar {
+    background: var(--page);
+    color: var(--text);
+}
+
+:focus-visible {
+    outline-color: var(--focus);
+}
+
+/* ---------- project tints: one secondary colour for a project's small marks ---------- */
+
+.tint-red {
+    --mark-colour: var(--red);
+    --pj-line: var(--red);
+}
+
+.tint-yellow {
+    --mark-colour: var(--yellow);
+    --pj-line: var(--yellow);
+}
+
+.tint-blue {
+    --mark-colour: var(--blue);
+    --pj-line: var(--blue);
+}
+
+.tint-olive {
+    --mark-colour: var(--olive);
+    --pj-line: var(--olive);
+}

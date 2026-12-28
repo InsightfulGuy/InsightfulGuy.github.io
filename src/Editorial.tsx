@@ -6,6 +6,7 @@ import { MediaItem, SlotBox } from "./Media"
 import Mark from "./Mark"
 import Zoom from "./Zoom"
 import { workHref } from "./router"
+import { ArrowIcon } from "./Hero"
 import { isCalm } from "./calm"
 import { isTodo, isVisible } from "./content/todo"
 
@@ -410,7 +411,9 @@ export function ProjectFooter({ prev, next, prevNum, nextNum }: { prev: Project;
                 {t("backToIndex")}
             </a>
             <a href={workHref(next.id)} rel="next">
-                <span>{t("next")} →</span>
+                <span>
+                    {t("next")} <ArrowIcon />
+                </span>
                 <strong>
                     {nextNum} {tx(next.title)}
                 </strong>

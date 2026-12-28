@@ -5,6 +5,7 @@ const deskCompanion: Project = {
     id: "desk-companion",
     title: "Desk Companion",
     type: { en: "Object · App", de: "Objekt · App" },
+    context: "TODO: context: free time, school or apprenticeship?",
     summary: {
         en: "A calm routine companion on an old phone: medication, leaving on time, what's next.",
         de: "Ein ruhiger Begleiter für den Alltag auf einem alten Handy: Medikamente, rechtzeitig losgehen, was als Nächstes kommt.",

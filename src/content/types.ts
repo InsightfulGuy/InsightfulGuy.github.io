@@ -191,6 +191,8 @@ export type Series = {
     /** Paragraphs under the title. Keep it short. */
     intro?: Localized | Localized[]
     pieces: (GalleryImage | PieceSlot)[]
+    /** Small line under the title, e.g. "Jugendstreik, 20.11.2026". */
+    subtitle?: Localized
     /** Small line under the pieces, e.g. where the source photos come from. */
     credit?: Localized
 }
@@ -203,6 +205,10 @@ export type Project = {
     type: Localized
     /** One or two sentences, shown at the top of the page. */
     summary: Localized
+    /** Opener: 2–3 sentences, max ~60 words with the tag line. Without one, the summary is used. */
+    intro?: Localized
+    /** One secondary colour for this project's small marks (the star, the Process line). Default: none. */
+    tint?: "red" | "yellow" | "blue" | "olive"
     /** One-line human question the project explores. Shown on the card and in "At a glance". */
     question?: Localized
     /** Note for me, shown under the question in `npm run dev` only. */
@@ -219,8 +225,8 @@ export type Project = {
     timeSpan?: Localized
     /** Fact box: what it's for, in a few words. */
     purpose?: Localized
-    /** Fact box "Location": where or for what, e.g. "Free time", "School project at TBZ". */
-    context?: Localized
+    /** Where it was made, keyword-style: "Free time", "School (VA)", "Apprenticeship/free time". Shown in the tag line (type · context · year) on the page and in the contents. */
+    context: Localized
     /** Fact box: "Solo" or "Team of 3", ... */
     team?: Localized
     /** Lead picture or video, right under the title so it's on the first screen. Without one, the thumbnail is used. */

@@ -7,6 +7,7 @@ const mapvent: Project = {
     id: "mapvent",
     title: "Mapvent",
     type: { en: "Web app · Interaction design", de: "Web-App · Interaction Design" },
+    context: { en: "Free time", de: "Freizeit" },
     summary: {
         en: "A small map app for Zürich: public transport directions, your own calendar events, and Zürich's events on the side.",
         de: "Eine kleine Karten-App für Zürich: ÖV-Verbindungen, deine eigenen Kalender-Termine und Events in Zürich nebenbei.",

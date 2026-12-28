@@ -5,6 +5,7 @@ const mergersmisfits: Project = {
     id: "mergers-misfits",
     title: "Mergers & Misfits",
     type: { en: "Game · Interaction study", de: "Game · Interaktionsstudie" },
+    context: { en: "Free time", de: "Freizeit" },
     // DRAFT – Tristan to confirm (short version, the old text is in the comment below)
     summary: {
         en: "Kimberly, an office worker who makes music at night, quits and fights her way up a corporate tower with her guitar, freeing her co-workers floor by floor.",
@@ -16,6 +17,11 @@ const mergersmisfits: Project = {
         de: "Ein ausgebrannter Büroangestellter, der nachts Musik und Kunst macht, kündigt endgültig und kämpft sich mit seiner Gitarre einen Konzernturm hoch. Stockwerk für Stockwerk befreit er dabei seine Arbeitskollegen.",
     },
     */
+    // DRAFT – Tristan to confirm (opener, 2–3 sentences; built from the summary and idea text, which stay below)
+    intro: {
+        en: "A 2D game about Kimberly, an office worker who makes music at night. She quits and fights her way up a corporate tower with her guitar, freeing her co-workers on the beat. Not playable yet: right now it's a grey-box prototype, and jamming has to feel good even with rectangles.",
+        de: "Ein 2D-Game über Kimberly, eine Büroangestellte, die nachts Musik macht. Sie kündigt und kämpft sich mit ihrer Gitarre durch einen Konzernturm nach oben und befreit ihre Kolleginnen und Kollegen im Takt. Noch nicht spielbar: Im Moment ist es ein Graybox-Prototyp, und das Jammen muss sich schon mit Rechtecken gut anfühlen.",
+    },
     role: {
         en: "Solo: game design, code, art, animation, music, writing",
         de: "Solo: Game Design, Code, Art, Animation, Musik, Story",
@@ -59,9 +65,12 @@ const mergersmisfits: Project = {
         // DRAFT – Tristan to confirm
         // was: en "Cover art: hand-drawn, zine-style title over the grey corporate skyline, with the cast as silhouettes."
         //      de "Cover-Art: handgezeichneter Titel im Zine-Stil über der grauen Konzern-Skyline, davor die Figuren als Silhouetten."
+        // DRAFT – Tristan to confirm
+        // was: en "The cover, a collage made in Photopea: the grey corporate cast on the left, my hand-drawn Kimberly breaking out on the right."
+        //      de "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht meine handgezeichnete Kimberly aus."
         caption: {
-            en: "The cover, a collage made in Photopea: the grey corporate cast on the left, my hand-drawn Kimberly breaking out on the right.",
-            de: "Das Cover, eine Collage in Photopea: links die graue Konzern-Besetzung, rechts bricht meine handgezeichnete Kimberly aus.",
+            en: "I made the cover in Photopea: the grey company on one side, my hand-drawn Kimberly breaking out.",
+            de: "Das Cover habe ich in Photopea gemacht: auf der einen Seite der graue Konzern, auf der anderen bricht meine handgezeichnete Kimberly aus.",
         },
     },
     // DRAFT – Tristan to confirm
@@ -91,6 +100,7 @@ const mergersmisfits: Project = {
         ],
         */
         quote: {
+            // the label isn't shown anymore (pull quote without label)
             kicker: { en: "My main design rule", de: "Meine wichtigste Design-Regel" },
             text: {
                 en: "Freeing people is better than beating them, but it takes skill and effort.",
@@ -153,9 +163,12 @@ const mergersmisfits: Project = {
                 },
                 width: 1400,
                 height: 1455,
+                // DRAFT – Tristan to confirm
+                // was: en "Kimberly, the main character. Her head is the only sketch I've taken all the way so far, with colour and everything."
+                //      de "Kimberly, die Hauptfigur. Ihr Kopf ist bisher die einzige Skizze, die ich ganz durchgezogen habe, mit Farbe und allem."
                 caption: {
-                    en: "Kimberly, the main character. Her head is the only sketch I've taken all the way so far, with colour and everything.",
-                    de: "Kimberly, die Hauptfigur. Ihr Kopf ist bisher die einzige Skizze, die ich ganz durchgezogen habe, mit Farbe und allem.",
+                    en: "Her head was the first sketch I took all the way, with colour and everything.",
+                    de: "Ihr Kopf war die erste Skizze, die ich ganz durchgezogen habe, mit Farbe und allem.",
                 },
             },
             {
@@ -181,9 +194,12 @@ const mergersmisfits: Project = {
                 },
                 beforeLabel: { en: "On paper", de: "Auf Papier" },
                 afterLabel: { en: "Scanned, lines in black", de: "Eingescannt, Linien schwarz" },
+                // DRAFT – Tristan to confirm
+                // was: en "More sketches of her: the page as I drew it, and the scan from the printer with black lines over it."
+                //      de "Weitere Skizzen von ihr: die Seite, wie ich sie gezeichnet habe, und der Scan vom Drucker mit schwarzen Linien darüber."
                 caption: {
-                    en: "More sketches of her: the page as I drew it, and the scan from the printer with black lines over it.",
-                    de: "Weitere Skizzen von ihr: die Seite, wie ich sie gezeichnet habe, und der Scan vom Drucker mit schwarzen Linien darüber.",
+                    en: "I sketch on paper, scan the page with the printer and go over the lines in black.",
+                    de: "Ich skizziere auf Papier, scanne die Seite mit dem Drucker ein und ziehe die Linien schwarz nach.",
                 },
             },
             {
@@ -208,9 +224,12 @@ const mergersmisfits: Project = {
                 },
                 beforeLabel: { en: "On paper", de: "Auf Papier" },
                 afterLabel: { en: "Scanned, lines in black", de: "Eingescannt, Linien schwarz" },
+                // DRAFT – Tristan to confirm
+                // was: en "Sprites for idle, run and jump. I draw a skeleton next to each pose first, so the proportions stay right when she gets small."
+                //      de "Sprites für Idle, Run und Jump. Ich zeichne zuerst ein Skelett neben jede Pose, damit die Proportionen stimmen, wenn sie klein wird."
                 caption: {
-                    en: "Sprites for idle, run and jump. I draw a skeleton next to each pose first, so the proportions stay right when she gets small.",
-                    de: "Sprites für Idle, Run und Jump. Ich zeichne zuerst ein Skelett neben jede Pose, damit die Proportionen stimmen, wenn sie klein wird.",
+                    en: "A skeleton next to each pose keeps her proportions right when she gets small. Small faces are still hard for me.",
+                    de: "Ein Skelett neben jeder Pose hält ihre Proportionen, wenn sie klein wird. Kleine Gesichter sind für mich noch schwierig.",
                 },
             },
             { type: "slot", kind: "compare", label: "Corporate vs hand-drawn, side by side (use type: \"compare\")" },
@@ -265,10 +284,8 @@ const mergersmisfits: Project = {
         */
         explore: {
             // DRAFT – Tristan to confirm (short version, the old text is in the comment below)
-            intro: {
-                en: "The corporate cast: flat, faceless and grey.",
-                de: "Die Konzern-Besetzung: flach, gesichtslos und grau.",
-            },
+            // DRAFT – Tristan to confirm: no intro here, the caption says it
+            // was: intro: { en: "The corporate cast: flat, faceless and grey.", de: "Die Konzern-Besetzung: flach, gesichtslos und grau." },
             /* was:
             intro: {
                 en: "==The corporate cast.== Everyone in the tower is drawn in a flat, faceless corporate illustration style: smooth shapes, no outlines, muted greys and office blues. The look is the satire. The company merges everyone into the same bland house style, and the higher you go, the more comfortable people are inside it.",
@@ -283,9 +300,12 @@ const mergersmisfits: Project = {
                 },
                 width: 1344,
                 height: 896,
+                // DRAFT – Tristan to confirm
+                // was: en "The corporate cast, and a freed middle manager in the hand-drawn style. Early concept reference. Final art in progress."
+                //      de "Die Konzern-Figuren und ein befreiter Middle Manager im handgezeichneten Stil. Frühe Konzept-Referenz. Die finale Grafik ist in Arbeit."
                 caption: {
-                    en: "The corporate cast, and a freed middle manager in the hand-drawn style. Early concept reference. Final art in progress.",
-                    de: "Die Konzern-Figuren und ein befreiter Middle Manager im handgezeichneten Stil. Frühe Konzept-Referenz. Die finale Grafik ist in Arbeit.",
+                    en: "The company is flat and faceless on purpose. Whoever I free gets redrawn by hand. Early concept, final art in progress.",
+                    de: "Der Konzern ist absichtlich flach und gesichtslos. Wen ich befreie, wird von Hand neu gezeichnet. Frühes Konzept, die finale Grafik ist in Arbeit.",
                 },
             },
             // box = [left, top, width, height], dot = [x, y], both in % of the image

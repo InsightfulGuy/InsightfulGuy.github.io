@@ -10,37 +10,9 @@
  * Pieces may tilt and overlap, reading text stays straight.
  */
 :root {
-    --warm: #f1ede4;
-    --white: #faf8f2;
-    --ink: #202020;
-    --charcoal: #55514d;
-    --dust: #aaa49a;
-    --pink: #f04483;
-    --page: #2d2a28;
-    --deep: #1a1918;
 
     /* names the other files use */
-    --beige: var(--white);
-    --sand: #e6e0d3;
-    --olive: var(--ink);
-    --olive-deep: var(--deep);
-    --rust: var(--pink);
-    --rust-dark: var(--pink);
-    --rust-soft: rgb(240 68 131 / 0.34);
 
-    --bg: var(--page);
-    --surface: #3a3633;
-    --text: var(--warm);
-    --muted: #c9c2b5;
-    --border: #6b655e;
-    --ink-line: var(--warm);
-    --heading: var(--warm);
-    --accent: var(--warm);
-    --focus: var(--warm);
-    --paper: #3a3633;
-    --fill: var(--pink);
-    --fill-hover: var(--warm);
-    --on-fill: var(--ink);
 
     --display: 'Schibsted Grotesk', system-ui, sans-serif; /* titles in weight 800 */
     --sans: 'Schibsted Grotesk', system-ui, sans-serif;
@@ -53,36 +25,8 @@
     color-scheme: dark;
 }
 
-.band-olive {
-    --bg: transparent;
-    --surface: #3a3633;
-    --text: var(--warm);
-    --muted: #c9c2b5;
-    --border: #6b655e;
-    --ink-line: var(--warm);
-    --heading: var(--warm);
-    --accent: var(--warm);
-    --focus: var(--warm);
-    --paper: #3a3633;
-    --fill: var(--pink);
-    --fill-hover: var(--warm);
-    --on-fill: var(--ink);
-}
 
 /* contact and footer: the darkest paper */
-.band-ink {
-    --bg: var(--deep);
-    --surface: #2b2a29;
-    --text: var(--white);
-    --muted: #cfc9bd;
-    --border: var(--charcoal);
-    --ink-line: var(--white);
-    --heading: var(--white);
-    --accent: var(--white);
-    --focus: var(--white);
-    --fill: var(--pink);
-    --on-fill: var(--ink);
-}
 
 /* everything printed or written on light paper */
 .bubble,
@@ -91,14 +35,6 @@
 .glance,
 .explore-panel,
 [aria-labelledby='sec-idea'] .pull-quote {
-    --surface: var(--white);
-    --text: var(--ink);
-    --muted: var(--charcoal);
-    --border: var(--dust);
-    --ink-line: var(--ink);
-    --heading: var(--ink);
-    --accent: var(--ink);
-    --focus: var(--ink);
     color: var(--ink);
 }
 
@@ -299,7 +235,7 @@ h3 {
 }
 
 .work-list > li {
-    border-bottom: 1px solid rgb(201 194 181 / 0.35);
+    border-bottom: 1px solid var(--border);
 }
 
 .work-row {
@@ -695,9 +631,6 @@ h3 {
 }
 
 [aria-labelledby='sec-idea'] .pull-quote {
-    --text: var(--ink);
-    --muted: var(--charcoal);
-    --focus: var(--ink);
     background: var(--warm);
     border: 0;
     color: var(--ink);
@@ -725,7 +658,7 @@ h3 {
 .point.point {
     background: none;
     border: 0;
-    border-top: 1px solid rgb(201 194 181 / 0.35);
+    border-top: 1px solid var(--border);
     color: var(--text);
     display: grid;
     gap: 2px 20px;
@@ -802,7 +735,7 @@ h3 {
 }
 
 .lightbox::backdrop {
-    background: rgb(32 32 32 / 0.95);
+    background: color-mix(in srgb, var(--ink) 95%, transparent);
 }
 
 .lightbox-inner img {
