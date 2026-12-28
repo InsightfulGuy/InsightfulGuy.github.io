@@ -45,7 +45,8 @@ const album: Project = {
         width: 1200,
         height: 1200,
         // DRAFT – Tristan to confirm
-        caption: { en: "The cover of Generation Static. The eye started as a pencil sketch.", de: "Das Cover von Generation Static. Das Auge war zuerst eine Bleistiftskizze." },
+        // was: "The eye started as a pencil sketch." / "Das Auge war zuerst eine Bleistiftskizze." (wrong, it's a photo)
+        caption: { en: "The cover of Generation Static. The eye is my own, photographed and edited.", de: "Das Cover von Generation Static. Das Auge ist mein eigenes, fotografiert und bearbeitet." },
     },
     links: [],
     // DRAFT – Tristan to confirm
@@ -124,7 +125,6 @@ const album: Project = {
             "TODO: how many answers did you get, and which worries came up most? One or two anonymous quotes.",
             "TODO: the interview with the musician: what else did they tell you?",
         ],
-        media: [{ type: "slot", label: "The research overview, anonymised (no names, no usernames)" }],
     },
 
     process: {
@@ -144,17 +144,31 @@ const album: Project = {
         ],
         // was: the "Maske" sketches (sketch-faces/street/portrait/rings) and the zine spread, kept in the comment at the end of this file
         media: [
+            // was: pencil eye sketch -> cover eye, "The eye from my sketchbook became the cover." (wrong, the cover eye is a photo)
             {
-                type: "image",
-                src: "/work/album-artwork/gs-sketchbook.webp",
-                alt: {
-                    en: "Eight pages from my sketchbook in pencil: characters with hair over their eyes, heart shirts, big eyes, skeletons and stars",
-                    de: "Acht Seiten aus meinem Skizzenbuch in Bleistift: Figuren mit Haaren über den Augen, Herz-Shirts, grosse Augen, Skelette und Sterne",
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-photo-eye.webp",
+                    alt: {
+                        en: "Close-up photo of my own eye, blue-grey iris",
+                        de: "Nahaufnahme von meinem eigenen Auge, blaugraue Iris",
+                    },
+                    width: 1200,
+                    height: 677,
                 },
-                width: 1536,
-                height: 1024,
+                after: {
+                    src: "/work/album-artwork/gs-final-eye.webp",
+                    alt: {
+                        en: "The same eye on the cover, in black and white with red veins",
+                        de: "Dasselbe Auge auf dem Cover, in Schwarz-Weiss mit roten Adern",
+                    },
+                    width: 1200,
+                    height: 677,
+                },
+                beforeLabel: { en: "Photo", de: "Foto" },
+                afterLabel: { en: "Cover", de: "Cover" },
                 // DRAFT – Tristan to confirm
-                caption: { en: "Everything starts in my sketchbook, in pencil.", de: "Alles fängt in meinem Skizzenbuch an, mit Bleistift." },
+                caption: { en: "The cover eye is mine: I photographed it and then edited it.", de: "Das Auge auf dem Cover ist meins: Ich habe es fotografiert und dann bearbeitet." },
             },
             {
                 type: "compare",
@@ -168,43 +182,18 @@ const album: Project = {
                     height: 220,
                 },
                 after: {
-                    src: "/work/album-artwork/gs-final-eye.webp",
+                    src: "/work/album-artwork/gs-final-about-eye.webp",
                     alt: {
-                        en: "The same eye on the cover, in black and white with red veins",
-                        de: "Dasselbe Auge auf dem Cover, in Schwarz-Weiss mit roten Adern",
+                        en: "The drawn eye on the booklet page about the album, with cracks in the white",
+                        de: "Das gezeichnete Auge auf der Booklet-Seite über das Album, mit Rissen im Weissen",
                     },
-                    width: 1200,
-                    height: 677,
-                },
-                beforeLabel: { en: "Sketch", de: "Skizze" },
-                afterLabel: { en: "Cover", de: "Cover" },
-                // DRAFT – Tristan to confirm
-                caption: { en: "The eye from my sketchbook became the cover.", de: "Das Auge aus meinem Skizzenbuch wurde zum Cover." },
-            },
-            {
-                type: "compare",
-                before: {
-                    src: "/work/album-artwork/gs-sketch-skeleton.webp",
-                    alt: {
-                        en: "Pencil sketch of a skeleton from the front",
-                        de: "Bleistiftskizze eines Skeletts von vorne",
-                    },
-                    width: 180,
-                    height: 296,
-                },
-                after: {
-                    src: "/work/album-artwork/gs-final-skeleton.webp",
-                    alt: {
-                        en: "The skeleton on the booklet page for No Idea, Nothing, light on black with a white outline",
-                        de: "Das Skelett auf der Booklet-Seite zu No Idea, Nothing, hell auf Schwarz mit weissem Rand",
-                    },
-                    width: 570,
-                    height: 840,
+                    width: 567,
+                    height: 550,
                 },
                 beforeLabel: { en: "Sketch", de: "Skizze" },
                 afterLabel: { en: "Booklet", de: "Booklet" },
                 // DRAFT – Tristan to confirm
-                caption: { en: "The skeleton for song 1, No Idea, Nothing.", de: "Das Skelett für Song 1, No Idea, Nothing." },
+                caption: { en: "The drawn eye for the booklet page about the album.", de: "Das gezeichnete Auge für die Booklet-Seite über das Album." },
             },
             {
                 type: "compare",
@@ -255,31 +244,6 @@ const album: Project = {
                 afterLabel: { en: "Booklet", de: "Booklet" },
                 // DRAFT – Tristan to confirm
                 caption: { en: "The face for my thank-you page at the end.", de: "Das Gesicht für meine Danke-Seite am Schluss." },
-            },
-            {
-                type: "compare",
-                before: {
-                    src: "/work/album-artwork/gs-scan-raw.webp",
-                    alt: {
-                        en: "A scanned pencil page on grey paper: faces, an eye, a skeleton and a girl with a star top",
-                        de: "Eine gescannte Bleistiftseite auf grauem Papier: Gesichter, ein Auge, ein Skelett und ein Mädchen mit Stern-Top",
-                    },
-                    width: 768,
-                    height: 1024,
-                },
-                after: {
-                    src: "/work/album-artwork/gs-scan-clean.webp",
-                    alt: {
-                        en: "The same page cleaned up: white background, clear grey lines",
-                        de: "Dieselbe Seite bereinigt: weisser Hintergrund, klare graue Linien",
-                    },
-                    width: 768,
-                    height: 1024,
-                },
-                beforeLabel: { en: "Scan", de: "Scan" },
-                afterLabel: { en: "Cleaned up", de: "Bereinigt" },
-                // DRAFT – Tristan to confirm
-                caption: { en: "Left the scan, right the cleaned-up lines I kept working with.", de: "Links der Scan, rechts die bereinigten Linien, mit denen ich weitergearbeitet habe." },
             },
         ],
     },
