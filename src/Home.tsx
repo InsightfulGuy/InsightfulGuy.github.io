@@ -4,7 +4,7 @@ import type { Image, Project } from "./content/types"
 import { useLang } from "./i18n"
 import { workHref } from "./router"
 import Hero from "./Hero"
-import Contact from "./Contact"
+import { ArrowIcon } from "./Hero"
 import { isVisible } from "./content/todo"
 import TagLine from "./TagLine"
 
@@ -92,9 +92,12 @@ export default function Home({ anchor }: { anchor?: string }) {
                 <WorkList />
             </section>
 
-            {/* "A bit about me" lives on its own page now (nav: About), the homepage stays short */}
-
-            <Contact />
+            {/* ends on me, not on a "say hi" call to action. "A bit about me" lives on its own page */}
+            <p className="container home-end">
+                <a className="more-link" href="#/about">
+                    {t("homeEnd")} <ArrowIcon />
+                </a>
+            </p>
         </main>
     )
 }

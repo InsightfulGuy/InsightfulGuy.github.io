@@ -2,17 +2,19 @@
  * Every colour of the site, in one place. Nothing else defines a colour.
  * Palette from my character sheet. Tints are only mixed from these colours.
  *
+ * Like the two reference PDFs: white pages and a neutral near-black, no warm or purple tint.
+ *
  * Contrast (WCAG):
- *   ink on paper 14.2:1 (body text, both modes)
- *   muted text: 5.7:1 on paper, 7.5:1 on ink
- *   main button: ink on the orange tint 4.7:1 (on the pure orange it's 4.35:1, just under AA)
- *   orange as text (link hover): darker tint 4.7:1 on paper, lighter tint 5.7:1 on ink
- *   focus ring: orange 3.3:1 on paper, 4.3:1 on ink (3:1 is needed)
+ *   ink on paper 16.3:1 (body text, both modes)
+ *   muted text: 6.0:1 on paper, 8.6:1 on ink
+ *   main button: ink on the orange tint 4.7:1 (on the pure orange it's 4.3:1, just under AA)
+ *   orange as text (link hover): darker tint 5.5:1 on paper, lighter tint 5.8:1 on ink
+ *   focus ring: orange 3.8:1 on paper, 4.3:1 on ink (3:1 is needed)
  *   secondary colours are never used for text
  */
 :root {
-    --ink: #251c24; /* text, dark-mode background */
-    --paper: #f1ede4; /* background, dark-mode text */
+    --ink: #231f20; /* text, dark-mode background. was #251c24 (purple-ish) */
+    --paper: #ffffff; /* background, dark-mode text. was #f1ede4 (warm beige) */
     --accent: #ea4b1d; /* orange: the only UI accent */
 
     /* secondary: only small things (hand-drawn marks, tape, a tag, a thin line) */
@@ -63,7 +65,7 @@ html.dark {
     color-scheme: dark;
 }
 
-/* contact and footer: a dark band in both modes */
+/* a dark band in both modes (not used on the pages right now) */
 html .band-ink {
     --page: var(--ink);
     --text: var(--paper);

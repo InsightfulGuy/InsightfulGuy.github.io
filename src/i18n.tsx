@@ -197,9 +197,10 @@ const en = {
     close: "Close",
     video: "Video",
 
-    contactTitle: "Say hi",
-    contactText: "Questions about a project, feedback, or just want to talk about music or games? Write me, I'd be happy to hear from you.",
-    builtWith: "Built with React + Vite and designed with Figma",
+    // no "say hi" band anymore: the email and GitHub are in the footer
+    // was: contactTitle "Say hi", contactText "Questions about a project, feedback, or just want to talk about music or games? Write me, I'd be happy to hear from you.", builtWith "Built with React + Vite and designed with Figma"
+    // DRAFT – Tristan to confirm
+    homeEnd: "More about me and how I work",
 }
 
 type Dict = typeof en
@@ -378,9 +379,9 @@ const de: Dict = {
     close: "Schliessen",
     video: "Video",
 
-    contactTitle: "Sag hallo",
-    contactText: "Fragen zu einem Projekt, Feedback oder einfach Lust, über Musik oder Games zu reden? Schreib mir, ich freue mich.",
-    builtWith: "Erstellt mit React + Vite, gestaltet mit Figma",
+    // was: contactTitle "Sag hallo", contactText "Fragen zu einem Projekt, Feedback oder einfach Lust, über Musik oder Games zu reden? Schreib mir, ich freue mich.", builtWith "Erstellt mit React + Vite, gestaltet mit Figma"
+    // DRAFT – Tristan to confirm
+    homeEnd: "Mehr über mich und wie ich arbeite",
 }
 
 const dictionaries: Record<Lang, Dict> = { en, de }

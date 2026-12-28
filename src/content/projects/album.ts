@@ -25,14 +25,27 @@ const album: Project = {
     timeSpan: "TODO: from when to when?",
     status: "wip",
     tags: [{ en: "Music production", de: "Musikproduktion" }, "Rock", "Collage", "Zine", "CD"],
+    // was: the Press Play cover concept (press-play-cover.webp). Now the Generation Static booklet
     thumbnail: {
-        src: "/work/album-artwork/press-play-cover.webp",
+        src: "/work/album-artwork/gs-booklet-cover.webp",
         alt: {
-            en: "Press Play cover concept: torn black-and-white paper, brush lettering and pink scribbles",
-            de: "Cover-Konzept Press Play: gerissenes schwarz-weisses Papier, Pinselschrift und pinke Kritzeleien",
+            en: "Album cover Generation Static: a huge bloodshot eye in black and white, the title in torn letters above and below",
+            de: "Albumcover Generation Static: ein riesiges, blutunterlaufenes Auge in Schwarz-Weiss, darüber und darunter der Titel in gerissenen Buchstaben",
         },
-        width: 1000,
-        height: 1000,
+        width: 1200,
+        height: 1200,
+    },
+    hero: {
+        type: "image",
+        src: "/work/album-artwork/gs-booklet-cover.webp",
+        alt: {
+            en: "Album cover Generation Static: a huge bloodshot eye in black and white, the title in torn letters above and below",
+            de: "Albumcover Generation Static: ein riesiges, blutunterlaufenes Auge in Schwarz-Weiss, darüber und darunter der Titel in gerissenen Buchstaben",
+        },
+        width: 1200,
+        height: 1200,
+        // DRAFT – Tristan to confirm
+        caption: { en: "The cover of Generation Static. The eye started as a pencil sketch.", de: "Das Cover von Generation Static. Das Auge war zuerst eine Bleistiftskizze." },
     },
     links: [],
     // DRAFT – Tristan to confirm
@@ -129,6 +142,267 @@ const album: Project = {
             "TODO: music video, the plan: which song, what it should feel like, storyboard, shot list, locations.",
             "TODO: music video, the making: who was involved, shooting days, camera and light, what went wrong, editing to the music.",
         ],
+        // was: the "Maske" sketches (sketch-faces/street/portrait/rings) and the zine spread, kept in the comment at the end of this file
+        media: [
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-sketchbook.webp",
+                alt: {
+                    en: "Eight pages from my sketchbook in pencil: characters with hair over their eyes, heart shirts, big eyes, skeletons and stars",
+                    de: "Acht Seiten aus meinem Skizzenbuch in Bleistift: Figuren mit Haaren über den Augen, Herz-Shirts, grosse Augen, Skelette und Sterne",
+                },
+                width: 1536,
+                height: 1024,
+                // DRAFT – Tristan to confirm
+                caption: { en: "Everything starts in my sketchbook, in pencil.", de: "Alles fängt in meinem Skizzenbuch an, mit Bleistift." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-sketch-eye.webp",
+                    alt: {
+                        en: "Pencil sketch of a big eye with cracks in the white",
+                        de: "Bleistiftskizze eines grossen Auges mit Rissen im Weissen",
+                    },
+                    width: 358,
+                    height: 220,
+                },
+                after: {
+                    src: "/work/album-artwork/gs-final-eye.webp",
+                    alt: {
+                        en: "The same eye on the cover, in black and white with red veins",
+                        de: "Dasselbe Auge auf dem Cover, in Schwarz-Weiss mit roten Adern",
+                    },
+                    width: 1200,
+                    height: 677,
+                },
+                beforeLabel: { en: "Sketch", de: "Skizze" },
+                afterLabel: { en: "Cover", de: "Cover" },
+                // DRAFT – Tristan to confirm
+                caption: { en: "The eye from my sketchbook became the cover.", de: "Das Auge aus meinem Skizzenbuch wurde zum Cover." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-sketch-skeleton.webp",
+                    alt: {
+                        en: "Pencil sketch of a skeleton from the front",
+                        de: "Bleistiftskizze eines Skeletts von vorne",
+                    },
+                    width: 180,
+                    height: 296,
+                },
+                after: {
+                    src: "/work/album-artwork/gs-final-skeleton.webp",
+                    alt: {
+                        en: "The skeleton on the booklet page for No Idea, Nothing, light on black with a white outline",
+                        de: "Das Skelett auf der Booklet-Seite zu No Idea, Nothing, hell auf Schwarz mit weissem Rand",
+                    },
+                    width: 570,
+                    height: 840,
+                },
+                beforeLabel: { en: "Sketch", de: "Skizze" },
+                afterLabel: { en: "Booklet", de: "Booklet" },
+                // DRAFT – Tristan to confirm
+                caption: { en: "The skeleton for song 1, No Idea, Nothing.", de: "Das Skelett für Song 1, No Idea, Nothing." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-sketch-be-like-them.webp",
+                    alt: {
+                        en: "Pencil sketch of a girl sitting, with a star top and striped arm warmers",
+                        de: "Bleistiftskizze eines sitzenden Mädchens mit Stern-Top und gestreiften Armstulpen",
+                    },
+                    width: 238,
+                    height: 496,
+                },
+                after: {
+                    src: "/work/album-artwork/gs-final-be-like-them.webp",
+                    alt: {
+                        en: "The same girl on the booklet page for Be Like Them, black and white on a torn red shape",
+                        de: "Dasselbe Mädchen auf der Booklet-Seite zu Be Like Them, schwarz-weiss auf einer gerissenen roten Form",
+                    },
+                    width: 510,
+                    height: 900,
+                },
+                beforeLabel: { en: "Sketch", de: "Skizze" },
+                afterLabel: { en: "Booklet", de: "Booklet" },
+                // DRAFT – Tristan to confirm
+                caption: { en: "The girl for song 2, Be Like Them.", de: "Das Mädchen für Song 2, Be Like Them." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-sketch-hair.webp",
+                    alt: {
+                        en: "Pencil sketch of a face with hair over the eyes and a heart on the shirt",
+                        de: "Bleistiftskizze eines Gesichts mit Haaren über den Augen und einem Herz auf dem Shirt",
+                    },
+                    width: 184,
+                    height: 258,
+                },
+                after: {
+                    src: "/work/album-artwork/gs-final-hair.webp",
+                    alt: {
+                        en: "The face on the last booklet page, long black hair over the eyes and a broken red heart on the shirt",
+                        de: "Das Gesicht auf der letzten Booklet-Seite, lange schwarze Haare über den Augen und ein gebrochenes rotes Herz auf dem Shirt",
+                    },
+                    width: 720,
+                    height: 1080,
+                },
+                beforeLabel: { en: "Sketch", de: "Skizze" },
+                afterLabel: { en: "Booklet", de: "Booklet" },
+                // DRAFT – Tristan to confirm
+                caption: { en: "The face for my thank-you page at the end.", de: "Das Gesicht für meine Danke-Seite am Schluss." },
+            },
+            {
+                type: "compare",
+                before: {
+                    src: "/work/album-artwork/gs-scan-raw.webp",
+                    alt: {
+                        en: "A scanned pencil page on grey paper: faces, an eye, a skeleton and a girl with a star top",
+                        de: "Eine gescannte Bleistiftseite auf grauem Papier: Gesichter, ein Auge, ein Skelett und ein Mädchen mit Stern-Top",
+                    },
+                    width: 768,
+                    height: 1024,
+                },
+                after: {
+                    src: "/work/album-artwork/gs-scan-clean.webp",
+                    alt: {
+                        en: "The same page cleaned up: white background, clear grey lines",
+                        de: "Dieselbe Seite bereinigt: weisser Hintergrund, klare graue Linien",
+                    },
+                    width: 768,
+                    height: 1024,
+                },
+                beforeLabel: { en: "Scan", de: "Scan" },
+                afterLabel: { en: "Cleaned up", de: "Bereinigt" },
+                // DRAFT – Tristan to confirm
+                caption: { en: "Left the scan, right the cleaned-up lines I kept working with.", de: "Links der Scan, rechts die bereinigten Linien, mit denen ich weitergearbeitet habe." },
+            },
+        ],
+    },
+
+    outcome: {
+        text: [
+            {
+                en: "The current concept is called “Press Play”: a collage of real worries, turned into a cover. Black, grey, paper and one loud pink. The disc is a simpler version of the same collage.",
+                de: "Das aktuelle Konzept heisst «Press Play»: eine Collage aus echten Sorgen, die zum Cover wird. Schwarz, Grau, Papier und ein lautes Pink. Die Disc ist eine einfachere Version derselben Collage.",
+            },
+            {
+                en: "==The booklet is the part you only find if you hold the CD in your hands.== The plan is one page per song, with fragments of the worries behind it, so you can read along while the music plays. One of the songs is about getting lost in endless scrolling. Turning pages is the opposite of that.",
+                de: "==Das Booklet entdeckst du nur, wenn du die CD in den Händen hältst.== Geplant ist eine Seite pro Song, mit Fragmenten der Sorgen dahinter, damit man beim Hören mitlesen kann. Einer der Songs handelt davon, sich im endlosen Scrollen zu verlieren. Seiten umzublättern ist das Gegenteil davon.",
+            },
+            "TODO: the interactive album page: add it here as an embed when it exists.",
+            "TODO: final cover, booklet page count and fonts, plus a photo of the printed CD.",
+            "TODO: the finished music video. What are you happy with?",
+        ],
+        media: [
+            { type: "slot", kind: "audio", label: "One song, my own recording (use type: \"audio\")" },
+            { type: "slot", label: "Photo of the printed CD and booklet" },
+            // Music video: upload it to YouTube as "unlisted", put its ID here and remove the comment markers.
+            // The ID is the part after "watch?v=" in the link.
+            // {
+            //     type: "youtube",
+            //     id: "VIDEO_ID",
+            //     title: { en: "Music video", de: "Musikvideo" },
+            //     caption: { en: "TODO: which song", de: "TODO: welcher Song" },
+            // },
+            // was: the Press Play cover/disc compare and booklet concept, kept in the comment at the end of this file
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-booklet-all.webp",
+                alt: {
+                    en: "All eight booklet pages of Generation Static: the cover, an about page, one page per song, a thank-you page and the last page saying Still figuring it out",
+                    de: "Alle acht Booklet-Seiten von Generation Static: Cover, eine Seite über das Album, eine Seite pro Song, eine Danke-Seite und die letzte Seite mit Still figuring it out",
+                },
+                width: 2400,
+                height: 1200,
+                // DRAFT – Tristan to confirm
+                caption: { en: "The whole booklet: one page per song.", de: "Das ganze Booklet: eine Seite pro Song." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-booklet-song-1.webp",
+                alt: {
+                    en: "Booklet page 1, No Idea, Nothing: the title in big letters and the text about the song, with a skeleton",
+                    de: "Booklet-Seite 1, No Idea, Nothing: der Titel in grossen Buchstaben und der Text zum Song, mit einem Skelett",
+                },
+                width: 1200,
+                height: 1200,
+                // DRAFT – Tristan to confirm
+                caption: { en: "Song 1: No Idea, Nothing.", de: "Song 1: No Idea, Nothing." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-booklet-song-2.webp",
+                alt: {
+                    en: "Booklet page 2, Be Like Them: the title in big letters and the text about the song, with a girl on a torn red shape",
+                    de: "Booklet-Seite 2, Be Like Them: der Titel in grossen Buchstaben und der Text zum Song, mit einem Mädchen auf einer gerissenen roten Form",
+                },
+                width: 1200,
+                height: 1200,
+                // DRAFT – Tristan to confirm
+                caption: { en: "Song 2: Be Like Them.", de: "Song 2: Be Like Them." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-booklet-song-3.webp",
+                alt: {
+                    en: "Booklet page 3, Where Is This Going: the title in big letters and the text about the song, with a photo of a train station and a red burst with a question mark",
+                    de: "Booklet-Seite 3, Where Is This Going: der Titel in grossen Buchstaben und der Text zum Song, mit einem Foto von einem Bahnhof und einer roten Zacke mit Fragezeichen",
+                },
+                width: 1200,
+                height: 1200,
+                // DRAFT – Tristan to confirm
+                caption: { en: "Song 3: Where Is This Going.", de: "Song 3: Where Is This Going." },
+            },
+            {
+                type: "image",
+                src: "/work/album-artwork/gs-booklet-song-4.webp",
+                alt: {
+                    en: "Booklet page 4, Room for Everyone: the title in big letters and the text about the song, with a girl seen from behind on a torn red shape",
+                    de: "Booklet-Seite 4, Room for Everyone: der Titel in grossen Buchstaben und der Text zum Song, mit einem Mädchen von hinten auf einer gerissenen roten Form",
+                },
+                width: 1200,
+                height: 1200,
+                // DRAFT – Tristan to confirm
+                caption: { en: "Song 4: Room for Everyone.", de: "Song 4: Room for Everyone." },
+            },
+        ],
+        quote: {
+            kicker: { en: "One system", de: "Ein System" },
+            text: {
+                en: "The cover makes you curious, the booklet rewards attention, the disc asks for a decision, and the songs deliver the message.",
+                de: "Das Cover macht neugierig, das Booklet belohnt Aufmerksamkeit, die Disc verlangt eine Entscheidung, und die Songs bringen die Botschaft.",
+            },
+            note: {
+                en: "The songs ask how we get back to real, present, human experiences. A handmade object is one small, concrete answer.",
+                de: "Die Songs fragen, wie wir zu echten, menschlichen Erlebnissen im Hier und Jetzt zurückfinden. Ein handgemachtes Objekt ist eine kleine, konkrete Antwort.",
+            },
+        },
+    },
+
+    testing: {
+        text: ["TODO: who listened to a song or held the booklet, what they did, what surprised you, what you changed."],
+    },
+
+    reflection: {
+        text: ["TODO: what worked, what didn't, what would you do differently?"],
+    },
+}
+
+export default album
+
+// Old images (Press Play and Maske concepts), replaced by the Generation Static booklet in Dec 2026:
+/*
+    thumbnail: {
+        src: "/work/album-artwork/press-play-cover.webp",
+        alt: {
+            en: "Press Play cover concept: torn black-and-white paper, brush lettering and pink scribbles",
+            de: "Cover-Konzept Press Play: gerissenes schwarz-weisses Papier, Pinselschrift und pinke Kritzeleien",
+        },
         media: [
             {
                 type: "compare",
@@ -192,34 +466,6 @@ const album: Project = {
                     de: "Zine-Doppelseite mit den Songtexten von «Pressure» von Negative Approach und «Suburban Home» von Descendents. Gerissenes Papier, Druckschrift und Handschrift auf einer Seite: die Richtung für das Booklet.",
                 },
             },
-        ],
-    },
-
-    outcome: {
-        text: [
-            {
-                en: "The current concept is called “Press Play”: a collage of real worries, turned into a cover. Black, grey, paper and one loud pink. The disc is a simpler version of the same collage.",
-                de: "Das aktuelle Konzept heisst «Press Play»: eine Collage aus echten Sorgen, die zum Cover wird. Schwarz, Grau, Papier und ein lautes Pink. Die Disc ist eine einfachere Version derselben Collage.",
-            },
-            {
-                en: "==The booklet is the part you only find if you hold the CD in your hands.== The plan is one page per song, with fragments of the worries behind it, so you can read along while the music plays. One of the songs is about getting lost in endless scrolling. Turning pages is the opposite of that.",
-                de: "==Das Booklet entdeckst du nur, wenn du die CD in den Händen hältst.== Geplant ist eine Seite pro Song, mit Fragmenten der Sorgen dahinter, damit man beim Hören mitlesen kann. Einer der Songs handelt davon, sich im endlosen Scrollen zu verlieren. Seiten umzublättern ist das Gegenteil davon.",
-            },
-            "TODO: the interactive album page: add it here as an embed when it exists.",
-            "TODO: final cover, booklet page count and fonts, plus a photo of the printed CD.",
-            "TODO: the finished music video. What are you happy with?",
-        ],
-        media: [
-            { type: "slot", kind: "audio", label: "One song, my own recording (use type: \"audio\")" },
-            { type: "slot", label: "Photo of the printed CD and booklet" },
-            // Music video: upload it to YouTube as "unlisted", put its ID here and remove the comment markers.
-            // The ID is the part after "watch?v=" in the link.
-            // {
-            //     type: "youtube",
-            //     id: "VIDEO_ID",
-            //     title: { en: "Music video", de: "Musikvideo" },
-            //     caption: { en: "TODO: which song", de: "TODO: welcher Song" },
-            // },
             {
                 type: "compare",
                 before: {
@@ -257,27 +503,4 @@ const album: Project = {
                 height: 610,
                 caption: { en: "Booklet concept with the track list.", de: "Booklet-Konzept mit der Trackliste." },
             },
-        ],
-        quote: {
-            kicker: { en: "One system", de: "Ein System" },
-            text: {
-                en: "The cover makes you curious, the booklet rewards attention, the disc asks for a decision, and the songs deliver the message.",
-                de: "Das Cover macht neugierig, das Booklet belohnt Aufmerksamkeit, die Disc verlangt eine Entscheidung, und die Songs bringen die Botschaft.",
-            },
-            note: {
-                en: "The songs ask how we get back to real, present, human experiences. A handmade object is one small, concrete answer.",
-                de: "Die Songs fragen, wie wir zu echten, menschlichen Erlebnissen im Hier und Jetzt zurückfinden. Ein handgemachtes Objekt ist eine kleine, konkrete Antwort.",
-            },
-        },
-    },
-
-    testing: {
-        text: ["TODO: who listened to a song or held the booklet, what they did, what surprised you, what you changed."],
-    },
-
-    reflection: {
-        text: ["TODO: what worked, what didn't, what would you do differently?"],
-    },
-}
-
-export default album
+*/

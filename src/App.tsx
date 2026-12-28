@@ -7,6 +7,9 @@ import { useDark } from "./dark"
 import { LANGS, useLang } from "./i18n"
 import { useRoute } from "./router"
 
+// in the footer as plain text, so it can be copied
+const EMAIL = "tristan.evans@bluewin.ch"
+
 function LangSwitch() {
     const { lang, setLang, t } = useLang()
     return (
@@ -149,7 +152,6 @@ function App() {
                         <nav aria-label={t("navLabel")}>
                             <a href="#work" aria-current={projectId ? "true" : undefined}>{t("navContents")}</a>
                             <a href="#/about" aria-current={route.name === "about" ? "page" : undefined}>{t("navAbout")}</a>
-                            <a href="#contact">{t("navContact")}</a>
                         </nav>
                         <div className="topbar-tools">
                             <CalmSwitch />
@@ -168,9 +170,15 @@ function App() {
                 <Home anchor={route.anchor} />
             )}
 
-            <footer className="container footer band band-ink">
+            {/* a quiet last line like on a printed page: no "say hi" band, the contact details are just here */}
+            <footer className="container footer" id="contact">
                 <span>© {year} Tristan Evans</span>
-                <span>{t("builtWith")}</span>
+                <span className="footer-contact">
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                    <a href="https://github.com/InsightfulGuy" target="_blank" rel="noreferrer">
+                        GitHub ↗
+                    </a>
+                </span>
             </footer>
         </>
     )

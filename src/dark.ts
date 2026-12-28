@@ -20,7 +20,7 @@ function savedChoice(): boolean | null {
 
 const apply = (dark: boolean) => {
     document.documentElement.classList.toggle("dark", dark)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#251c24" : "#f1ede4" /* ink / paper from theme.css */)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#231f20" : "#ffffff" /* ink / paper from theme.css */)
 }
 
 // right away, so the page never flashes the other colours first

@@ -3,7 +3,6 @@ import { useLang } from "./i18n"
 import RichText from "./RichText"
 import { skillGroups } from "./skills"
 import Mark from "./Mark"
-import Contact from "./Contact"
 import { isTodo, isVisible } from "./content/todo"
 
 // Put the PDF in public/ and write its path here, e.g. "/cv-tristan-evans.pdf". The link appears by itself.
@@ -72,7 +71,6 @@ export default function About() {
                 </div>
                 <Block title={t("aiTitle")} text={t("aiText")} />
             </div>
-            <Contact />
         </main>
     )
 }
